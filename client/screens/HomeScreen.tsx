@@ -348,38 +348,27 @@ export default function HomeScreen() {
               </View>
             </ScrollView>
 
-            <ScrollView
-              horizontal
-              pagingEnabled
-              showsHorizontalScrollIndicator={false}
-              style={styles.carouselWrapper}
-              contentContainerStyle={styles.carouselWrapperContent}
-            >
-              <View style={styles.fullCarouselCard}>
-                <ThemedText style={styles.breathingTitle} numberOfLines={1}>Har Ghar Dhyan</ThemedText>
-                <ThemedText style={styles.exerciseName}>Meditation & Breathwork</ThemedText>
-                <Pressable style={styles.getStartedButton}>
-                  <ThemedText style={styles.getStartedText}>Explore</ThemedText>
-                  <Feather name="chevron-right" size={12} color="#FFFFFF" />
-                </Pressable>
+            <View style={styles.harGharDhyanCard}>
+              <ThemedText style={styles.harGharTitle}>Har Ghar Dhyan</ThemedText>
+              <View style={styles.bulletList}>
+                <View style={styles.bulletItem}>
+                  <View style={styles.bullet} />
+                  <ThemedText style={styles.bulletText}>Meditation</ThemedText>
+                </View>
+                <View style={styles.bulletItem}>
+                  <View style={styles.bullet} />
+                  <ThemedText style={styles.bulletText}>Mudras</ThemedText>
+                </View>
+                <View style={styles.bulletItem}>
+                  <View style={styles.bullet} />
+                  <ThemedText style={styles.bulletText}>Breathwork</ThemedText>
+                </View>
               </View>
-              <View style={styles.fullCarouselCard}>
-                <ThemedText style={styles.breathingTitle} numberOfLines={1}>Har Ghar Dhyan</ThemedText>
-                <ThemedText style={styles.exerciseName}>Mudras Practice</ThemedText>
-                <Pressable style={styles.getStartedButton}>
-                  <ThemedText style={styles.getStartedText}>Learn More</ThemedText>
-                  <Feather name="chevron-right" size={12} color="#FFFFFF" />
-                </Pressable>
-              </View>
-              <View style={styles.fullCarouselCard}>
-                <ThemedText style={styles.breathingTitle} numberOfLines={1}>Har Ghar Dhyan</ThemedText>
-                <ThemedText style={styles.exerciseName}>By Dr Neelam Parwani</ThemedText>
-                <Pressable style={styles.getStartedButton}>
-                  <ThemedText style={styles.getStartedText}>Join Free</ThemedText>
-                  <Feather name="chevron-right" size={12} color="#FFFFFF" />
-                </Pressable>
-              </View>
-            </ScrollView>
+              <Pressable style={styles.joinFreeButton}>
+                <ThemedText style={styles.joinFreeText}>Join Free</ThemedText>
+                <Feather name="chevron-right" size={12} color="#FFFFFF" />
+              </Pressable>
+            </View>
           </View>
         </View>
       </View>
@@ -581,6 +570,54 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   getStartedText: {
+    fontSize: 12,
+    color: "#FFFFFF",
+    fontWeight: "500",
+    marginRight: 4,
+  },
+  harGharDhyanCard: {
+    width: 160,
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: 14,
+    padding: 12,
+    justifyContent: "space-between",
+  },
+  harGharTitle: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: Colors.light.accent,
+    marginBottom: 8,
+  },
+  bulletList: {
+    marginBottom: 10,
+  },
+  bulletItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 4,
+  },
+  bullet: {
+    width: 5,
+    height: 5,
+    borderRadius: 2.5,
+    backgroundColor: Colors.light.accent,
+    marginRight: 8,
+    opacity: 0.7,
+  },
+  bulletText: {
+    fontSize: 12,
+    color: Colors.light.text,
+  },
+  joinFreeButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: Colors.light.accent,
+    borderRadius: 8,
+    paddingVertical: 8,
+    width: "100%",
+  },
+  joinFreeText: {
     fontSize: 12,
     color: "#FFFFFF",
     fontWeight: "500",
