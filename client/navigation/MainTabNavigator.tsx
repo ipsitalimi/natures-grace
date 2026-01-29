@@ -101,15 +101,15 @@ export default function MainTabNavigator() {
     <Tab.Navigator
       initialRouteName="HomeTab"
       screenOptions={{
-        tabBarActiveTintColor: Colors.light.tabIconSelected,
-        tabBarInactiveTintColor: Colors.light.tabIconDefault,
-        tabBarShowLabel: false,
+        tabBarActiveTintColor: Colors.light.accent,
+        tabBarInactiveTintColor: "#8A9A8A",
+        tabBarShowLabel: true,
         tabBarStyle: {
           backgroundColor: Colors.light.backgroundRoot,
           borderTopWidth: 0,
           elevation: 0,
           height: Platform.OS === "ios" ? 85 : 65,
-          paddingTop: 6,
+          paddingTop: 8,
           paddingBottom: Platform.OS === "ios" ? 24 : 8,
         },
         tabBarItemStyle: {
@@ -119,8 +119,8 @@ export default function MainTabNavigator() {
         },
         tabBarLabelStyle: {
           fontSize: 11,
-          fontWeight: "500",
-          marginTop: 2,
+          fontWeight: "600",
+          marginTop: 4,
         },
         tabBarIconStyle: {
           marginBottom: 0,
@@ -133,7 +133,9 @@ export default function MainTabNavigator() {
         component={HomeScreen}
         options={{
           title: "Home",
-          tabBarIcon: () => null,
+          tabBarIcon: ({ color }) => (
+            <HomeIcon color={color} size={24} />
+          ),
         }}
       />
       <Tab.Screen
@@ -141,7 +143,9 @@ export default function MainTabNavigator() {
         component={WellnessScreen}
         options={{
           title: "Wellness",
-          tabBarIcon: () => null,
+          tabBarIcon: ({ color }) => (
+            <WellnessIcon color={color} size={24} />
+          ),
         }}
       />
       <Tab.Screen
@@ -149,7 +153,9 @@ export default function MainTabNavigator() {
         component={CommunityScreen}
         options={{
           title: "Community",
-          tabBarIcon: () => null,
+          tabBarIcon: ({ color }) => (
+            <CommunityIcon color={color} size={24} />
+          ),
         }}
       />
       <Tab.Screen
@@ -157,7 +163,9 @@ export default function MainTabNavigator() {
         component={MoodScreen}
         options={{
           title: "Mood",
-          tabBarIcon: () => null,
+          tabBarIcon: ({ color }) => (
+            <MoodIcon color={color} size={24} />
+          ),
         }}
       />
       <Tab.Screen
