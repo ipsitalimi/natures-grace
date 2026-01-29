@@ -176,7 +176,7 @@ function ActionCard({ icon, label, onPress }: ActionCardProps) {
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const tabBarHeight = useBottomTabBarHeight();
-  const userName = "Sarah";
+  const userName = "Limi";
 
   return (
     <View style={[styles.container, { paddingTop: insets.top + 6 }]}>
@@ -239,7 +239,7 @@ export default function HomeScreen() {
         <View style={styles.infoCardsRow}>
           <View style={styles.infoCard}>
             <ThemedText style={styles.infoCardTitle}>Your Next Session</ThemedText>
-            <ThemedText style={styles.sessionName}>Reiki with Anna</ThemedText>
+            <ThemedText style={styles.sessionName}>Reiki with Ms Neelam</ThemedText>
             <ThemedText style={styles.sessionTime}>Today at 3:00 PM</ThemedText>
             <View style={styles.cardSpacer} />
             <Pressable style={styles.openWellnessButton}>
