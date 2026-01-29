@@ -110,19 +110,58 @@ function ResourcesIcon({ size = 28, color = Colors.light.accent }: { size?: numb
   );
 }
 
-function HistoryIcon({ size = 28, color = Colors.light.accent }: { size?: number; color?: string }) {
+function StoreIcon({ size = 28, color = Colors.light.accent }: { size?: number; color?: string }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 28 28" fill="none">
-      <Circle cx="14" cy="14" r="11" stroke={color} strokeWidth="1.5" fill="none" />
       <Path
-        d="M14 7V14L18 18"
+        d="M4 10L6 4H22L24 10"
         stroke={color}
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+      <Rect x="4" y="10" width="20" height="14" rx="2" stroke={color} strokeWidth="1.5" fill="none" />
       <Path
-        d="M6 14C6 9.58172 9.58172 6 14 6"
+        d="M4 10C4 10 5.5 13 8 13C10.5 13 11.5 10 14 10C16.5 10 17.5 13 20 13C22.5 13 24 10 24 10"
+        stroke={color}
+        strokeWidth="1.5"
+        fill="none"
+        opacity={0.6}
+      />
+      <Rect x="10" y="18" width="8" height="6" stroke={color} strokeWidth="1.5" fill="none" opacity={0.8} />
+    </Svg>
+  );
+}
+
+function AIBuddyIcon({ size = 28, color = Colors.light.accent }: { size?: number; color?: string }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 28 28" fill="none">
+      <Circle cx="14" cy="14" r="10" stroke={color} strokeWidth="1.5" fill="none" />
+      <Circle cx="14" cy="14" r="6" fill={color} opacity={0.15} />
+      <Circle cx="10" cy="12" r="1.5" fill={color} opacity={0.8} />
+      <Circle cx="18" cy="12" r="1.5" fill={color} opacity={0.8} />
+      <Path
+        d="M10 17C10 17 12 19 14 19C16 19 18 17 18 17"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <Path
+        d="M14 4V2"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <Circle cx="14" cy="1" r="1" fill={color} opacity={0.6} />
+      <Path
+        d="M6 8L4 6"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        opacity={0.5}
+      />
+      <Path
+        d="M22 8L24 6"
         stroke={color}
         strokeWidth="1.5"
         strokeLinecap="round"
@@ -216,6 +255,10 @@ export default function HomeScreen() {
         <View style={styles.actionsGrid}>
           <View style={styles.actionsRow}>
             <ActionCard
+              icon={<CompassIcon size={28} color={Colors.light.accent} />}
+              label="Explore Wellness"
+            />
+            <ActionCard
               icon={<SessionIcon size={28} color={Colors.light.accent} />}
               label="Book a Session"
             />
@@ -223,23 +266,19 @@ export default function HomeScreen() {
               icon={<JournalIcon size={28} color={Colors.light.accent} />}
               label="Reflect & Journal"
             />
-            <ActionCard
-              icon={<CompassIcon size={28} color={Colors.light.accent} />}
-              label="Explore Wellness"
-            />
           </View>
           <View style={styles.actionsRow}>
             <ActionCard
               icon={<ResourcesIcon size={28} color={Colors.light.accent} />}
-              label="Resources"
+              label="Resources & Courses"
             />
             <ActionCard
-              icon={<HistoryIcon size={28} color={Colors.light.accent} />}
-              label="Session History"
+              icon={<StoreIcon size={28} color={Colors.light.accent} />}
+              label="Nature's Grace Store"
             />
             <ActionCard
-              icon={<WriteFreelyIcon size={28} color={Colors.light.accent} />}
-              label="Write Freely"
+              icon={<AIBuddyIcon size={28} color={Colors.light.accent} />}
+              label="NG Buddy"
             />
           </View>
         </View>
