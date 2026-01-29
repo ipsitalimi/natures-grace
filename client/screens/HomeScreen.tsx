@@ -327,8 +327,8 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.light.cardBackground,
     borderRadius: 14,
-    paddingVertical: 10,
-    paddingHorizontal: 6,
+    paddingVertical: 14,
+    paddingHorizontal: 8,
     alignItems: "center",
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
@@ -341,7 +341,7 @@ const styles = StyleSheet.create({
     transform: [{ scale: 0.98 }],
   },
   actionIconContainer: {
-    marginBottom: 4,
+    marginBottom: 6,
   },
   actionLabel: {
     fontSize: 11,

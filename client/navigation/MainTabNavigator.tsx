@@ -107,17 +107,17 @@ export default function MainTabNavigator() {
           backgroundColor: Colors.light.backgroundRoot,
           borderTopWidth: 0,
           elevation: 0,
-          height: Platform.OS === "ios" ? 75 : 58,
-          paddingTop: 4,
-          paddingBottom: Platform.OS === "ios" ? 22 : 6,
+          height: Platform.OS === "ios" ? 85 : 65,
+          paddingTop: 6,
+          paddingBottom: Platform.OS === "ios" ? 24 : 8,
         },
         tabBarLabelStyle: {
-          fontSize: 10,
+          fontSize: 11,
           fontWeight: "500",
-          marginTop: 0,
+          marginTop: 2,
         },
         tabBarIconStyle: {
-          marginBottom: -2,
+          marginBottom: 0,
         },
         headerShown: false,
       }}
@@ -128,7 +128,7 @@ export default function MainTabNavigator() {
         options={{
           title: "Home",
           tabBarIcon: ({ color }) => (
-            <HomeIcon color={color} size={20} />
+            <HomeIcon color={color} size={24} />
           ),
         }}
       />
@@ -138,7 +138,7 @@ export default function MainTabNavigator() {
         options={{
           title: "Wellness",
           tabBarIcon: ({ color }) => (
-            <WellnessIcon color={color} size={20} />
+            <WellnessIcon color={color} size={24} />
           ),
         }}
       />
@@ -148,7 +148,7 @@ export default function MainTabNavigator() {
         options={{
           title: "Community",
           tabBarIcon: ({ color }) => (
-            <CommunityIcon color={color} size={20} />
+            <CommunityIcon color={color} size={24} />
           ),
         }}
       />
@@ -158,7 +158,7 @@ export default function MainTabNavigator() {
         options={{
           title: "Mood",
           tabBarIcon: ({ color }) => (
-            <MoodIcon color={color} size={20} />
+            <MoodIcon color={color} size={24} />
           ),
         }}
       />
@@ -168,7 +168,7 @@ export default function MainTabNavigator() {
         options={{
           title: "Profile",
           tabBarIcon: ({ color }) => (
-            <ProfileIcon color={color} size={20} />
+            <ProfileIcon color={color} size={24} />
           ),
         }}
       />
