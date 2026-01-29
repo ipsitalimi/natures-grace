@@ -477,24 +477,23 @@ const styles = StyleSheet.create({
   },
   rightCardsColumn: {
     flex: 1,
-    gap: 6,
+    justifyContent: "space-between",
   },
   carouselSection: {
     flex: 1,
-    maxHeight: 90,
+    justifyContent: "center",
   },
   carouselWrapper: {
-    flex: 1,
+    flexGrow: 0,
   },
   carouselWrapperContent: {
     alignItems: "center",
   },
   fullCarouselCard: {
     width: 150,
-    height: 68,
     backgroundColor: Colors.light.cardBackground,
     borderRadius: 14,
-    paddingVertical: 8,
+    paddingVertical: 10,
     paddingHorizontal: 10,
     justifyContent: "center",
     alignItems: "center",
@@ -515,7 +514,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
-    paddingTop: 4,
+    paddingTop: 3,
     gap: 4,
   },
   dot: {

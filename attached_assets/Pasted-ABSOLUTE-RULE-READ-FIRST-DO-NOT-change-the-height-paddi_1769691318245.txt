@@ -1,0 +1,96 @@
+ABSOLUTE RULE — READ FIRST
+❌ DO NOT change the height, padding, or content spacing of the existing
+“Your Next Session” card.
+That card is the reference surface and must remain pixel-identical to its current implementation.
+
+Any solution that alters its height is invalid.
+
+GOAL
+
+Create a precise 2-column layout where:
+
+Left column → existing Your Next Session card (UNCHANGED)
+
+Right column → two stacked carousel cards:
+
+Daily Affirmations
+
+Breathing Exercises
+
+Each right-side card (including pagination dots) must be:
+
+Exactly 50% of the height of the existing left card
+
+MANDATORY LAYOUT STRUCTURE
+MainRow
+ ├── LeftColumn (flex: 1)
+ │    └── YourNextSessionCard (LOCKED HEIGHT — DO NOT TOUCH)
+ └── RightColumn (flex: 1)
+      ├── AffirmationsCarouselCard (height = 50% of left card)
+      └── BreathingCarouselCard (height = 50% of left card)
+
+HEIGHT CONSTRAINTS (NON-NEGOTIABLE)
+
+Measure the rendered height of YourNextSessionCard
+
+Set:
+
+AffirmationsCarouselCard.height = YourNextSessionCard.height / 2
+BreathingCarouselCard.height  = YourNextSessionCard.height / 2
+
+
+Pagination dots MUST live inside these bounds
+
+No extra margins added above or below dots
+
+If space becomes tight:
+
+Reduce internal padding of the carousel cards only
+
+Move buttons upward
+
+Reduce dot size or spacing
+
+⚠️ Under no circumstances:
+
+increase or decrease the left card’s height
+
+change its padding
+
+change its content layout
+
+CAROUSEL BEHAVIOR (KEEP EXACTLY AS IS)
+
+Horizontal swipe only
+
+snapToInterval intact
+
+Pagination dots visible
+
+Active dot dark green, inactive dots neutral
+
+No vertical scroll introduced
+
+ALIGNMENT RULES
+
+Top edge of left card aligns with top of top-right card
+
+Bottom edge of left card aligns with bottom of bottom-right card
+
+The entire block forms a perfect rectangle
+
+No centering hacks, no absolute positioning hacks
+
+FINAL VALIDATION CHECK (REQUIRED)
+
+Before completing the task, confirm:
+
+❌ Left card height changed → FAIL
+
+✅ Left height = Top-right + Bottom-right → PASS
+
+✅ No awkward white space
+
+✅ Carousel feels integrated, not squeezed
+
+If unsure, do nothing to the left card and adjust only the right cards.
