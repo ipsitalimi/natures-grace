@@ -217,6 +217,12 @@ export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const tabBarHeight = useBottomTabBarHeight();
   const [drawerVisible, setDrawerVisible] = useState(false);
+  const [activeAffirmation, setActiveAffirmation] = useState(0);
+  const affirmations = [
+    "I am worthy of love and happiness.",
+    "I trust the journey of my life.",
+    "I am at peace with who I am.",
+  ];
   const userName = "Limi";
 
   return (
@@ -315,37 +321,29 @@ export default function HomeScreen() {
               showsHorizontalScrollIndicator={false}
               style={styles.carouselWrapper}
               contentContainerStyle={styles.carouselWrapperContent}
+              onScroll={(e) => {
+                const index = Math.round(e.nativeEvent.contentOffset.x / 160);
+                setActiveAffirmation(index);
+              }}
+              scrollEventThrottle={16}
             >
-              <View style={styles.fullCarouselCard}>
-                <ThemedText style={styles.carouselTitle}>Daily Affirmations</ThemedText>
-                <ThemedText style={styles.quoteText}>
-                  "I am worthy of love and happiness."
-                </ThemedText>
-                <Pressable style={styles.viewMoreButton}>
-                  <ThemedText style={styles.viewMoreText}>View More</ThemedText>
-                  <Feather name="chevron-right" size={12} color="#FFFFFF" />
-                </Pressable>
-              </View>
-              <View style={styles.fullCarouselCard}>
-                <ThemedText style={styles.carouselTitle}>Daily Affirmations</ThemedText>
-                <ThemedText style={styles.quoteText}>
-                  "I trust the journey of my life."
-                </ThemedText>
-                <Pressable style={styles.viewMoreButton}>
-                  <ThemedText style={styles.viewMoreText}>View More</ThemedText>
-                  <Feather name="chevron-right" size={12} color="#FFFFFF" />
-                </Pressable>
-              </View>
-              <View style={styles.fullCarouselCard}>
-                <ThemedText style={styles.carouselTitle}>Daily Affirmations</ThemedText>
-                <ThemedText style={styles.quoteText}>
-                  "I am at peace with who I am."
-                </ThemedText>
-                <Pressable style={styles.viewMoreButton}>
-                  <ThemedText style={styles.viewMoreText}>View More</ThemedText>
-                  <Feather name="chevron-right" size={12} color="#FFFFFF" />
-                </Pressable>
-              </View>
+              {affirmations.map((affirmation, index) => (
+                <View key={index} style={styles.fullCarouselCard}>
+                  <ThemedText style={styles.carouselTitle}>Daily Affirmations</ThemedText>
+                  <ThemedText style={styles.quoteText}>"{affirmation}"</ThemedText>
+                  <View style={styles.carouselDots}>
+                    {affirmations.map((_, dotIndex) => (
+                      <View
+                        key={dotIndex}
+                        style={[
+                          styles.carouselDot,
+                          activeAffirmation === dotIndex && styles.carouselDotActive,
+                        ]}
+                      />
+                    ))}
+                  </View>
+                </View>
+              ))}
             </ScrollView>
 
             <View style={styles.harGharDhyanCard}>
@@ -559,6 +557,23 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
     fontWeight: "500",
     marginRight: 4,
+  },
+  carouselDots: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: 8,
+  },
+  carouselDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: Colors.light.accent,
+    opacity: 0.3,
+    marginHorizontal: 3,
+  },
+  carouselDotActive: {
+    opacity: 1,
   },
   getStartedButton: {
     flexDirection: "row",
