@@ -1,5 +1,5 @@
-import React from "react";
-import { View, StyleSheet, Pressable, Dimensions } from "react-native";
+import React, { useState } from "react";
+import { View, StyleSheet, Pressable, Dimensions, ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { Feather } from "@expo/vector-icons";
@@ -250,6 +250,64 @@ export default function HomeScreen() {
             </Pressable>
           </View>
 
+          <View style={styles.rightCardsColumn}>
+            <ScrollView
+              horizontal
+              pagingEnabled
+              showsHorizontalScrollIndicator={false}
+              style={styles.carouselWrapper}
+              contentContainerStyle={styles.carouselWrapperContent}
+            >
+              <View style={styles.fullCarouselCard}>
+                <ThemedText style={styles.carouselTitle}>Daily Affirmations</ThemedText>
+                <ThemedText style={styles.quoteText}>
+                  "I am worthy of love and happiness."
+                </ThemedText>
+              </View>
+              <View style={styles.fullCarouselCard}>
+                <ThemedText style={styles.carouselTitle}>Daily Affirmations</ThemedText>
+                <ThemedText style={styles.quoteText}>
+                  "I trust the journey of my life."
+                </ThemedText>
+              </View>
+              <View style={styles.fullCarouselCard}>
+                <ThemedText style={styles.carouselTitle}>Daily Affirmations</ThemedText>
+                <ThemedText style={styles.quoteText}>
+                  "I am at peace with who I am."
+                </ThemedText>
+              </View>
+            </ScrollView>
+
+            <ScrollView
+              horizontal
+              pagingEnabled
+              showsHorizontalScrollIndicator={false}
+              style={styles.carouselWrapper}
+              contentContainerStyle={styles.carouselWrapperContent}
+            >
+              <View style={styles.fullCarouselCard}>
+                <ThemedText style={styles.carouselTitle}>Breathing Exercises</ThemedText>
+                <ThemedText style={styles.exerciseName}>Box Breathing</ThemedText>
+                <Pressable style={styles.getStartedButton}>
+                  <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
+                </Pressable>
+              </View>
+              <View style={styles.fullCarouselCard}>
+                <ThemedText style={styles.carouselTitle}>Breathing Exercises</ThemedText>
+                <ThemedText style={styles.exerciseName}>4-7-8 Relaxation</ThemedText>
+                <Pressable style={styles.getStartedButton}>
+                  <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
+                </Pressable>
+              </View>
+              <View style={styles.fullCarouselCard}>
+                <ThemedText style={styles.carouselTitle}>Breathing Exercises</ThemedText>
+                <ThemedText style={styles.exerciseName}>Deep Belly Breath</ThemedText>
+                <Pressable style={styles.getStartedButton}>
+                  <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
+                </Pressable>
+              </View>
+            </ScrollView>
+          </View>
         </View>
       </View>
     </View>
@@ -373,6 +431,55 @@ const styles = StyleSheet.create({
     shadowRadius: 2,
     elevation: 1,
   },
+  rightCardsColumn: {
+    flex: 1,
+    gap: 8,
+  },
+  carouselWrapper: {
+    flex: 1,
+  },
+  carouselWrapperContent: {
+    alignItems: "stretch",
+  },
+  fullCarouselCard: {
+    width: 160,
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: 16,
+    padding: 12,
+    marginRight: 8,
+    justifyContent: "center",
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.03,
+    shadowRadius: 2,
+    elevation: 1,
+  },
+  carouselTitle: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: Colors.light.text,
+    marginBottom: 8,
+    textAlign: "center",
+  },
+  exerciseName: {
+    fontSize: 12,
+    fontWeight: "500",
+    color: Colors.light.text,
+    textAlign: "center",
+    marginBottom: 8,
+  },
+  getStartedButton: {
+    backgroundColor: Colors.light.accent,
+    borderRadius: 8,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+  },
+  getStartedText: {
+    fontSize: 10,
+    color: "#FFFFFF",
+    fontWeight: "500",
+  },
   placeholderImage: {
     flex: 1,
     backgroundColor: Colors.light.backgroundSecondary,
@@ -397,6 +504,15 @@ const styles = StyleSheet.create({
   sessionTime: {
     fontSize: 12,
     color: Colors.light.textSecondary,
+  },
+  cardSpacer: {
+    flex: 1,
+  },
+  quoteText: {
+    fontSize: 13,
+    color: Colors.light.textSecondary,
+    fontStyle: "italic",
+    lineHeight: 18,
   },
   openWellnessButton: {
     flexDirection: "row",
