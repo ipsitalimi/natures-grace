@@ -473,6 +473,7 @@ const styles = StyleSheet.create({
     color: Colors.light.text,
     textAlign: "center",
     fontWeight: "500",
+    lineHeight: 13,
   },
   affirmationSection: {
     alignItems: "center",
