@@ -87,30 +87,6 @@ function CategoryCard({ icon, title, description, buttonText }: CategoryCardProp
   );
 }
 
-interface PractitionerCardProps {
-  name: string;
-  specialty: string;
-  rating: string;
-}
-
-function PractitionerCard({ name, specialty, rating }: PractitionerCardProps) {
-  return (
-    <View style={styles.practitionerCard}>
-      <View style={styles.practitionerImagePlaceholder}>
-        <Feather name="user" size={40} color={Colors.light.divider} />
-      </View>
-      <View style={styles.practitionerInfo}>
-        <ThemedText style={styles.practitionerName}>{name}</ThemedText>
-        <ThemedText style={styles.practitionerSpecialty}>{specialty}</ThemedText>
-        <View style={styles.ratingContainer}>
-          <Feather name="star" size={14} color={Colors.light.accent} />
-          <ThemedText style={styles.ratingText}>{rating}</ThemedText>
-        </View>
-      </View>
-    </View>
-  );
-}
-
 export default function WellnessScreen() {
   const insets = useSafeAreaInsets();
   const tabBarHeight = useBottomTabBarHeight();
@@ -127,16 +103,7 @@ export default function WellnessScreen() {
           What kind of support feels right for you today?
         </ThemedText>
 
-        <View style={styles.featuredCard}>
-          <ThemedText style={styles.featuredQuestion}>Feeling overwhelmed?</ThemedText>
-          <ThemedText style={styles.featuredText}>
-            Start with something grounding.
-          </ThemedText>
-          <Pressable style={styles.guideButton}>
-            <ThemedText style={styles.guideButtonText}>Guide Me</ThemedText>
-            <Feather name="chevron-right" size={14} color="#FFFFFF" />
-          </Pressable>
-        </View>
+        <ThemedText style={styles.servicesSubtitle}>Explore Our Services</ThemedText>
 
         <View style={styles.categoriesGrid}>
           <View style={styles.categoriesRow}>
@@ -168,38 +135,6 @@ export default function WellnessScreen() {
             />
           </View>
         </View>
-
-        <View style={styles.helpSection}>
-          <ThemedText style={styles.helpText}>
-            You don't have to know exactly what you need.
-          </ThemedText>
-          <View style={styles.helpButtonsRow}>
-            <Pressable style={styles.helpButton}>
-              <ThemedText style={styles.helpButtonText}>Talk to an Expert</ThemedText>
-              <Feather name="chevron-right" size={14} color={Colors.light.accent} />
-            </Pressable>
-            <Pressable style={styles.helpButton}>
-              <ThemedText style={styles.helpButtonText}>Start Breathwork</ThemedText>
-              <Feather name="chevron-right" size={14} color={Colors.light.accent} />
-            </Pressable>
-          </View>
-        </View>
-
-        <View style={styles.recommendedSection}>
-          <ThemedText style={styles.sectionTitle}>Recommended for You</ThemedText>
-          <View style={styles.practitionersRow}>
-            <PractitionerCard
-              name="Ms Neelam"
-              specialty="Reiki Practitioner"
-              rating="4.9"
-            />
-            <PractitionerCard
-              name="Dr. Maya"
-              specialty="Holistic Counselor"
-              rating="4.8"
-            />
-          </View>
-        </View>
       </ScrollView>
     </View>
   );
@@ -217,58 +152,26 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.lg,
   },
   title: {
-    fontSize: 28,
-    fontWeight: "700",
+    fontSize: 34,
+    fontWeight: "600",
     color: Colors.light.accent,
-    marginTop: 8,
-    marginBottom: 4,
     fontFamily: "ui-serif",
+    letterSpacing: 0.5,
     textAlign: "center",
+    marginBottom: 4,
   },
   subtitle: {
     fontSize: 15,
     color: Colors.light.textSecondary,
     textAlign: "center",
-    marginBottom: 16,
+    marginBottom: 20,
   },
-  featuredCard: {
-    backgroundColor: Colors.light.cardBackground,
-    borderRadius: 20,
-    padding: 20,
-    alignItems: "center",
-    marginBottom: 14,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 4,
-    elevation: 2,
-  },
-  featuredQuestion: {
-    fontSize: 20,
+  servicesSubtitle: {
+    fontSize: 16,
     fontWeight: "600",
     color: Colors.light.text,
-    marginBottom: 4,
-    fontFamily: "ui-serif",
-  },
-  featuredText: {
-    fontSize: 16,
-    color: Colors.light.textSecondary,
-    marginBottom: 12,
     textAlign: "center",
-  },
-  guideButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: Colors.light.accent,
-    borderRadius: 12,
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-  },
-  guideButtonText: {
-    fontSize: 14,
-    color: "#FFFFFF",
-    fontWeight: "600",
-    marginRight: 6,
+    marginBottom: 14,
   },
   categoriesGrid: {
     marginBottom: 14,
@@ -326,96 +229,5 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
     fontWeight: "500",
     marginRight: 4,
-  },
-  helpSection: {
-    alignItems: "center",
-    marginBottom: 16,
-  },
-  helpText: {
-    fontSize: 15,
-    color: Colors.light.text,
-    textAlign: "center",
-    marginBottom: 10,
-    fontFamily: "ui-serif",
-    fontStyle: "italic",
-  },
-  helpButtonsRow: {
-    flexDirection: "row",
-    gap: 10,
-  },
-  helpButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: Colors.light.cardBackground,
-    borderRadius: 10,
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    borderWidth: 1,
-    borderColor: Colors.light.divider,
-  },
-  helpButtonText: {
-    fontSize: 13,
-    color: Colors.light.text,
-    fontWeight: "500",
-    marginRight: 6,
-  },
-  recommendedSection: {
-    marginBottom: 12,
-  },
-  sectionTitle: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: Colors.light.text,
-    marginBottom: 10,
-    textAlign: "center",
-  },
-  practitionersRow: {
-    flexDirection: "row",
-    gap: 10,
-  },
-  practitionerCard: {
-    flex: 1,
-    backgroundColor: Colors.light.cardBackground,
-    borderRadius: 14,
-    padding: 10,
-    alignItems: "center",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.03,
-    shadowRadius: 2,
-    elevation: 1,
-  },
-  practitionerImagePlaceholder: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: Colors.light.backgroundSecondary,
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: 8,
-  },
-  practitionerInfo: {
-    alignItems: "center",
-  },
-  practitionerName: {
-    fontSize: 13,
-    fontWeight: "600",
-    color: Colors.light.text,
-    marginBottom: 2,
-  },
-  practitionerSpecialty: {
-    fontSize: 11,
-    color: Colors.light.textSecondary,
-    marginBottom: 4,
-  },
-  ratingContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-  },
-  ratingText: {
-    fontSize: 12,
-    color: Colors.light.text,
-    fontWeight: "500",
   },
 });
