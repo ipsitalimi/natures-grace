@@ -6,6 +6,9 @@ import PlaceholderScreen from "@/screens/PlaceholderScreen";
 import CategoryDetailScreen from "@/screens/CategoryDetailScreen";
 import PractitionerProfileScreen from "@/screens/PractitionerProfileScreen";
 import BookSessionScreen from "@/screens/BookSessionScreen";
+import EventDetailScreen from "@/screens/EventDetailScreen";
+import DiscussionThreadScreen from "@/screens/DiscussionThreadScreen";
+import AddReplyScreen from "@/screens/AddReplyScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type RootStackParamList = {
@@ -15,6 +18,9 @@ export type RootStackParamList = {
   CategoryDetail: { categoryId: string };
   PractitionerProfile: { practitionerId: string };
   BookSession: { practitionerId: string };
+  EventDetail: { eventId: string };
+  DiscussionThread: { discussionId: string };
+  AddReply: { discussionId: string };
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -55,6 +61,21 @@ export default function RootStackNavigator() {
       <Stack.Screen
         name="BookSession"
         component={BookSessionScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="EventDetail"
+        component={EventDetailScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="DiscussionThread"
+        component={DiscussionThreadScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="AddReply"
+        component={AddReplyScreen}
         options={{ headerShown: false }}
       />
     </Stack.Navigator>

@@ -2,12 +2,22 @@ import React, { useState } from "react";
 import { View, StyleSheet, ScrollView, Pressable, ImageBackground } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
+import { useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Feather } from "@expo/vector-icons";
 import Svg, { Path, Circle, Rect } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
+
+type RootStackParamList = {
+  EventDetail: { eventId: string };
+  DiscussionThread: { discussionId: string };
+  Placeholder: { title: string };
+};
+
+type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 function MeditationIcon({ size, color }: { size: number; color: string }) {
   return (
@@ -56,11 +66,12 @@ interface EventCardProps {
   icon: React.ReactNode;
   title: string;
   description: string;
+  onPress: () => void;
 }
 
-function EventCard({ icon, title, description }: EventCardProps) {
+function EventCard({ icon, title, description, onPress }: EventCardProps) {
   return (
-    <Pressable style={styles.eventCard}>
+    <Pressable style={styles.eventCard} onPress={onPress}>
       <View style={styles.eventIconContainer}>
         {icon}
       </View>
@@ -76,7 +87,16 @@ function EventCard({ icon, title, description }: EventCardProps) {
 export default function CommunityScreen() {
   const insets = useSafeAreaInsets();
   const tabBarHeight = useBottomTabBarHeight();
+  const navigation = useNavigation<NavigationProp>();
   const [drawerVisible, setDrawerVisible] = useState(false);
+
+  const navigateToEvent = (eventId: string) => {
+    navigation.navigate("EventDetail", { eventId });
+  };
+
+  const navigateToDiscussion = (discussionId: string) => {
+    navigation.navigate("DiscussionThread", { discussionId });
+  };
 
   return (
     <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
@@ -133,19 +153,24 @@ export default function CommunityScreen() {
           icon={<MeditationIcon size={28} color={Colors.light.accent} />}
           title="Har Ghar Dhyan"
           description="Reiki, Chakra Healing, and energy balancing"
+          onPress={() => navigateToEvent("har-ghar-dhyan")}
         />
 
         <EventCard
           icon={<ChatIcon size={28} color={Colors.light.accent} />}
           title="Listening Ear (Suno - Sunao)"
           description="Supportive Sharing Circle"
+          onPress={() => navigateToEvent("listening-ear")}
         />
 
         <View style={[styles.sectionHeader, { marginTop: 20 }]}>
           <ThemedText style={styles.sectionTitle}>Discussions</ThemedText>
         </View>
 
-        <View style={styles.discussionCard}>
+        <Pressable 
+          style={styles.discussionCard}
+          onPress={() => navigateToDiscussion("daily-wellness")}
+        >
           <View style={styles.discussionHeader}>
             <ThemedText style={styles.discussionTitle}>Daily Wellness Discussion</ThemedText>
             <View style={styles.todayBadge}>
@@ -158,10 +183,17 @@ export default function CommunityScreen() {
           </ThemedText>
           <View style={styles.discussionFooter}>
             <ThemedText style={styles.repliesCount}>5 Replies</ThemedText>
-            <Pressable style={styles.addReplyButton}>
-              <ThemedText style={styles.addReplyText}>Add Reply</ThemedText>
-            </Pressable>
+            <View style={styles.viewThreadButton}>
+              <ThemedText style={styles.viewThreadText}>View Thread</ThemedText>
+              <Feather name="chevron-right" size={14} color={Colors.light.accent} />
+            </View>
           </View>
+        </Pressable>
+
+        <View style={styles.emptySection}>
+          <ThemedText style={styles.emptyText}>
+            More discussions will appear here soon.
+          </ThemedText>
         </View>
       </ScrollView>
     </View>
@@ -353,5 +385,25 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: "#FFFFFF",
     fontWeight: "500",
+  },
+  viewThreadButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+  },
+  viewThreadText: {
+    fontSize: 13,
+    color: Colors.light.accent,
+    fontWeight: "500",
+  },
+  emptySection: {
+    paddingVertical: Spacing.xl,
+    alignItems: "center",
+  },
+  emptyText: {
+    fontSize: 14,
+    color: Colors.light.textSecondary,
+    fontStyle: "italic",
+    textAlign: "center",
   },
 });
