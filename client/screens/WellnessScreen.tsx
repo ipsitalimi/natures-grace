@@ -2,6 +2,7 @@ import React from "react";
 import { View, StyleSheet, ScrollView, Pressable, Image } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
+import { useNavigation } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
 import Svg, { Path, Circle, Rect } from "react-native-svg";
 
@@ -90,15 +91,39 @@ function CategoryCard({ icon, title, description, buttonText }: CategoryCardProp
 export default function WellnessScreen() {
   const insets = useSafeAreaInsets();
   const tabBarHeight = useBottomTabBarHeight();
+  const navigation = useNavigation();
 
   return (
     <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
+      <View style={styles.content}>
+        <View style={styles.topBar}>
+          <Pressable style={styles.profileButton} onPress={() => navigation.navigate("ProfileTab" as never)}>
+            <Svg width={22} height={22} viewBox="0 0 24 24" fill="none">
+              <Circle cx="12" cy="8" r="4" fill={Colors.light.accent} opacity={0.8} />
+              <Path
+                d="M4 20C4 16 8 14 12 14C16 14 20 16 20 20"
+                stroke={Colors.light.accent}
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                fill="none"
+              />
+            </Svg>
+          </Pressable>
+          <Pressable style={styles.bellButton}>
+            <Feather name="bell" size={22} color={Colors.light.accent} />
+          </Pressable>
+        </View>
+
+        <View style={styles.titleSection}>
+          <ThemedText style={styles.title}>Wellness</ThemedText>
+        </View>
+      </View>
+
       <ScrollView 
         style={styles.scrollView}
         contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarHeight + 20 }]}
         showsVerticalScrollIndicator={false}
       >
-        <ThemedText style={styles.title}>Wellness</ThemedText>
         <ThemedText style={styles.subtitle}>
           What kind of support feels right for you today?
         </ThemedText>
@@ -145,6 +170,25 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.light.backgroundRoot,
   },
+  content: {
+    paddingHorizontal: Spacing.lg,
+  },
+  topBar: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: Spacing.xs,
+  },
+  profileButton: {
+    padding: 6,
+  },
+  bellButton: {
+    padding: 6,
+  },
+  titleSection: {
+    alignItems: "center",
+    marginBottom: Spacing.lg,
+  },
   scrollView: {
     flex: 1,
   },
@@ -157,8 +201,6 @@ const styles = StyleSheet.create({
     color: Colors.light.accent,
     fontFamily: "ui-serif",
     letterSpacing: 0.5,
-    textAlign: "center",
-    marginBottom: 4,
   },
   subtitle: {
     fontSize: 15,
