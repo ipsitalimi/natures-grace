@@ -110,6 +110,10 @@ export default function MainTabNavigator() {
           height: Platform.OS === "ios" ? 85 : 65,
           paddingTop: 6,
           paddingBottom: Platform.OS === "ios" ? 24 : 8,
+          paddingHorizontal: 20,
+        },
+        tabBarItemStyle: {
+          flex: 1,
         },
         tabBarLabelStyle: {
           fontSize: 11,
