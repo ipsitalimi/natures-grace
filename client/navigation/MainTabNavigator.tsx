@@ -133,9 +133,7 @@ export default function MainTabNavigator() {
         component={HomeScreen}
         options={{
           title: "Home",
-          tabBarIcon: ({ color }) => (
-            <HomeIcon color={color} size={24} />
-          ),
+          tabBarIcon: () => null,
         }}
       />
       <Tab.Screen
@@ -143,9 +141,7 @@ export default function MainTabNavigator() {
         component={WellnessScreen}
         options={{
           title: "Wellness",
-          tabBarIcon: ({ color }) => (
-            <WellnessIcon color={color} size={24} />
-          ),
+          tabBarIcon: () => null,
         }}
       />
       <Tab.Screen
@@ -153,9 +149,7 @@ export default function MainTabNavigator() {
         component={CommunityScreen}
         options={{
           title: "Community",
-          tabBarIcon: ({ color }) => (
-            <CommunityIcon color={color} size={24} />
-          ),
+          tabBarIcon: () => null,
         }}
       />
       <Tab.Screen
@@ -163,9 +157,7 @@ export default function MainTabNavigator() {
         component={MoodScreen}
         options={{
           title: "Mood",
-          tabBarIcon: ({ color }) => (
-            <MoodIcon color={color} size={24} />
-          ),
+          tabBarIcon: () => null,
         }}
       />
       <Tab.Screen
