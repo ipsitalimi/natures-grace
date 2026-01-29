@@ -2,12 +2,33 @@ import React, { useState } from "react";
 import { View, StyleSheet, Pressable, Dimensions, ScrollView, Image } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
+import { useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { CompositeNavigationProp } from "@react-navigation/native";
+import { BottomTabNavigationProp } from "@react-navigation/bottom-tabs";
 import { Feather } from "@expo/vector-icons";
 import Svg, { Path, Circle, Rect, Line } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
+
+type RootStackParamList = {
+  Main: undefined;
+  Placeholder: { title: string };
+};
+
+type MainTabParamList = {
+  HomeTab: undefined;
+  WellnessTab: undefined;
+  CommunityTab: undefined;
+  MoodTab: undefined;
+};
+
+type HomeScreenNavigationProp = CompositeNavigationProp<
+  BottomTabNavigationProp<MainTabParamList, "HomeTab">,
+  NativeStackNavigationProp<RootStackParamList>
+>;
 
 const { height: screenHeight } = Dimensions.get("window");
 
@@ -216,6 +237,7 @@ function ActionCard({ icon, label, onPress }: ActionCardProps) {
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const tabBarHeight = useBottomTabBarHeight();
+  const navigation = useNavigation<HomeScreenNavigationProp>();
   const [drawerVisible, setDrawerVisible] = useState(false);
   const [activeAffirmation, setActiveAffirmation] = useState(0);
   const affirmations = [
@@ -224,6 +246,10 @@ export default function HomeScreen() {
     "I am at peace with who I am.",
   ];
   const userName = "Limi";
+
+  const navigateToPlaceholder = (title: string) => {
+    navigation.navigate("Placeholder", { title });
+  };
 
   return (
     <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
@@ -242,7 +268,10 @@ export default function HomeScreen() {
               />
             </Svg>
           </Pressable>
-          <Pressable style={styles.bellButton}>
+          <Pressable 
+            style={styles.bellButton}
+            onPress={() => navigateToPlaceholder("Notifications")}
+          >
             <Feather name="bell" size={22} color={Colors.light.accent} />
           </Pressable>
         </View>
@@ -263,28 +292,34 @@ export default function HomeScreen() {
             <ActionCard
               icon={<CompassIcon size={28} color={Colors.light.accent} />}
               label="Explore Wellness"
+              onPress={() => navigation.navigate("WellnessTab")}
             />
             <ActionCard
               icon={<SessionIcon size={28} color={Colors.light.accent} />}
               label="Book a Session"
+              onPress={() => navigateToPlaceholder("Book a Session")}
             />
             <ActionCard
               icon={<JournalIcon size={28} color={Colors.light.accent} />}
               label="Reflect & Journal"
+              onPress={() => navigation.navigate("MoodTab")}
             />
           </View>
           <View style={styles.actionsRow}>
             <ActionCard
               icon={<ResourcesIcon size={28} color={Colors.light.accent} />}
               label="Resources & Courses"
+              onPress={() => navigateToPlaceholder("Resources & Courses")}
             />
             <ActionCard
               icon={<StoreIcon size={28} color={Colors.light.accent} />}
               label="Nature's Grace Store"
+              onPress={() => navigateToPlaceholder("Nature's Grace Store")}
             />
             <ActionCard
               icon={<AIBuddyIcon size={28} color={Colors.light.accent} />}
               label="NG Buddy"
+              onPress={() => navigateToPlaceholder("NG Buddy")}
             />
           </View>
         </View>
@@ -308,7 +343,10 @@ export default function HomeScreen() {
                 resizeMode="cover"
               />
             </View>
-            <Pressable style={styles.openWellnessButton}>
+            <Pressable 
+              style={styles.openWellnessButton}
+              onPress={() => navigateToPlaceholder("Session Details")}
+            >
               <ThemedText style={styles.openWellnessText}>View Details</ThemedText>
               <Feather name="chevron-right" size={12} color="#FFFFFF" />
             </Pressable>
@@ -362,7 +400,10 @@ export default function HomeScreen() {
                   <ThemedText style={styles.bulletText}>Breathwork</ThemedText>
                 </View>
               </View>
-              <Pressable style={styles.joinFreeButton}>
+              <Pressable 
+                style={styles.joinFreeButton}
+                onPress={() => navigateToPlaceholder("Har Ghar Dhyan")}
+              >
                 <ThemedText style={styles.joinFreeText}>Join Free</ThemedText>
                 <Feather name="chevron-right" size={12} color="#FFFFFF" />
               </Pressable>

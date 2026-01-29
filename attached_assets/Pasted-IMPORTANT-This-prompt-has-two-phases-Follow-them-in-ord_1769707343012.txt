@@ -1,0 +1,158 @@
+IMPORTANT
+This prompt has two phases.
+Follow them in order.
+Do NOT redesign anything unless explicitly instructed.
+
+PHASE 1 — VERIFY SECTION 1 (NO CHANGES UNLESS BROKEN)
+Verify the following are COMPLETE and CONSISTENT:
+Global App Shell
+
+One global theme (colors, fonts, spacing)
+
+No conflicting card styles across screens
+
+Buttons behave consistently everywhere
+
+Header style consistent across tabs
+
+Profile drawer opens correctly from top-left icon
+
+Bottom tab navigation:
+
+Home
+
+Wellness
+
+Community
+
+Journal
+
+No unused or duplicate navigation items
+
+Components
+
+Confirm these reusable components exist and are shared:
+
+Card
+
+Button
+
+Header
+
+BottomTab
+
+Drawer
+
+If anything above is inconsistent or duplicated:
+
+Refactor to a single source
+
+Do NOT change visuals
+
+Do NOT add features
+
+If everything is already correct:
+
+Make no changes
+
+Proceed to Phase 2
+
+PHASE 2 — FINALIZE HOME SCREEN (SECTION 2)
+
+After this phase, the Home screen should be considered LOCKED.
+
+Home Screen Requirements (FINAL)
+1. Action Cards Grid (2×3)
+
+Confirm all 6 cards:
+
+Explore Wellness
+Book a Session
+Reflect & Journal
+Resources & Courses
+Nature's Grace Store
+NG Buddy
+
+Rules:
+
+Same card component
+
+Same size, font, icon scale
+
+All cards navigate somewhere (even placeholder screens)
+
+No new cards added
+
+2. Carousel Section (LOCKED)
+
+Daily Affirmations carousel
+
+Har Ghar Dhyan Card
+
+Pagination dots visible
+
+Swipe works
+
+Heights remain constrained
+
+Carousel card stay secondary in hierarchy
+
+Do NOT:
+
+Add new carousel types
+
+Change animation behavior
+
+3. “Your Next Session” Card (REFERENCE CARD)
+
+Keep height, padding, and layout unchanged
+
+This card is the layout reference
+
+Any other card adapts to it, not the other way around
+
+4. Navigation Wiring
+
+Ensure:
+
+All Home buttons navigate somewhere
+
+Destinations can be placeholder screens
+
+No dead taps
+
+FREEZE RULE (CRITICAL)
+
+After completing this prompt:
+
+Do NOT add new Home features
+
+Do NOT adjust Home layout further
+
+Do NOT change card inventory
+
+Home is now final for Phase One.
+
+FINAL VALIDATION (REQUIRED)
+
+Before finishing, confirm:
+
+Section 1 systems are stable
+
+Home screen feels complete and intentional
+
+No unfinished interactions remain on Home
+
+Home fits within one viewport
+
+If unsure:
+
+Fix structure, not appearance
+
+Once this is done, Section 2 is complete.
+
+When you’re ready, say:
+
+“Start Section 3: Wellness flow”
+
+We’ll keep moving the same calm, controlled way.

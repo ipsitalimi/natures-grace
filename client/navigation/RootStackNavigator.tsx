@@ -2,11 +2,13 @@ import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import MainTabNavigator from "@/navigation/MainTabNavigator";
 import ModalScreen from "@/screens/ModalScreen";
+import PlaceholderScreen from "@/screens/PlaceholderScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type RootStackParamList = {
   Main: undefined;
   Modal: undefined;
+  Placeholder: { title: string };
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -28,6 +30,11 @@ export default function RootStackNavigator() {
           presentation: "modal",
           headerTitle: "Modal",
         }}
+      />
+      <Stack.Screen
+        name="Placeholder"
+        component={PlaceholderScreen}
+        options={{ headerShown: false }}
       />
     </Stack.Navigator>
   );
