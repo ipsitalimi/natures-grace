@@ -356,26 +356,26 @@ export default function HomeScreen() {
               contentContainerStyle={styles.carouselWrapperContent}
             >
               <View style={styles.fullCarouselCard}>
-                <ThemedText style={styles.breathingTitle} numberOfLines={1}>Breathing Exercises</ThemedText>
-                <ThemedText style={styles.exerciseName}>Box Breathing</ThemedText>
+                <ThemedText style={styles.breathingTitle} numberOfLines={1}>Har Ghar Dhyan</ThemedText>
+                <ThemedText style={styles.exerciseName}>Meditation & Breathwork</ThemedText>
                 <Pressable style={styles.getStartedButton}>
-                  <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
+                  <ThemedText style={styles.getStartedText}>Explore</ThemedText>
                   <Feather name="chevron-right" size={12} color="#FFFFFF" />
                 </Pressable>
               </View>
               <View style={styles.fullCarouselCard}>
-                <ThemedText style={styles.breathingTitle} numberOfLines={1}>Breathing Exercises</ThemedText>
-                <ThemedText style={styles.exerciseName}>4-7-8 Relaxation</ThemedText>
+                <ThemedText style={styles.breathingTitle} numberOfLines={1}>Har Ghar Dhyan</ThemedText>
+                <ThemedText style={styles.exerciseName}>Mudras Practice</ThemedText>
                 <Pressable style={styles.getStartedButton}>
-                  <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
+                  <ThemedText style={styles.getStartedText}>Learn More</ThemedText>
                   <Feather name="chevron-right" size={12} color="#FFFFFF" />
                 </Pressable>
               </View>
               <View style={styles.fullCarouselCard}>
-                <ThemedText style={styles.breathingTitle} numberOfLines={1}>Breathing Exercises</ThemedText>
-                <ThemedText style={styles.exerciseName}>Deep Belly Breath</ThemedText>
+                <ThemedText style={styles.breathingTitle} numberOfLines={1}>Har Ghar Dhyan</ThemedText>
+                <ThemedText style={styles.exerciseName}>By Dr Neelam Parwani</ThemedText>
                 <Pressable style={styles.getStartedButton}>
-                  <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
+                  <ThemedText style={styles.getStartedText}>Join Free</ThemedText>
                   <Feather name="chevron-right" size={12} color="#FFFFFF" />
                 </Pressable>
               </View>
