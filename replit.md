@@ -1,0 +1,90 @@
+# Nature's Grace - Replit Agent Guide
+
+## Overview
+
+Nature's Grace is a calm wellness mobile application built with React Native (Expo) and an Express backend. The platform is designed to feel grounded, premium, and gentle - never trendy, flashy, or urgent. The core philosophy is "everything optional, nothing demanding."
+
+The application follows a cross-platform architecture supporting iOS, Android, and web platforms through Expo's unified development experience. The backend serves as an API layer with PostgreSQL database support via Drizzle ORM.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React Native with Expo SDK 54
+- **Navigation**: React Navigation with bottom tab navigation as the primary pattern
+  - Root Stack Navigator wraps Main Tab Navigator
+  - Five main tabs: Home, Wellness, Explore (Community), Mood, Profile
+  - Modal screens presented via native stack navigator
+- **State Management**: TanStack React Query for server state
+- **Styling**: StyleSheet-based with centralized theme constants in `client/constants/theme.ts`
+- **Path Aliases**: `@/` maps to `./client`, `@shared/` maps to `./shared`
+
+### Design Constraints
+Critical UI requirements from design guidelines:
+- Home screen must NOT scroll - entire content fits in one viewport
+- No background images, landscapes, or mountains
+- Minimal animations
+- Warm, muted color palette (sage greens, off-white, soft charcoal)
+- Rounded corners throughout
+
+### Backend Architecture
+- **Framework**: Express 5 with TypeScript
+- **Entry Point**: `server/index.ts`
+- **Routes**: Registered in `server/routes.ts` - all API routes should be prefixed with `/api`
+- **Storage**: Abstracted via `IStorage` interface in `server/storage.ts` with in-memory implementation (MemStorage)
+- **CORS**: Configured for Replit domains and localhost development
+
+### Database Schema
+- **ORM**: Drizzle ORM with PostgreSQL dialect
+- **Schema Location**: `shared/schema.ts`
+- **Current Tables**: 
+  - `users` table with id (UUID), username (unique), password fields
+- **Migrations**: Output to `./migrations` directory
+- **Schema Validation**: Zod schemas generated via drizzle-zod
+
+### Project Structure
+```
+client/           # React Native frontend
+  components/     # Reusable UI components
+  constants/      # Theme, colors, spacing
+  hooks/          # Custom React hooks
+  lib/            # Utilities (query client, API helpers)
+  navigation/     # Navigation configuration
+  screens/        # Screen components
+server/           # Express backend
+  index.ts        # Server entry point
+  routes.ts       # API route registration
+  storage.ts      # Data storage abstraction
+shared/           # Shared code between client/server
+  schema.ts       # Drizzle database schema
+```
+
+## External Dependencies
+
+### Core Services
+- **Database**: PostgreSQL (configured via `DATABASE_URL` environment variable)
+- **Build System**: Expo CLI with Metro bundler
+
+### Key Libraries
+- **Navigation**: @react-navigation/native, @react-navigation/bottom-tabs, @react-navigation/native-stack
+- **Data Fetching**: @tanstack/react-query
+- **Database**: drizzle-orm, pg (PostgreSQL client)
+- **Animations**: react-native-reanimated
+- **Gestures**: react-native-gesture-handler
+- **Fonts**: @expo-google-fonts/nunito
+
+### Environment Variables
+- `DATABASE_URL`: PostgreSQL connection string (required for database operations)
+- `EXPO_PUBLIC_DOMAIN`: Public domain for API requests
+- `REPLIT_DEV_DOMAIN`: Development domain in Replit environment
+- `REPLIT_DOMAINS`: Comma-separated allowed domains for CORS
+
+### Development Commands
+- `npm run expo:dev`: Start Expo development server
+- `npm run server:dev`: Start Express backend in development
+- `npm run db:push`: Push schema changes to database
+- `npm run lint:fix`: Fix linting issues
+- `npm run format`: Format code with Prettier

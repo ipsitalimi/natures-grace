@@ -1,14 +1,14 @@
 import React from "react";
-import { View, StyleSheet, Pressable, Image, Dimensions } from "react-native";
+import { View, StyleSheet, Pressable, Dimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { Feather } from "@expo/vector-icons";
-import Svg, { Path, Circle, Rect, G, Line } from "react-native-svg";
+import Svg, { Path, Circle, Rect, Line } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
-import { Colors, Spacing, BorderRadius, Shadows } from "@/constants/theme";
+import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 
-const { width: screenWidth } = Dimensions.get("window");
+const { height: screenHeight } = Dimensions.get("window");
 
 function LotusIcon({ size = 24, color = Colors.light.accent }: { size?: number; color?: string }) {
   return (
@@ -119,36 +119,21 @@ function ActionCard({ icon, label, onPress }: ActionCardProps) {
   );
 }
 
-interface InfoCardProps {
-  title: string;
-  children: React.ReactNode;
-  style?: object;
-}
-
-function InfoCard({ title, children, style }: InfoCardProps) {
-  return (
-    <View style={[styles.infoCard, style]}>
-      <ThemedText style={styles.infoCardTitle}>{title}</ThemedText>
-      {children}
-    </View>
-  );
-}
-
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const tabBarHeight = useBottomTabBarHeight();
   const userName = "Sarah";
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + Spacing.md }]}>
-      <View style={[styles.content, { paddingBottom: tabBarHeight + Spacing.md }]}>
+    <View style={[styles.container, { paddingTop: insets.top + 8 }]}>
+      <View style={[styles.content, { paddingBottom: 8 }]}>
         <View style={styles.topBar}>
           <View style={styles.logoContainer}>
-            <LotusIcon size={28} color={Colors.light.accent} />
+            <LotusIcon size={24} color={Colors.light.accent} />
             <ThemedText style={styles.logoText}>Nature's Grace</ThemedText>
           </View>
           <Pressable style={styles.bellButton}>
-            <Feather name="bell" size={22} color={Colors.light.accent} />
+            <Feather name="bell" size={20} color={Colors.light.accent} />
           </Pressable>
         </View>
 
@@ -161,15 +146,15 @@ export default function HomeScreen() {
 
         <View style={styles.actionsRow}>
           <ActionCard
-            icon={<SessionIcon size={32} color={Colors.light.accent} />}
+            icon={<SessionIcon size={28} color={Colors.light.accent} />}
             label="Start a Session"
           />
           <ActionCard
-            icon={<JournalIcon size={32} color={Colors.light.accent} />}
+            icon={<JournalIcon size={28} color={Colors.light.accent} />}
             label="Reflect & Journal"
           />
           <ActionCard
-            icon={<CompassIcon size={32} color={Colors.light.accent} />}
+            icon={<CompassIcon size={28} color={Colors.light.accent} />}
             label="Explore Wellness"
           />
         </View>
@@ -182,24 +167,28 @@ export default function HomeScreen() {
         </View>
 
         <View style={styles.infoCardsRow}>
-          <InfoCard title="Your Next Session" style={styles.infoCardLeft}>
+          <View style={styles.infoCard}>
+            <ThemedText style={styles.infoCardTitle}>Your Next Session</ThemedText>
             <ThemedText style={styles.sessionName}>Reiki with Anna</ThemedText>
             <ThemedText style={styles.sessionTime}>Today at 3:00 PM</ThemedText>
+            <View style={styles.cardSpacer} />
             <Pressable style={styles.viewDetailsButton}>
               <ThemedText style={styles.viewDetailsText}>View Details</ThemedText>
-              <Feather name="chevron-right" size={14} color={Colors.light.text} />
+              <Feather name="chevron-right" size={12} color={Colors.light.text} />
             </Pressable>
-          </InfoCard>
+          </View>
 
-          <InfoCard title="Daily Inspiration" style={styles.infoCardRight}>
+          <View style={styles.infoCard}>
+            <ThemedText style={styles.infoCardTitle}>Daily Inspiration</ThemedText>
             <ThemedText style={styles.quoteText}>
               "Be gentle with yourself today."
             </ThemedText>
+            <View style={styles.cardSpacer} />
             <Pressable style={styles.openWellnessButton}>
               <ThemedText style={styles.openWellnessText}>Open Wellness</ThemedText>
-              <Feather name="chevron-right" size={14} color="#FFFFFF" />
+              <Feather name="chevron-right" size={12} color="#FFFFFF" />
             </Pressable>
-          </InfoCard>
+          </View>
         </View>
       </View>
     </View>
@@ -219,146 +208,153 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: Spacing.xl,
+    marginBottom: Spacing.lg,
   },
   logoContainer: {
     flexDirection: "row",
     alignItems: "center",
-    gap: Spacing.sm,
+    gap: 6,
   },
   logoText: {
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: "500",
     color: Colors.light.text,
     fontFamily: "ui-serif",
   },
   bellButton: {
-    padding: Spacing.xs,
+    padding: 4,
   },
   greetingSection: {
     alignItems: "center",
-    marginBottom: Spacing.xl,
+    marginBottom: Spacing.lg,
   },
   greetingText: {
-    fontSize: 22,
+    fontSize: 20,
     color: Colors.light.text,
     fontFamily: "ui-serif",
-    marginBottom: Spacing.xs,
+    marginBottom: 2,
   },
   userName: {
     fontWeight: "600",
     fontStyle: "italic",
   },
   subGreeting: {
-    fontSize: 16,
+    fontSize: 15,
     color: Colors.light.textSecondary,
   },
   actionsRow: {
     flexDirection: "row",
     justifyContent: "space-between",
-    gap: Spacing.sm,
-    marginBottom: Spacing.xl,
+    gap: 8,
+    marginBottom: Spacing.md,
   },
   actionCard: {
     flex: 1,
     backgroundColor: Colors.light.cardBackground,
-    borderRadius: BorderRadius.md,
-    paddingVertical: Spacing.lg,
-    paddingHorizontal: Spacing.sm,
+    borderRadius: 14,
+    paddingVertical: 12,
+    paddingHorizontal: 6,
     alignItems: "center",
-    ...Shadows.soft,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.03,
+    shadowRadius: 2,
+    elevation: 1,
   },
   actionCardPressed: {
-    opacity: 0.8,
+    opacity: 0.85,
     transform: [{ scale: 0.98 }],
   },
   actionIconContainer: {
-    marginBottom: Spacing.sm,
+    marginBottom: 6,
   },
   actionLabel: {
-    fontSize: 12,
+    fontSize: 11,
     color: Colors.light.text,
     textAlign: "center",
     fontWeight: "500",
   },
   affirmationSection: {
     alignItems: "center",
-    marginBottom: Spacing.xl,
+    marginBottom: Spacing.md,
   },
   affirmationText: {
-    fontSize: 15,
+    fontSize: 14,
     color: Colors.light.text,
     fontFamily: "ui-serif",
     fontStyle: "italic",
-    marginBottom: Spacing.md,
+    marginBottom: 8,
     textAlign: "center",
   },
   divider: {
-    width: 60,
+    width: 50,
     height: 1,
     backgroundColor: Colors.light.divider,
   },
   infoCardsRow: {
     flexDirection: "row",
-    gap: Spacing.md,
+    gap: 10,
     flex: 1,
+    maxHeight: screenHeight * 0.22,
   },
   infoCard: {
     flex: 1,
     backgroundColor: Colors.light.cardBackground,
-    borderRadius: BorderRadius.lg,
-    padding: Spacing.lg,
-    ...Shadows.soft,
+    borderRadius: 16,
+    padding: 14,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.03,
+    shadowRadius: 2,
+    elevation: 1,
   },
-  infoCardLeft: {},
-  infoCardRight: {},
   infoCardTitle: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: "600",
     color: Colors.light.text,
-    marginBottom: Spacing.sm,
+    marginBottom: 6,
   },
   sessionName: {
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: "500",
     color: Colors.light.text,
-    marginBottom: Spacing.xs,
+    marginBottom: 2,
   },
   sessionTime: {
-    fontSize: 13,
+    fontSize: 12,
     color: Colors.light.textSecondary,
-    marginBottom: Spacing.md,
+  },
+  cardSpacer: {
+    flex: 1,
   },
   viewDetailsButton: {
     flexDirection: "row",
     alignItems: "center",
-    marginTop: "auto",
+    gap: 2,
   },
   viewDetailsText: {
-    fontSize: 13,
+    fontSize: 12,
     color: Colors.light.text,
     fontWeight: "500",
   },
   quoteText: {
-    fontSize: 14,
+    fontSize: 13,
     color: Colors.light.textSecondary,
     fontStyle: "italic",
-    marginBottom: Spacing.md,
-    lineHeight: 20,
+    lineHeight: 18,
   },
   openWellnessButton: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: Colors.light.accent,
-    borderRadius: BorderRadius.sm,
-    paddingVertical: Spacing.sm,
-    paddingHorizontal: Spacing.md,
-    marginTop: "auto",
-    gap: Spacing.xs,
+    borderRadius: 10,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    gap: 4,
   },
   openWellnessText: {
-    fontSize: 13,
+    fontSize: 12,
     color: "#FFFFFF",
     fontWeight: "500",
   },

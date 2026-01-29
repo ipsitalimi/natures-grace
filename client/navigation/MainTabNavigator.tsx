@@ -1,7 +1,6 @@
 import React from "react";
-import { View, StyleSheet, Platform } from "react-native";
+import { StyleSheet, Platform } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { Feather } from "@expo/vector-icons";
 import Svg, { Path, Circle } from "react-native-svg";
 
 import HomeScreen from "@/screens/HomeScreen";
@@ -27,7 +26,7 @@ function HomeIcon({ color, size }: { color: string; size: number }) {
       <Path
         d="M3 12L5 10M5 10L12 3L19 10M5 10V20C5 20.5523 5.44772 21 6 21H9M19 10L21 12M19 10V20C19 20.5523 18.5523 21 18 21H15M9 21C9.55228 21 10 20.5523 10 20V16C10 15.4477 10.4477 15 11 15H13C13.5523 15 14 15.4477 14 16V20C14 20.5523 14.4477 21 15 21M9 21H15"
         stroke={color}
-        strokeWidth="2"
+        strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
         fill="none"
@@ -76,8 +75,8 @@ function CommunityIcon({ color, size }: { color: string; size: number }) {
 function MoodIcon({ color, size }: { color: string; size: number }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-      <Circle cx="12" cy="12" r="10" stroke={color} strokeWidth="2" fill="none" />
-      <Circle cx="12" cy="12" r="6" fill={color} opacity={0.3} />
+      <Circle cx="12" cy="12" r="10" stroke={color} strokeWidth="1.8" fill="none" />
+      <Circle cx="12" cy="12" r="5" fill={color} opacity={0.3} />
     </Svg>
   );
 }
@@ -89,7 +88,7 @@ function ProfileIcon({ color, size }: { color: string; size: number }) {
       <Path
         d="M4 20C4 16 8 14 12 14C16 14 20 16 20 20"
         stroke={color}
-        strokeWidth="2"
+        strokeWidth="1.8"
         strokeLinecap="round"
         fill="none"
       />
@@ -108,14 +107,17 @@ export default function MainTabNavigator() {
           backgroundColor: Colors.light.backgroundRoot,
           borderTopWidth: 0,
           elevation: 0,
-          height: Platform.OS === "ios" ? 88 : 70,
-          paddingTop: Spacing.sm,
-          paddingBottom: Platform.OS === "ios" ? 28 : Spacing.sm,
+          height: Platform.OS === "ios" ? 75 : 58,
+          paddingTop: 4,
+          paddingBottom: Platform.OS === "ios" ? 22 : 6,
         },
         tabBarLabelStyle: {
-          fontSize: 11,
+          fontSize: 10,
           fontWeight: "500",
-          marginTop: 2,
+          marginTop: 0,
+        },
+        tabBarIconStyle: {
+          marginBottom: -2,
         },
         headerShown: false,
       }}
@@ -125,8 +127,8 @@ export default function MainTabNavigator() {
         component={HomeScreen}
         options={{
           title: "Home",
-          tabBarIcon: ({ color, size }) => (
-            <HomeIcon color={color} size={size} />
+          tabBarIcon: ({ color }) => (
+            <HomeIcon color={color} size={20} />
           ),
         }}
       />
@@ -135,8 +137,8 @@ export default function MainTabNavigator() {
         component={WellnessScreen}
         options={{
           title: "Wellness",
-          tabBarIcon: ({ color, size }) => (
-            <WellnessIcon color={color} size={size} />
+          tabBarIcon: ({ color }) => (
+            <WellnessIcon color={color} size={20} />
           ),
         }}
       />
@@ -145,8 +147,8 @@ export default function MainTabNavigator() {
         component={CommunityScreen}
         options={{
           title: "Community",
-          tabBarIcon: ({ color, size }) => (
-            <CommunityIcon color={color} size={size} />
+          tabBarIcon: ({ color }) => (
+            <CommunityIcon color={color} size={20} />
           ),
         }}
       />
@@ -155,8 +157,8 @@ export default function MainTabNavigator() {
         component={MoodScreen}
         options={{
           title: "Mood",
-          tabBarIcon: ({ color, size }) => (
-            <MoodIcon color={color} size={size} />
+          tabBarIcon: ({ color }) => (
+            <MoodIcon color={color} size={20} />
           ),
         }}
       />
@@ -165,8 +167,8 @@ export default function MainTabNavigator() {
         component={ProfileScreen}
         options={{
           title: "Profile",
-          tabBarIcon: ({ color, size }) => (
-            <ProfileIcon color={color} size={size} />
+          tabBarIcon: ({ color }) => (
+            <ProfileIcon color={color} size={20} />
           ),
         }}
       />
