@@ -202,7 +202,7 @@ export default function HomeScreen() {
           <View style={styles.actionsRow}>
             <ActionCard
               icon={<SessionIcon size={28} color={Colors.light.accent} />}
-              label="Start a Session"
+              label="Book a Session"
             />
             <ActionCard
               icon={<JournalIcon size={28} color={Colors.light.accent} />}
