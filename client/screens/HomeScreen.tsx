@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { View, StyleSheet, Pressable, Dimensions, ScrollView, Image } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
+import { useNavigation } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
 import Svg, { Path, Circle, Rect, Line } from "react-native-svg";
 
@@ -176,12 +177,25 @@ function ActionCard({ icon, label, onPress }: ActionCardProps) {
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const tabBarHeight = useBottomTabBarHeight();
+  const navigation = useNavigation();
   const userName = "Limi";
 
   return (
     <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
       <View style={[styles.content, { paddingBottom: 6 }]}>
         <View style={styles.topBar}>
+          <Pressable style={styles.profileButton} onPress={() => navigation.navigate("ProfileTab" as never)}>
+            <Svg width={22} height={22} viewBox="0 0 24 24" fill="none">
+              <Circle cx="12" cy="8" r="4" fill={Colors.light.accent} opacity={0.8} />
+              <Path
+                d="M4 20C4 16 8 14 12 14C16 14 20 16 20 20"
+                stroke={Colors.light.accent}
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                fill="none"
+              />
+            </Svg>
+          </Pressable>
           <Pressable style={styles.bellButton}>
             <Feather name="bell" size={22} color={Colors.light.accent} />
           </Pressable>
@@ -344,9 +358,12 @@ const styles = StyleSheet.create({
   },
   topBar: {
     flexDirection: "row",
-    justifyContent: "flex-end",
+    justifyContent: "space-between",
     alignItems: "center",
     marginBottom: Spacing.xs,
+  },
+  profileButton: {
+    padding: 6,
   },
   bellButton: {
     padding: 6,

@@ -166,10 +166,7 @@ export default function MainTabNavigator() {
         name="ProfileTab"
         component={ProfileScreen}
         options={{
-          title: "Profile",
-          tabBarIcon: ({ color }) => (
-            <ProfileIcon color={color} size={24} />
-          ),
+          tabBarButton: () => null,
         }}
       />
     </Tab.Navigator>
