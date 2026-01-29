@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, StyleSheet, Pressable, Dimensions, ScrollView } from "react-native";
+import { View, StyleSheet, Pressable, Dimensions, ScrollView, Image } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { Feather } from "@expo/vector-icons";
@@ -242,7 +242,11 @@ export default function HomeScreen() {
             <ThemedText style={styles.sessionName}>Reiki with Ms Neelam</ThemedText>
             <ThemedText style={styles.sessionTime}>Today at 3:00 PM</ThemedText>
             <View style={styles.placeholderImage}>
-              <Feather name="image" size={32} color={Colors.light.divider} />
+              <Image 
+                source={require("../../assets/images/session-placeholder.png")} 
+                style={styles.sessionImage}
+                resizeMode="cover"
+              />
             </View>
             <Pressable style={styles.openWellnessButton}>
               <ThemedText style={styles.openWellnessText}>View Details</ThemedText>
@@ -525,6 +529,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     minHeight: 50,
+    overflow: "hidden",
+  },
+  sessionImage: {
+    width: "100%",
+    height: "100%",
+    borderRadius: 10,
   },
   infoCardTitle: {
     fontSize: 14,
