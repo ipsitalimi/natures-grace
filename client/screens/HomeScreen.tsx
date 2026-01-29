@@ -174,11 +174,6 @@ function ActionCard({ icon, label, onPress }: ActionCardProps) {
 }
 
 const CARD_WIDTH = 150;
-const SESSION_CARD_HEIGHT = 180;
-const CAROUSEL_SECTION_HEIGHT = SESSION_CARD_HEIGHT / 2;
-const CAROUSEL_GAP = 6;
-const DOTS_HEIGHT = 12;
-const CAROUSEL_CARD_HEIGHT = CAROUSEL_SECTION_HEIGHT - DOTS_HEIGHT;
 
 function PaginationDots({ count, activeIndex }: { count: number; activeIndex: number }) {
   return (
@@ -467,11 +462,10 @@ const styles = StyleSheet.create({
   infoCardsRow: {
     flexDirection: "row",
     gap: 12,
-    height: SESSION_CARD_HEIGHT,
+    flex: 1,
   },
   sessionCard: {
     flex: 1,
-    height: SESSION_CARD_HEIGHT,
     backgroundColor: Colors.light.cardBackground,
     borderRadius: 16,
     padding: 12,
@@ -483,24 +477,24 @@ const styles = StyleSheet.create({
   },
   rightCardsColumn: {
     flex: 1,
-    height: SESSION_CARD_HEIGHT,
-    justifyContent: "space-between",
+    gap: 6,
   },
   carouselSection: {
-    height: CAROUSEL_SECTION_HEIGHT - (CAROUSEL_GAP / 2),
+    flex: 1,
+    maxHeight: 90,
   },
   carouselWrapper: {
-    height: CAROUSEL_CARD_HEIGHT,
+    flex: 1,
   },
   carouselWrapperContent: {
     alignItems: "center",
   },
   fullCarouselCard: {
-    width: CARD_WIDTH,
-    height: CAROUSEL_CARD_HEIGHT,
+    width: 150,
+    height: 68,
     backgroundColor: Colors.light.cardBackground,
     borderRadius: 14,
-    paddingVertical: 6,
+    paddingVertical: 8,
     paddingHorizontal: 10,
     justifyContent: "center",
     alignItems: "center",
@@ -518,16 +512,16 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   dotsContainer: {
-    height: DOTS_HEIGHT,
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
+    paddingTop: 4,
     gap: 4,
   },
   dot: {
-    width: 4,
-    height: 4,
-    borderRadius: 2,
+    width: 5,
+    height: 5,
+    borderRadius: 2.5,
     backgroundColor: Colors.light.divider,
   },
   dotActive: {
