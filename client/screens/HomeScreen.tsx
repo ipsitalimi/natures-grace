@@ -263,18 +263,30 @@ export default function HomeScreen() {
                 <ThemedText style={styles.quoteText}>
                   "I am worthy of love and happiness."
                 </ThemedText>
+                <Pressable style={styles.viewMoreButton}>
+                  <ThemedText style={styles.viewMoreText}>View More</ThemedText>
+                  <Feather name="chevron-right" size={12} color="#FFFFFF" />
+                </Pressable>
               </View>
               <View style={styles.fullCarouselCard}>
                 <ThemedText style={styles.carouselTitle}>Daily Affirmations</ThemedText>
                 <ThemedText style={styles.quoteText}>
                   "I trust the journey of my life."
                 </ThemedText>
+                <Pressable style={styles.viewMoreButton}>
+                  <ThemedText style={styles.viewMoreText}>View More</ThemedText>
+                  <Feather name="chevron-right" size={12} color="#FFFFFF" />
+                </Pressable>
               </View>
               <View style={styles.fullCarouselCard}>
                 <ThemedText style={styles.carouselTitle}>Daily Affirmations</ThemedText>
                 <ThemedText style={styles.quoteText}>
                   "I am at peace with who I am."
                 </ThemedText>
+                <Pressable style={styles.viewMoreButton}>
+                  <ThemedText style={styles.viewMoreText}>View More</ThemedText>
+                  <Feather name="chevron-right" size={12} color="#FFFFFF" />
+                </Pressable>
               </View>
             </ScrollView>
 
@@ -290,6 +302,7 @@ export default function HomeScreen() {
                 <ThemedText style={styles.exerciseName}>Box Breathing</ThemedText>
                 <Pressable style={styles.getStartedButton}>
                   <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
+                  <Feather name="chevron-right" size={12} color="#FFFFFF" />
                 </Pressable>
               </View>
               <View style={styles.fullCarouselCard}>
@@ -297,6 +310,7 @@ export default function HomeScreen() {
                 <ThemedText style={styles.exerciseName}>4-7-8 Relaxation</ThemedText>
                 <Pressable style={styles.getStartedButton}>
                   <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
+                  <Feather name="chevron-right" size={12} color="#FFFFFF" />
                 </Pressable>
               </View>
               <View style={styles.fullCarouselCard}>
@@ -304,6 +318,7 @@ export default function HomeScreen() {
                 <ThemedText style={styles.exerciseName}>Deep Belly Breath</ThemedText>
                 <Pressable style={styles.getStartedButton}>
                   <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
+                  <Feather name="chevron-right" size={12} color="#FFFFFF" />
                 </Pressable>
               </View>
             </ScrollView>
@@ -450,8 +465,8 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     padding: 12,
     marginRight: 8,
-    justifyContent: "flex-start",
-    alignItems: "flex-start",
+    justifyContent: "space-between",
+    alignItems: "center",
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.03,
@@ -459,29 +474,48 @@ const styles = StyleSheet.create({
     elevation: 1,
   },
   carouselTitle: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: "700",
     color: Colors.light.text,
     marginBottom: 6,
-    textAlign: "left",
+    textAlign: "center",
   },
   exerciseName: {
     fontSize: 11,
     fontWeight: "500",
     color: Colors.light.text,
-    textAlign: "left",
+    textAlign: "center",
     marginBottom: 6,
   },
-  getStartedButton: {
+  viewMoreButton: {
+    flexDirection: "row",
+    alignItems: "center",
     backgroundColor: Colors.light.accent,
     borderRadius: 8,
     paddingVertical: 6,
     paddingHorizontal: 12,
+    alignSelf: "center",
+  },
+  viewMoreText: {
+    fontSize: 10,
+    color: "#FFFFFF",
+    fontWeight: "500",
+    marginRight: 4,
+  },
+  getStartedButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: Colors.light.accent,
+    borderRadius: 8,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    alignSelf: "center",
   },
   getStartedText: {
     fontSize: 10,
     color: "#FFFFFF",
     fontWeight: "500",
+    marginRight: 4,
   },
   placeholderImage: {
     flex: 1,
@@ -493,8 +527,8 @@ const styles = StyleSheet.create({
     minHeight: 50,
   },
   infoCardTitle: {
-    fontSize: 13,
-    fontWeight: "600",
+    fontSize: 14,
+    fontWeight: "700",
     color: Colors.light.text,
     marginBottom: 4,
   },
