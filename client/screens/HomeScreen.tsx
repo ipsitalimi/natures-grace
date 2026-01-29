@@ -508,7 +508,7 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   viewMoreText: {
-    fontSize: 11,
+    fontSize: 12,
     color: "#FFFFFF",
     fontWeight: "500",
     marginRight: 4,
@@ -523,7 +523,7 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   getStartedText: {
-    fontSize: 11,
+    fontSize: 12,
     color: "#FFFFFF",
     fontWeight: "500",
     marginRight: 4,
