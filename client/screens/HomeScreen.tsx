@@ -251,62 +251,62 @@ export default function HomeScreen() {
           </View>
 
           <View style={styles.rightCardsColumn}>
-            <View style={styles.carouselContainer}>
-              <ThemedText style={styles.carouselTitle}>Daily Affirmations</ThemedText>
-              <ScrollView
-                horizontal
-                pagingEnabled
-                showsHorizontalScrollIndicator={false}
-                style={styles.carousel}
-                contentContainerStyle={styles.carouselContent}
-              >
-                <View style={styles.carouselCard}>
-                  <ThemedText style={styles.quoteText}>
-                    "I am worthy of love and happiness."
-                  </ThemedText>
-                </View>
-                <View style={styles.carouselCard}>
-                  <ThemedText style={styles.quoteText}>
-                    "I trust the journey of my life."
-                  </ThemedText>
-                </View>
-                <View style={styles.carouselCard}>
-                  <ThemedText style={styles.quoteText}>
-                    "I am at peace with who I am."
-                  </ThemedText>
-                </View>
-              </ScrollView>
-            </View>
+            <ScrollView
+              horizontal
+              pagingEnabled
+              showsHorizontalScrollIndicator={false}
+              style={styles.carouselWrapper}
+              contentContainerStyle={styles.carouselWrapperContent}
+            >
+              <View style={styles.fullCarouselCard}>
+                <ThemedText style={styles.carouselTitle}>Daily Affirmations</ThemedText>
+                <ThemedText style={styles.quoteText}>
+                  "I am worthy of love and happiness."
+                </ThemedText>
+              </View>
+              <View style={styles.fullCarouselCard}>
+                <ThemedText style={styles.carouselTitle}>Daily Affirmations</ThemedText>
+                <ThemedText style={styles.quoteText}>
+                  "I trust the journey of my life."
+                </ThemedText>
+              </View>
+              <View style={styles.fullCarouselCard}>
+                <ThemedText style={styles.carouselTitle}>Daily Affirmations</ThemedText>
+                <ThemedText style={styles.quoteText}>
+                  "I am at peace with who I am."
+                </ThemedText>
+              </View>
+            </ScrollView>
 
-            <View style={styles.carouselContainer}>
-              <ThemedText style={styles.carouselTitle}>Practise a Breathing Exercise</ThemedText>
-              <ScrollView
-                horizontal
-                pagingEnabled
-                showsHorizontalScrollIndicator={false}
-                style={styles.carousel}
-                contentContainerStyle={styles.carouselContent}
-              >
-                <View style={styles.carouselCard}>
-                  <ThemedText style={styles.exerciseName}>Box Breathing</ThemedText>
-                  <Pressable style={styles.getStartedButton}>
-                    <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
-                  </Pressable>
-                </View>
-                <View style={styles.carouselCard}>
-                  <ThemedText style={styles.exerciseName}>4-7-8 Relaxation</ThemedText>
-                  <Pressable style={styles.getStartedButton}>
-                    <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
-                  </Pressable>
-                </View>
-                <View style={styles.carouselCard}>
-                  <ThemedText style={styles.exerciseName}>Deep Belly Breath</ThemedText>
-                  <Pressable style={styles.getStartedButton}>
-                    <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
-                  </Pressable>
-                </View>
-              </ScrollView>
-            </View>
+            <ScrollView
+              horizontal
+              pagingEnabled
+              showsHorizontalScrollIndicator={false}
+              style={styles.carouselWrapper}
+              contentContainerStyle={styles.carouselWrapperContent}
+            >
+              <View style={styles.fullCarouselCard}>
+                <ThemedText style={styles.carouselTitle}>Breathing Exercises</ThemedText>
+                <ThemedText style={styles.exerciseName}>Box Breathing</ThemedText>
+                <Pressable style={styles.getStartedButton}>
+                  <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
+                </Pressable>
+              </View>
+              <View style={styles.fullCarouselCard}>
+                <ThemedText style={styles.carouselTitle}>Breathing Exercises</ThemedText>
+                <ThemedText style={styles.exerciseName}>4-7-8 Relaxation</ThemedText>
+                <Pressable style={styles.getStartedButton}>
+                  <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
+                </Pressable>
+              </View>
+              <View style={styles.fullCarouselCard}>
+                <ThemedText style={styles.carouselTitle}>Breathing Exercises</ThemedText>
+                <ThemedText style={styles.exerciseName}>Deep Belly Breath</ThemedText>
+                <Pressable style={styles.getStartedButton}>
+                  <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
+                </Pressable>
+              </View>
+            </ScrollView>
           </View>
         </View>
       </View>
@@ -435,11 +435,20 @@ const styles = StyleSheet.create({
     flex: 1,
     gap: 8,
   },
-  carouselContainer: {
+  carouselWrapper: {
     flex: 1,
+  },
+  carouselWrapperContent: {
+    alignItems: "stretch",
+  },
+  fullCarouselCard: {
+    width: 160,
     backgroundColor: Colors.light.cardBackground,
     borderRadius: 16,
-    padding: 10,
+    padding: 12,
+    marginRight: 8,
+    justifyContent: "center",
+    alignItems: "center",
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.03,
@@ -447,22 +456,11 @@ const styles = StyleSheet.create({
     elevation: 1,
   },
   carouselTitle: {
-    fontSize: 11,
+    fontSize: 13,
     fontWeight: "600",
     color: Colors.light.text,
-    marginBottom: 6,
-  },
-  carousel: {
-    flex: 1,
-  },
-  carouselContent: {
-    alignItems: "center",
-  },
-  carouselCard: {
-    width: 140,
-    justifyContent: "center",
-    alignItems: "center",
-    paddingHorizontal: 4,
+    marginBottom: 8,
+    textAlign: "center",
   },
   exerciseName: {
     fontSize: 12,
