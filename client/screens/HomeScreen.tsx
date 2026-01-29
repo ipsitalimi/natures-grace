@@ -584,9 +584,10 @@ const styles = StyleSheet.create({
   },
   harGharTitle: {
     fontSize: 14,
-    fontWeight: "600",
-    color: Colors.light.accent,
-    marginBottom: 8,
+    fontWeight: "700",
+    color: Colors.light.text,
+    marginBottom: 6,
+    textAlign: "center",
   },
   bulletList: {
     marginBottom: 10,
