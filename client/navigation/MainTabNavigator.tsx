@@ -103,7 +103,7 @@ export default function MainTabNavigator() {
       screenOptions={{
         tabBarActiveTintColor: Colors.light.tabIconSelected,
         tabBarInactiveTintColor: Colors.light.tabIconDefault,
-        tabBarShowLabel: false,
+        tabBarShowLabel: true,
         tabBarStyle: {
           backgroundColor: Colors.light.backgroundRoot,
           borderTopWidth: 0,
@@ -156,7 +156,7 @@ export default function MainTabNavigator() {
         name="MoodTab"
         component={MoodScreen}
         options={{
-          title: "Mood",
+          title: "Journal",
           tabBarIcon: () => null,
         }}
       />
