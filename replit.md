@@ -50,6 +50,7 @@ Critical UI requirements from design guidelines:
 client/           # React Native frontend
   components/     # Reusable UI components
   constants/      # Theme, colors, spacing
+  data/           # Mock data (practitioners.ts)
   hooks/          # Custom React hooks
   lib/            # Utilities (query client, API helpers)
   navigation/     # Navigation configuration
@@ -61,6 +62,14 @@ server/           # Express backend
 shared/           # Shared code between client/server
   schema.ts       # Drizzle database schema
 ```
+
+### Wellness Flow (Section 3)
+- **Categories**: Healings, Counseling, Therapies, Spiritual Guidance
+- **Navigation**: Wellness cards → CategoryDetailScreen → PractitionerProfileScreen → Placeholder Booking
+- **Mock Data**: `client/data/practitioners.ts` - 14 practitioners across 4 categories
+- **Screens**:
+  - `CategoryDetailScreen`: Shows category description + practitioner list
+  - `PractitionerProfileScreen`: Shows photo, bio, experience, certifications, rating, price, "Book Session" button
 
 ## External Dependencies
 
