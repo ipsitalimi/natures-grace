@@ -302,7 +302,7 @@ export default function HomeScreen() {
               contentContainerStyle={styles.carouselWrapperContent}
             >
               <View style={styles.fullCarouselCard}>
-                <ThemedText style={styles.carouselTitle}>Breathing Exercises</ThemedText>
+                <ThemedText style={styles.carouselTitle} numberOfLines={1}>Breathing Exercises</ThemedText>
                 <ThemedText style={styles.exerciseName}>Box Breathing</ThemedText>
                 <Pressable style={styles.getStartedButton}>
                   <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
@@ -310,7 +310,7 @@ export default function HomeScreen() {
                 </Pressable>
               </View>
               <View style={styles.fullCarouselCard}>
-                <ThemedText style={styles.carouselTitle}>Breathing Exercises</ThemedText>
+                <ThemedText style={styles.carouselTitle} numberOfLines={1}>Breathing Exercises</ThemedText>
                 <ThemedText style={styles.exerciseName}>4-7-8 Relaxation</ThemedText>
                 <Pressable style={styles.getStartedButton}>
                   <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
@@ -318,7 +318,7 @@ export default function HomeScreen() {
                 </Pressable>
               </View>
               <View style={styles.fullCarouselCard}>
-                <ThemedText style={styles.carouselTitle}>Breathing Exercises</ThemedText>
+                <ThemedText style={styles.carouselTitle} numberOfLines={1}>Breathing Exercises</ThemedText>
                 <ThemedText style={styles.exerciseName}>Deep Belly Breath</ThemedText>
                 <Pressable style={styles.getStartedButton}>
                   <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
