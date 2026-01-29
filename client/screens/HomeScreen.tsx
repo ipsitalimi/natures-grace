@@ -1,5 +1,5 @@
-import React, { useState, useRef } from "react";
-import { View, StyleSheet, Pressable, Dimensions, ScrollView, NativeSyntheticEvent, NativeScrollEvent } from "react-native";
+import React from "react";
+import { View, StyleSheet, Pressable, Dimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { Feather } from "@expo/vector-icons";
@@ -173,40 +173,10 @@ function ActionCard({ icon, label, onPress }: ActionCardProps) {
   );
 }
 
-const CARD_WIDTH = 150;
-
-function PaginationDots({ count, activeIndex }: { count: number; activeIndex: number }) {
-  return (
-    <View style={styles.dotsContainer}>
-      {Array.from({ length: count }).map((_, index) => (
-        <View
-          key={index}
-          style={[
-            styles.dot,
-            index === activeIndex && styles.dotActive,
-          ]}
-        />
-      ))}
-    </View>
-  );
-}
-
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const tabBarHeight = useBottomTabBarHeight();
   const userName = "Limi";
-  const [affirmationIndex, setAffirmationIndex] = useState(0);
-  const [breathingIndex, setBreathingIndex] = useState(0);
-
-  const handleAffirmationScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const index = Math.round(event.nativeEvent.contentOffset.x / CARD_WIDTH);
-    setAffirmationIndex(index);
-  };
-
-  const handleBreathingScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const index = Math.round(event.nativeEvent.contentOffset.x / CARD_WIDTH);
-    setBreathingIndex(index);
-  };
 
   return (
     <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
@@ -280,78 +250,6 @@ export default function HomeScreen() {
             </Pressable>
           </View>
 
-          <View style={styles.rightCardsColumn}>
-            <View style={styles.carouselSection}>
-              <ScrollView
-                horizontal
-                pagingEnabled
-                showsHorizontalScrollIndicator={false}
-                style={styles.carouselWrapper}
-                contentContainerStyle={styles.carouselWrapperContent}
-                onScroll={handleAffirmationScroll}
-                scrollEventThrottle={16}
-                snapToInterval={CARD_WIDTH}
-                decelerationRate="fast"
-              >
-                <View style={styles.fullCarouselCard}>
-                  <ThemedText style={styles.carouselTitle}>Daily Affirmations</ThemedText>
-                  <ThemedText style={styles.quoteText}>
-                    "I am worthy of love and happiness."
-                  </ThemedText>
-                </View>
-                <View style={styles.fullCarouselCard}>
-                  <ThemedText style={styles.carouselTitle}>Daily Affirmations</ThemedText>
-                  <ThemedText style={styles.quoteText}>
-                    "I trust the journey of my life."
-                  </ThemedText>
-                </View>
-                <View style={styles.fullCarouselCard}>
-                  <ThemedText style={styles.carouselTitle}>Daily Affirmations</ThemedText>
-                  <ThemedText style={styles.quoteText}>
-                    "I am at peace with who I am."
-                  </ThemedText>
-                </View>
-              </ScrollView>
-              <PaginationDots count={3} activeIndex={affirmationIndex} />
-            </View>
-
-            <View style={styles.carouselSection}>
-              <ScrollView
-                horizontal
-                pagingEnabled
-                showsHorizontalScrollIndicator={false}
-                style={styles.carouselWrapper}
-                contentContainerStyle={styles.carouselWrapperContent}
-                onScroll={handleBreathingScroll}
-                scrollEventThrottle={16}
-                snapToInterval={CARD_WIDTH}
-                decelerationRate="fast"
-              >
-                <View style={styles.fullCarouselCard}>
-                  <ThemedText style={styles.carouselTitle}>Breathing Exercises</ThemedText>
-                  <ThemedText style={styles.exerciseName}>Box Breathing</ThemedText>
-                  <Pressable style={styles.getStartedButton}>
-                    <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
-                  </Pressable>
-                </View>
-                <View style={styles.fullCarouselCard}>
-                  <ThemedText style={styles.carouselTitle}>Breathing Exercises</ThemedText>
-                  <ThemedText style={styles.exerciseName}>4-7-8 Relaxation</ThemedText>
-                  <Pressable style={styles.getStartedButton}>
-                    <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
-                  </Pressable>
-                </View>
-                <View style={styles.fullCarouselCard}>
-                  <ThemedText style={styles.carouselTitle}>Breathing Exercises</ThemedText>
-                  <ThemedText style={styles.exerciseName}>Deep Belly Breath</ThemedText>
-                  <Pressable style={styles.getStartedButton}>
-                    <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
-                  </Pressable>
-                </View>
-              </ScrollView>
-              <PaginationDots count={3} activeIndex={breathingIndex} />
-            </View>
-          </View>
         </View>
       </View>
     </View>
@@ -475,75 +373,6 @@ const styles = StyleSheet.create({
     shadowRadius: 2,
     elevation: 1,
   },
-  rightCardsColumn: {
-    flex: 1,
-    justifyContent: "space-between",
-  },
-  carouselSection: {
-    flex: 1,
-    justifyContent: "center",
-  },
-  carouselWrapper: {
-    flexGrow: 0,
-  },
-  carouselWrapperContent: {
-    alignItems: "center",
-  },
-  fullCarouselCard: {
-    width: 150,
-    backgroundColor: Colors.light.cardBackground,
-    borderRadius: 14,
-    paddingVertical: 10,
-    paddingHorizontal: 10,
-    justifyContent: "center",
-    alignItems: "center",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.03,
-    shadowRadius: 2,
-    elevation: 1,
-  },
-  carouselTitle: {
-    fontSize: 11,
-    fontWeight: "600",
-    color: Colors.light.text,
-    marginBottom: 4,
-    textAlign: "center",
-  },
-  dotsContainer: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    paddingTop: 3,
-    gap: 4,
-  },
-  dot: {
-    width: 5,
-    height: 5,
-    borderRadius: 2.5,
-    backgroundColor: Colors.light.divider,
-  },
-  dotActive: {
-    backgroundColor: Colors.light.accent,
-  },
-  exerciseName: {
-    fontSize: 11,
-    fontWeight: "500",
-    color: Colors.light.text,
-    textAlign: "center",
-    marginBottom: 4,
-  },
-  getStartedButton: {
-    backgroundColor: Colors.light.accent,
-    borderRadius: 6,
-    paddingVertical: 4,
-    paddingHorizontal: 10,
-  },
-  getStartedText: {
-    fontSize: 9,
-    color: "#FFFFFF",
-    fontWeight: "500",
-  },
   placeholderImage: {
     flex: 1,
     backgroundColor: Colors.light.backgroundSecondary,
@@ -568,16 +397,6 @@ const styles = StyleSheet.create({
   sessionTime: {
     fontSize: 12,
     color: Colors.light.textSecondary,
-  },
-  cardSpacer: {
-    flex: 1,
-  },
-  quoteText: {
-    fontSize: 11,
-    color: Colors.light.textSecondary,
-    fontStyle: "italic",
-    lineHeight: 15,
-    textAlign: "center",
   },
   openWellnessButton: {
     flexDirection: "row",
