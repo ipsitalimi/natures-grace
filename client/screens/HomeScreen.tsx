@@ -237,6 +237,8 @@ const styles = StyleSheet.create({
   userName: {
     fontWeight: "600",
     fontStyle: "italic",
+    color: Colors.light.accent,
+    fontSize: 20,
   },
   subGreeting: {
     fontSize: 15,
