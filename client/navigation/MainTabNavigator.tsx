@@ -1,7 +1,7 @@
 import React from "react";
-import { StyleSheet, Platform } from "react-native";
+import { StyleSheet, Platform, View } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import Svg, { Path, Circle } from "react-native-svg";
+import Svg, { Path, Circle, Rect, Line } from "react-native-svg";
 
 import HomeScreen from "@/screens/HomeScreen";
 import WellnessScreen from "@/screens/WellnessScreen";
@@ -96,13 +96,41 @@ function ProfileIcon({ color, size }: { color: string; size: number }) {
   );
 }
 
+function JournalIcon({ color, size }: { color: string; size: number }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <Rect x="4" y="3" width="16" height="18" rx="2" stroke={color} strokeWidth="1.8" fill="none" />
+      <Line x1="8" y1="7" x2="16" y2="7" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+      <Line x1="8" y1="11" x2="16" y2="11" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+      <Line x1="8" y1="15" x2="12" y2="15" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+    </Svg>
+  );
+}
+
+function TabIcon({ children, focused }: { children: React.ReactNode; focused: boolean }) {
+  return (
+    <View style={{ alignItems: "center" }}>
+      {children}
+      {focused ? (
+        <View style={{ 
+          width: 20, 
+          height: 3, 
+          backgroundColor: Colors.light.accent, 
+          borderRadius: 2, 
+          marginTop: 4 
+        }} />
+      ) : null}
+    </View>
+  );
+}
+
 export default function MainTabNavigator() {
   return (
     <Tab.Navigator
       initialRouteName="HomeTab"
       screenOptions={{
-        tabBarActiveTintColor: Colors.light.tabIconSelected,
-        tabBarInactiveTintColor: Colors.light.tabIconDefault,
+        tabBarActiveTintColor: Colors.light.accent,
+        tabBarInactiveTintColor: Colors.light.accent,
         tabBarShowLabel: true,
         tabBarStyle: {
           backgroundColor: Colors.light.backgroundRoot,
@@ -121,6 +149,7 @@ export default function MainTabNavigator() {
           fontSize: 11,
           fontWeight: "500",
           marginTop: 2,
+          color: Colors.light.accent,
         },
         tabBarIconStyle: {
           marginBottom: 0,
@@ -133,7 +162,11 @@ export default function MainTabNavigator() {
         component={HomeScreen}
         options={{
           title: "Home",
-          tabBarIcon: () => null,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon focused={focused}>
+              <HomeIcon color={Colors.light.accent} size={24} />
+            </TabIcon>
+          ),
         }}
       />
       <Tab.Screen
@@ -141,7 +174,11 @@ export default function MainTabNavigator() {
         component={WellnessScreen}
         options={{
           title: "Wellness",
-          tabBarIcon: () => null,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon focused={focused}>
+              <WellnessIcon color={Colors.light.accent} size={24} />
+            </TabIcon>
+          ),
         }}
       />
       <Tab.Screen
@@ -149,7 +186,11 @@ export default function MainTabNavigator() {
         component={CommunityScreen}
         options={{
           title: "Community",
-          tabBarIcon: () => null,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon focused={focused}>
+              <CommunityIcon color={Colors.light.accent} size={24} />
+            </TabIcon>
+          ),
         }}
       />
       <Tab.Screen
@@ -157,7 +198,11 @@ export default function MainTabNavigator() {
         component={MoodScreen}
         options={{
           title: "Journal",
-          tabBarIcon: () => null,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon focused={focused}>
+              <JournalIcon color={Colors.light.accent} size={24} />
+            </TabIcon>
+          ),
         }}
       />
       <Tab.Screen
