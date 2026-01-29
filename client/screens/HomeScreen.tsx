@@ -237,27 +237,33 @@ export default function HomeScreen() {
         </View>
 
         <View style={styles.infoCardsRow}>
-          <View style={styles.infoCard}>
+          <View style={styles.sessionCard}>
             <ThemedText style={styles.infoCardTitle}>Your Next Session</ThemedText>
             <ThemedText style={styles.sessionName}>Reiki with Ms Neelam</ThemedText>
             <ThemedText style={styles.sessionTime}>Today at 3:00 PM</ThemedText>
-            <View style={styles.cardSpacer} />
+            <View style={styles.placeholderImage}>
+              <Feather name="image" size={32} color={Colors.light.divider} />
+            </View>
             <Pressable style={styles.openWellnessButton}>
               <ThemedText style={styles.openWellnessText}>View Details</ThemedText>
               <Feather name="chevron-right" size={12} color="#FFFFFF" />
             </Pressable>
           </View>
 
-          <View style={styles.infoCard}>
-            <ThemedText style={styles.infoCardTitle}>Daily Inspiration</ThemedText>
-            <ThemedText style={styles.quoteText}>
-              "Be gentle with yourself today."
-            </ThemedText>
-            <View style={styles.cardSpacer} />
-            <Pressable style={styles.openWellnessButton}>
-              <ThemedText style={styles.openWellnessText}>Open Wellness</ThemedText>
-              <Feather name="chevron-right" size={12} color="#FFFFFF" />
-            </Pressable>
+          <View style={styles.rightCardsColumn}>
+            <View style={styles.smallCard}>
+              <ThemedText style={styles.infoCardTitle}>Daily Inspiration</ThemedText>
+              <ThemedText style={styles.quoteText}>
+                "Be gentle with yourself today."
+              </ThemedText>
+            </View>
+
+            <View style={styles.smallCard}>
+              <ThemedText style={styles.infoCardTitle}>Wellness Tip</ThemedText>
+              <ThemedText style={styles.quoteText}>
+                Start your day with intention.
+              </ThemedText>
+            </View>
           </View>
         </View>
       </View>
@@ -285,10 +291,10 @@ const styles = StyleSheet.create({
   },
   titleSection: {
     alignItems: "center",
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing["2xl"],
   },
   appTitle: {
-    fontSize: 28,
+    fontSize: 34,
     fontWeight: "600",
     color: Colors.light.accent,
     fontFamily: "ui-serif",
@@ -371,7 +377,7 @@ const styles = StyleSheet.create({
     gap: 12,
     flex: 1,
   },
-  infoCard: {
+  sessionCard: {
     flex: 1,
     backgroundColor: Colors.light.cardBackground,
     borderRadius: 16,
@@ -381,6 +387,30 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.03,
     shadowRadius: 2,
     elevation: 1,
+  },
+  rightCardsColumn: {
+    flex: 1,
+    gap: 10,
+  },
+  smallCard: {
+    flex: 1,
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: 16,
+    padding: 12,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.03,
+    shadowRadius: 2,
+    elevation: 1,
+  },
+  placeholderImage: {
+    flex: 1,
+    backgroundColor: Colors.light.backgroundSecondary,
+    borderRadius: 10,
+    marginVertical: 10,
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 60,
   },
   infoCardTitle: {
     fontSize: 13,
