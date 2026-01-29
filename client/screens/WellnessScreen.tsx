@@ -135,13 +135,13 @@ export default function WellnessScreen() {
             <CategoryCard
               icon={<LeafIcon size={32} color={Colors.light.accent} />}
               title="Healings"
-              description="Restorative energy-based sessions for grounding and balance."
+              description="Reiki, Chakra Healing, and energy balancing"
               buttonText="Explore"
             />
             <CategoryCard
               icon={<HeartIcon size={32} color={Colors.light.accent} />}
               title="Counseling"
-              description="Supportive conversations when emotions feel tangled."
+              description="Emotional and spiritual support"
               buttonText="Find Help"
             />
           </View>
@@ -149,13 +149,13 @@ export default function WellnessScreen() {
             <CategoryCard
               icon={<MindIcon size={32} color={Colors.light.accent} />}
               title="Therapies"
-              description="Holistic body-mind alignment and lifestyle guidance."
+              description="Naturopathy and holistic treatments"
               buttonText="View All"
             />
             <CategoryCard
               icon={<StarIcon size={32} color={Colors.light.accent} />}
-              title="Guidance"
-              description="Insight-focused sessions for perspective and clarity."
+              title="Spiritual Guidance"
+              description="Tarot readings and intuitive insights"
               buttonText="Seek Now"
             />
           </View>
