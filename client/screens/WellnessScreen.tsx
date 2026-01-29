@@ -2,12 +2,21 @@ import React, { useState } from "react";
 import { View, StyleSheet, ScrollView, Pressable, Image } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
+import { useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Feather } from "@expo/vector-icons";
 import Svg, { Path, Circle, Rect } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
+
+type RootStackParamList = {
+  CategoryDetail: { categoryId: string };
+  Placeholder: { title: string };
+};
+
+type WellnessNavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 function LeafIcon({ size = 24, color = Colors.light.accent }: { size?: number; color?: string }) {
   return (
@@ -70,9 +79,10 @@ interface CategoryCardProps {
   title: string;
   description: string;
   buttonText: string;
+  onPress: () => void;
 }
 
-function CategoryCard({ icon, title, description, buttonText }: CategoryCardProps) {
+function CategoryCard({ icon, title, description, buttonText, onPress }: CategoryCardProps) {
   return (
     <View style={styles.categoryCard}>
       <View style={styles.categoryIconContainer}>
@@ -80,7 +90,7 @@ function CategoryCard({ icon, title, description, buttonText }: CategoryCardProp
       </View>
       <ThemedText style={styles.categoryTitle}>{title}</ThemedText>
       <ThemedText style={styles.categoryDescription}>{description}</ThemedText>
-      <Pressable style={styles.categoryButton}>
+      <Pressable style={styles.categoryButton} onPress={onPress}>
         <ThemedText style={styles.categoryButtonText}>{buttonText}</ThemedText>
         <Feather name="chevron-right" size={12} color="#FFFFFF" />
       </Pressable>
@@ -91,7 +101,12 @@ function CategoryCard({ icon, title, description, buttonText }: CategoryCardProp
 export default function WellnessScreen() {
   const insets = useSafeAreaInsets();
   const tabBarHeight = useBottomTabBarHeight();
+  const navigation = useNavigation<WellnessNavigationProp>();
   const [drawerVisible, setDrawerVisible] = useState(false);
+
+  const navigateToCategory = (categoryId: string) => {
+    navigation.navigate("CategoryDetail", { categoryId });
+  };
 
   return (
     <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
@@ -110,7 +125,10 @@ export default function WellnessScreen() {
               />
             </Svg>
           </Pressable>
-          <Pressable style={styles.bellButton}>
+          <Pressable 
+            style={styles.bellButton}
+            onPress={() => navigation.navigate("Placeholder", { title: "Notifications" })}
+          >
             <Feather name="bell" size={22} color={Colors.light.accent} />
           </Pressable>
         </View>
@@ -138,12 +156,14 @@ export default function WellnessScreen() {
               title="Healings"
               description="Reiki, Chakra Healing, and energy balancing"
               buttonText="Explore"
+              onPress={() => navigateToCategory("healings")}
             />
             <CategoryCard
               icon={<HeartIcon size={32} color={Colors.light.accent} />}
               title="Counseling"
               description="Emotional and spiritual support"
               buttonText="Find Help"
+              onPress={() => navigateToCategory("counseling")}
             />
           </View>
           <View style={styles.categoriesRow}>
@@ -152,12 +172,14 @@ export default function WellnessScreen() {
               title="Therapies"
               description="Naturopathy and holistic treatments"
               buttonText="View All"
+              onPress={() => navigateToCategory("therapies")}
             />
             <CategoryCard
               icon={<StarIcon size={32} color={Colors.light.accent} />}
               title="Spiritual Guidance"
               description="Tarot readings and intuitive insights"
               buttonText="Seek Now"
+              onPress={() => navigateToCategory("spiritual-guidance")}
             />
           </View>
         </View>
