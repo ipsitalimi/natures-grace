@@ -36,6 +36,8 @@ function getCategoryLabel(category: string): string {
       return "Therapist";
     case "Spiritual Guidance":
       return "Spiritual Guide";
+    case "Financial Guidance":
+      return "Financial Advisor";
     default:
       return "Practitioner";
   }

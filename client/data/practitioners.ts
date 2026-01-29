@@ -215,6 +215,61 @@ const spiritualGuidancePractitioners: Practitioner[] = [
   },
 ];
 
+const financialGuidancePractitioners: Practitioner[] = [
+  {
+    id: "f1",
+    name: "Arun Krishnan",
+    category: "Financial Guidance",
+    photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&h=200&fit=crop&crop=face",
+    bio: "Certified financial planner helping individuals achieve financial peace through mindful money management and long-term planning.",
+    experience: "15 years in Financial Planning",
+    certifications: ["Certified Financial Planner (CFP)", "Chartered Wealth Manager"],
+    rating: 4.9,
+    reviewCount: 287,
+    pricePerSession: 3500,
+    availability: "Mon-Sat",
+  },
+  {
+    id: "f2",
+    name: "Divya Sharma",
+    category: "Financial Guidance",
+    photo: "https://images.unsplash.com/photo-1598550874175-4d0ef436c909?w=200&h=200&fit=crop&crop=face",
+    bio: "Financial wellness coach specializing in helping people overcome money anxiety and build healthy financial habits.",
+    experience: "10 years in Financial Coaching",
+    certifications: ["Accredited Financial Counselor", "Money Mindset Coach"],
+    rating: 4.8,
+    reviewCount: 198,
+    pricePerSession: 2500,
+    availability: "Tue-Sun",
+  },
+  {
+    id: "f3",
+    name: "Rajan Verma",
+    category: "Financial Guidance",
+    photo: "https://images.unsplash.com/photo-1556157382-97eda2d62296?w=200&h=200&fit=crop&crop=face",
+    bio: "Retirement planning specialist guiding individuals toward a secure and peaceful financial future.",
+    experience: "18 years in Retirement Planning",
+    certifications: ["Retirement Income Certified Professional", "SEBI Registered Advisor"],
+    rating: 4.7,
+    reviewCount: 234,
+    pricePerSession: 3000,
+    availability: "Mon-Fri",
+  },
+  {
+    id: "f4",
+    name: "Nisha Patel",
+    category: "Financial Guidance",
+    photo: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=200&h=200&fit=crop&crop=face",
+    bio: "Holistic financial advisor integrating life goals with financial planning for balanced prosperity.",
+    experience: "12 years in Holistic Financial Planning",
+    certifications: ["Certified Life Planner", "Financial Wellness Specialist"],
+    rating: 4.8,
+    reviewCount: 167,
+    pricePerSession: 2800,
+    availability: "Wed-Mon",
+  },
+];
+
 export const categories: Category[] = [
   {
     id: "healings",
@@ -239,6 +294,12 @@ export const categories: Category[] = [
     name: "Spiritual Guidance",
     description: "Seek wisdom and clarity on your spiritual path. Our guides offer intuitive readings, astrology, and meditation guidance to illuminate your journey.",
     practitioners: spiritualGuidancePractitioners,
+  },
+  {
+    id: "financial-guidance",
+    name: "Financial Guidance",
+    description: "Find peace in your financial journey. Our advisors offer mindful money management, planning guidance, and support to help you build a secure future.",
+    practitioners: financialGuidancePractitioners,
   },
 ];
 

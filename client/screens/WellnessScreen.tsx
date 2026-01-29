@@ -74,6 +74,20 @@ function StarIcon({ size = 24, color = Colors.light.accent }: { size?: number; c
   );
 }
 
+function CoinIcon({ size = 24, color = Colors.light.accent }: { size?: number; color?: string }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <Circle cx="12" cy="12" r="9" stroke={color} strokeWidth="1.8" fill="none" />
+      <Path
+        d="M12 7V17M9 9.5C9 8.5 10 8 12 8C14 8 15 8.8 15 10C15 11.2 14 11.5 12 12C10 12.5 9 13 9 14C9 15.2 10 16 12 16C14 16 15 15.5 15 14.5"
+        stroke={color}
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </Svg>
+  );
+}
+
 interface CategoryCardProps {
   icon: React.ReactNode;
   title: string;
@@ -180,6 +194,15 @@ export default function WellnessScreen() {
               description="Tarot readings and intuitive insights"
               buttonText="Seek Now"
               onPress={() => navigateToCategory("spiritual-guidance")}
+            />
+          </View>
+          <View style={styles.categoriesRow}>
+            <CategoryCard
+              icon={<CoinIcon size={32} color={Colors.light.accent} />}
+              title="Financial Guidance"
+              description="Mindful money management and planning"
+              buttonText="Get Advice"
+              onPress={() => navigateToCategory("financial-guidance")}
             />
           </View>
         </View>
