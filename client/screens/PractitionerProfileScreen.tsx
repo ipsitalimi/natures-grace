@@ -13,6 +13,7 @@ import { getPractitionerById } from "@/data/practitioners";
 type RootStackParamList = {
   PractitionerProfile: { practitionerId: string };
   Placeholder: { title: string };
+  BookSession: { practitionerId: string };
 };
 
 type PractitionerProfileRouteProp = RouteProp<RootStackParamList, "PractitionerProfile">;
@@ -147,7 +148,7 @@ export default function PractitionerProfileScreen() {
 
           <Pressable
             style={styles.bookButton}
-            onPress={() => navigation.navigate("Placeholder", { title: "Book Session" })}
+            onPress={() => navigation.navigate("BookSession", { practitionerId })}
           >
             <ThemedText style={styles.bookButtonText}>Book Session</ThemedText>
           </Pressable>

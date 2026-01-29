@@ -5,6 +5,7 @@ import ModalScreen from "@/screens/ModalScreen";
 import PlaceholderScreen from "@/screens/PlaceholderScreen";
 import CategoryDetailScreen from "@/screens/CategoryDetailScreen";
 import PractitionerProfileScreen from "@/screens/PractitionerProfileScreen";
+import BookSessionScreen from "@/screens/BookSessionScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type RootStackParamList = {
@@ -13,6 +14,7 @@ export type RootStackParamList = {
   Placeholder: { title: string };
   CategoryDetail: { categoryId: string };
   PractitionerProfile: { practitionerId: string };
+  BookSession: { practitionerId: string };
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -48,6 +50,11 @@ export default function RootStackNavigator() {
       <Stack.Screen
         name="PractitionerProfile"
         component={PractitionerProfileScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="BookSession"
+        component={BookSessionScreen}
         options={{ headerShown: false }}
       />
     </Stack.Navigator>
