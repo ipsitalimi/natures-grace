@@ -1,13 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import { View, StyleSheet, ScrollView, Pressable, Image } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
-import { useNavigation } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
 import Svg, { Path, Circle, Rect } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
+import ProfileDrawer from "@/components/ProfileDrawer";
 
 function LeafIcon({ size = 24, color = Colors.light.accent }: { size?: number; color?: string }) {
   return (
@@ -91,13 +91,14 @@ function CategoryCard({ icon, title, description, buttonText }: CategoryCardProp
 export default function WellnessScreen() {
   const insets = useSafeAreaInsets();
   const tabBarHeight = useBottomTabBarHeight();
-  const navigation = useNavigation();
+  const [drawerVisible, setDrawerVisible] = useState(false);
 
   return (
     <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
+      <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
       <View style={styles.content}>
         <View style={styles.topBar}>
-          <Pressable style={styles.profileButton} onPress={() => navigation.navigate("ProfileTab" as never)}>
+          <Pressable style={styles.profileButton} onPress={() => setDrawerVisible(true)}>
             <Svg width={22} height={22} viewBox="0 0 24 24" fill="none">
               <Circle cx="12" cy="8" r="4" fill={Colors.light.accent} opacity={0.8} />
               <Path
