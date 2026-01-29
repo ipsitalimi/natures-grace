@@ -1,30 +1,37 @@
 import { Platform } from "react-native";
 
-const tintColorLight = "#007AFF";
-const tintColorDark = "#0A84FF";
-
 export const Colors = {
   light: {
-    text: "#11181C",
+    text: "#3A3A3A",
+    textSecondary: "#6B7C61",
     buttonText: "#FFFFFF",
-    tabIconDefault: "#687076",
-    tabIconSelected: tintColorLight,
-    link: "#007AFF",
-    backgroundRoot: "#FFFFFF", // Elevation 0
-    backgroundDefault: "#F2F2F2", // Elevation 1
-    backgroundSecondary: "#E6E6E6", // Elevation 2
-    backgroundTertiary: "#D9D9D9", // Elevation 3
+    tabIconDefault: "#9BA6A0",
+    tabIconSelected: "#6B7C61",
+    link: "#6B7C61",
+    primary: "#A8B5A0",
+    accent: "#6B7C61",
+    backgroundRoot: "#F7F5F2",
+    backgroundDefault: "#FDFCFA",
+    backgroundSecondary: "#F0EDE8",
+    backgroundTertiary: "#E8E5E0",
+    cardBackground: "#FDFCFA",
+    divider: "#E0DDD8",
   },
   dark: {
-    text: "#ECEDEE",
+    text: "#E8E5E0",
+    textSecondary: "#A8B5A0",
     buttonText: "#FFFFFF",
-    tabIconDefault: "#9BA1A6",
-    tabIconSelected: tintColorDark,
-    link: "#0A84FF",
-    backgroundRoot: "#1F2123", // Elevation 0
-    backgroundDefault: "#2A2C2E", // Elevation 1
-    backgroundSecondary: "#353739", // Elevation 2
-    backgroundTertiary: "#404244", // Elevation 3
+    tabIconDefault: "#6B7C61",
+    tabIconSelected: "#A8B5A0",
+    link: "#A8B5A0",
+    primary: "#A8B5A0",
+    accent: "#6B7C61",
+    backgroundRoot: "#1A1D1A",
+    backgroundDefault: "#232823",
+    backgroundSecondary: "#2D322D",
+    backgroundTertiary: "#373C37",
+    cardBackground: "#232823",
+    divider: "#3A3F3A",
   },
 };
 
@@ -91,15 +98,28 @@ export const Typography = {
   },
 };
 
+export const Shadows = {
+  soft: {
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+    elevation: 1,
+  },
+  medium: {
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+};
+
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
     sans: "system-ui",
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
     serif: "ui-serif",
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
     rounded: "ui-rounded",
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
     mono: "ui-monospace",
   },
   default: {

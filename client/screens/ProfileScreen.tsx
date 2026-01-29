@@ -1,26 +1,51 @@
+import React from "react";
+import { View, StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useHeaderHeight } from "@react-navigation/elements";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 
-import { KeyboardAwareScrollViewCompat } from "@/components/KeyboardAwareScrollViewCompat";
-import { useTheme } from "@/hooks/useTheme";
-import { Spacing } from "@/constants/theme";
+import { ThemedText } from "@/components/ThemedText";
+import { Colors, Spacing } from "@/constants/theme";
 
 export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
-  const headerHeight = useHeaderHeight();
   const tabBarHeight = useBottomTabBarHeight();
-  const { theme } = useTheme();
 
   return (
-    <KeyboardAwareScrollViewCompat
-      style={{ flex: 1, backgroundColor: theme.backgroundRoot }}
-      contentContainerStyle={{
-        paddingTop: headerHeight + Spacing.xl,
-        paddingBottom: tabBarHeight + Spacing.xl,
-        paddingHorizontal: Spacing.lg,
-      }}
-      scrollIndicatorInsets={{ bottom: insets.bottom }}
-    />
+    <View
+      style={[
+        styles.container,
+        {
+          paddingTop: insets.top + Spacing.xl,
+          paddingBottom: tabBarHeight + Spacing.xl,
+        },
+      ]}
+    >
+      <ThemedText style={styles.title}>Profile</ThemedText>
+      <ThemedText style={styles.subtitle}>
+        Manage your account and preferences
+      </ThemedText>
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: Colors.light.backgroundRoot,
+    paddingHorizontal: Spacing.lg,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "600",
+    color: Colors.light.text,
+    marginBottom: Spacing.sm,
+    fontFamily: "ui-serif",
+  },
+  subtitle: {
+    fontSize: 16,
+    color: Colors.light.textSecondary,
+    textAlign: "center",
+  },
+});
