@@ -179,16 +179,16 @@ export default function HomeScreen() {
   const userName = "Limi";
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + 6 }]}>
+    <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
       <View style={[styles.content, { paddingBottom: 6 }]}>
         <View style={styles.topBar}>
-          <View style={styles.logoContainer}>
-            <LotusIcon size={24} color={Colors.light.accent} />
-            <ThemedText style={styles.logoText}>Nature's Grace</ThemedText>
-          </View>
           <Pressable style={styles.bellButton}>
-            <Feather name="bell" size={20} color={Colors.light.accent} />
+            <Feather name="bell" size={22} color={Colors.light.accent} />
           </Pressable>
+        </View>
+
+        <View style={styles.titleSection}>
+          <ThemedText style={styles.appTitle}>Nature's Grace</ThemedText>
         </View>
 
         <View style={styles.greetingSection}>
@@ -276,27 +276,27 @@ const styles = StyleSheet.create({
   },
   topBar: {
     flexDirection: "row",
-    justifyContent: "space-between",
+    justifyContent: "flex-end",
     alignItems: "center",
-    marginBottom: Spacing.md,
-  },
-  logoContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-  },
-  logoText: {
-    fontSize: 18,
-    fontWeight: "500",
-    color: Colors.light.text,
-    fontFamily: "ui-serif",
+    marginBottom: Spacing.xs,
   },
   bellButton: {
-    padding: 4,
+    padding: 6,
+  },
+  titleSection: {
+    alignItems: "center",
+    marginBottom: Spacing.lg,
+  },
+  appTitle: {
+    fontSize: 28,
+    fontWeight: "600",
+    color: Colors.light.accent,
+    fontFamily: "ui-serif",
+    letterSpacing: 0.5,
   },
   greetingSection: {
     alignItems: "center",
-    marginBottom: Spacing.md,
+    marginBottom: Spacing.lg,
   },
   greetingText: {
     fontSize: 20,
@@ -315,8 +315,8 @@ const styles = StyleSheet.create({
     color: Colors.light.textSecondary,
   },
   actionsGrid: {
-    gap: 8,
-    marginBottom: Spacing.sm,
+    gap: 10,
+    marginBottom: Spacing.lg,
   },
   actionsRow: {
     flexDirection: "row",
@@ -351,7 +351,7 @@ const styles = StyleSheet.create({
   },
   affirmationSection: {
     alignItems: "center",
-    marginBottom: Spacing.sm,
+    marginBottom: Spacing.lg,
   },
   affirmationText: {
     fontSize: 14,
@@ -368,9 +368,8 @@ const styles = StyleSheet.create({
   },
   infoCardsRow: {
     flexDirection: "row",
-    gap: 10,
+    gap: 12,
     flex: 1,
-    maxHeight: screenHeight * 0.18,
   },
   infoCard: {
     flex: 1,
