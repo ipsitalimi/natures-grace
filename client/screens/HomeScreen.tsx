@@ -172,9 +172,9 @@ export default function HomeScreen() {
             <ThemedText style={styles.sessionName}>Reiki with Anna</ThemedText>
             <ThemedText style={styles.sessionTime}>Today at 3:00 PM</ThemedText>
             <View style={styles.cardSpacer} />
-            <Pressable style={styles.viewDetailsButton}>
-              <ThemedText style={styles.viewDetailsText}>View Details</ThemedText>
-              <Feather name="chevron-right" size={12} color={Colors.light.text} />
+            <Pressable style={styles.openWellnessButton}>
+              <ThemedText style={styles.openWellnessText}>View Details</ThemedText>
+              <Feather name="chevron-right" size={12} color="#FFFFFF" />
             </Pressable>
           </View>
 
@@ -326,16 +326,6 @@ const styles = StyleSheet.create({
   },
   cardSpacer: {
     flex: 1,
-  },
-  viewDetailsButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 2,
-  },
-  viewDetailsText: {
-    fontSize: 12,
-    color: Colors.light.text,
-    fontWeight: "500",
   },
   quoteText: {
     fontSize: 13,
