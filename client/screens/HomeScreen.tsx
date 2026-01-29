@@ -1,5 +1,5 @@
-import React from "react";
-import { View, StyleSheet, Pressable, Dimensions } from "react-native";
+import React, { useState } from "react";
+import { View, StyleSheet, Pressable, Dimensions, ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { Feather } from "@expo/vector-icons";
@@ -251,18 +251,61 @@ export default function HomeScreen() {
           </View>
 
           <View style={styles.rightCardsColumn}>
-            <View style={styles.smallCard}>
-              <ThemedText style={styles.infoCardTitle}>Daily Inspiration</ThemedText>
-              <ThemedText style={styles.quoteText}>
-                "Be gentle with yourself today."
-              </ThemedText>
+            <View style={styles.carouselContainer}>
+              <ThemedText style={styles.carouselTitle}>Daily Affirmations</ThemedText>
+              <ScrollView
+                horizontal
+                pagingEnabled
+                showsHorizontalScrollIndicator={false}
+                style={styles.carousel}
+                contentContainerStyle={styles.carouselContent}
+              >
+                <View style={styles.carouselCard}>
+                  <ThemedText style={styles.quoteText}>
+                    "I am worthy of love and happiness."
+                  </ThemedText>
+                </View>
+                <View style={styles.carouselCard}>
+                  <ThemedText style={styles.quoteText}>
+                    "I trust the journey of my life."
+                  </ThemedText>
+                </View>
+                <View style={styles.carouselCard}>
+                  <ThemedText style={styles.quoteText}>
+                    "I am at peace with who I am."
+                  </ThemedText>
+                </View>
+              </ScrollView>
             </View>
 
-            <View style={styles.smallCard}>
-              <ThemedText style={styles.infoCardTitle}>Wellness Tip</ThemedText>
-              <ThemedText style={styles.quoteText}>
-                Start your day with intention.
-              </ThemedText>
+            <View style={styles.carouselContainer}>
+              <ThemedText style={styles.carouselTitle}>Practise a Breathing Exercise</ThemedText>
+              <ScrollView
+                horizontal
+                pagingEnabled
+                showsHorizontalScrollIndicator={false}
+                style={styles.carousel}
+                contentContainerStyle={styles.carouselContent}
+              >
+                <View style={styles.carouselCard}>
+                  <ThemedText style={styles.exerciseName}>Box Breathing</ThemedText>
+                  <Pressable style={styles.getStartedButton}>
+                    <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
+                  </Pressable>
+                </View>
+                <View style={styles.carouselCard}>
+                  <ThemedText style={styles.exerciseName}>4-7-8 Relaxation</ThemedText>
+                  <Pressable style={styles.getStartedButton}>
+                    <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
+                  </Pressable>
+                </View>
+                <View style={styles.carouselCard}>
+                  <ThemedText style={styles.exerciseName}>Deep Belly Breath</ThemedText>
+                  <Pressable style={styles.getStartedButton}>
+                    <ThemedText style={styles.getStartedText}>Get Started</ThemedText>
+                  </Pressable>
+                </View>
+              </ScrollView>
             </View>
           </View>
         </View>
@@ -390,18 +433,54 @@ const styles = StyleSheet.create({
   },
   rightCardsColumn: {
     flex: 1,
-    gap: 10,
+    gap: 8,
   },
-  smallCard: {
+  carouselContainer: {
     flex: 1,
     backgroundColor: Colors.light.cardBackground,
     borderRadius: 16,
-    padding: 12,
+    padding: 10,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.03,
     shadowRadius: 2,
     elevation: 1,
+  },
+  carouselTitle: {
+    fontSize: 11,
+    fontWeight: "600",
+    color: Colors.light.text,
+    marginBottom: 6,
+  },
+  carousel: {
+    flex: 1,
+  },
+  carouselContent: {
+    alignItems: "center",
+  },
+  carouselCard: {
+    width: 140,
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: 4,
+  },
+  exerciseName: {
+    fontSize: 12,
+    fontWeight: "500",
+    color: Colors.light.text,
+    textAlign: "center",
+    marginBottom: 8,
+  },
+  getStartedButton: {
+    backgroundColor: Colors.light.accent,
+    borderRadius: 8,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+  },
+  getStartedText: {
+    fontSize: 10,
+    color: "#FFFFFF",
+    fontWeight: "500",
   },
   placeholderImage: {
     flex: 1,
