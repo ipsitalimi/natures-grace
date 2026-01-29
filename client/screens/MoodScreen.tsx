@@ -193,28 +193,6 @@ export default function MoodScreen() {
           title="Monthly Overview"
           subtitle="Track your emotional journey"
         />
-
-        <View style={[styles.sectionHeader, { marginTop: 20 }]}>
-          <ThemedText style={styles.sectionTitle}>Prompts</ThemedText>
-        </View>
-
-        <View style={styles.promptsList}>
-          <View style={styles.promptItem}>
-            <ThemedText style={styles.promptItemText}>
-              What brought you peace today?
-            </ThemedText>
-          </View>
-          <View style={styles.promptItem}>
-            <ThemedText style={styles.promptItemText}>
-              What are you grateful for right now?
-            </ThemedText>
-          </View>
-          <View style={styles.promptItem}>
-            <ThemedText style={styles.promptItemText}>
-              How did you nurture your wellbeing?
-            </ThemedText>
-          </View>
-        </View>
       </ScrollView>
     </View>
   );
@@ -242,7 +220,7 @@ const styles = StyleSheet.create({
   },
   titleSection: {
     alignItems: "center",
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.lg + 8,
   },
   scrollView: {
     flex: 1,
@@ -371,27 +349,5 @@ const styles = StyleSheet.create({
     fontSize: 11,
     color: "#FFFFFF",
     fontWeight: "600",
-  },
-  promptsList: {
-    backgroundColor: Colors.light.cardBackground,
-    borderRadius: 14,
-    overflow: "hidden",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.03,
-    shadowRadius: 2,
-    elevation: 1,
-  },
-  promptItem: {
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.light.backgroundRoot,
-  },
-  promptItemText: {
-    fontSize: 14,
-    color: Colors.light.text,
-    fontStyle: "italic",
-    lineHeight: 20,
   },
 });

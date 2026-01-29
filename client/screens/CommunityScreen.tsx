@@ -189,7 +189,7 @@ const styles = StyleSheet.create({
   },
   titleSection: {
     alignItems: "center",
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.lg + 8,
   },
   scrollView: {
     flex: 1,
