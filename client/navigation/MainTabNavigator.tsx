@@ -103,6 +103,7 @@ export default function MainTabNavigator() {
       screenOptions={{
         tabBarActiveTintColor: Colors.light.tabIconSelected,
         tabBarInactiveTintColor: Colors.light.tabIconDefault,
+        tabBarShowLabel: false,
         tabBarStyle: {
           backgroundColor: Colors.light.backgroundRoot,
           borderTopWidth: 0,
