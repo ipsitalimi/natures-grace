@@ -98,6 +98,60 @@ function CompassIcon({ size = 28, color = Colors.light.accent }: { size?: number
   );
 }
 
+function ResourcesIcon({ size = 28, color = Colors.light.accent }: { size?: number; color?: string }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 28 28" fill="none">
+      <Rect x="4" y="3" width="9" height="12" rx="1.5" stroke={color} strokeWidth="1.5" fill="none" />
+      <Rect x="15" y="3" width="9" height="12" rx="1.5" stroke={color} strokeWidth="1.5" fill="none" />
+      <Rect x="4" y="17" width="20" height="8" rx="1.5" stroke={color} strokeWidth="1.5" fill="none" />
+      <Line x1="7" y1="21" x2="21" y2="21" stroke={color} strokeWidth="1.5" opacity={0.5} />
+    </Svg>
+  );
+}
+
+function HistoryIcon({ size = 28, color = Colors.light.accent }: { size?: number; color?: string }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 28 28" fill="none">
+      <Circle cx="14" cy="14" r="11" stroke={color} strokeWidth="1.5" fill="none" />
+      <Path
+        d="M14 7V14L18 18"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <Path
+        d="M6 14C6 9.58172 9.58172 6 14 6"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        opacity={0.5}
+      />
+    </Svg>
+  );
+}
+
+function WriteFreelyIcon({ size = 28, color = Colors.light.accent }: { size?: number; color?: string }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 28 28" fill="none">
+      <Path
+        d="M5 22L8 21L22 7L21 6L7 20L5 22Z"
+        fill={color}
+        opacity={0.3}
+      />
+      <Path
+        d="M19.5 4.5L23.5 8.5L8 24H4V20L19.5 4.5Z"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+      <Line x1="16" y1="7" x2="21" y2="12" stroke={color} strokeWidth="1.5" />
+    </Svg>
+  );
+}
+
 interface ActionCardProps {
   icon: React.ReactNode;
   label: string;
@@ -125,8 +179,8 @@ export default function HomeScreen() {
   const userName = "Sarah";
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + 8 }]}>
-      <View style={[styles.content, { paddingBottom: 8 }]}>
+    <View style={[styles.container, { paddingTop: insets.top + 6 }]}>
+      <View style={[styles.content, { paddingBottom: 6 }]}>
         <View style={styles.topBar}>
           <View style={styles.logoContainer}>
             <LotusIcon size={24} color={Colors.light.accent} />
@@ -144,19 +198,35 @@ export default function HomeScreen() {
           <ThemedText style={styles.subGreeting}>How are you feeling today?</ThemedText>
         </View>
 
-        <View style={styles.actionsRow}>
-          <ActionCard
-            icon={<SessionIcon size={28} color={Colors.light.accent} />}
-            label="Start a Session"
-          />
-          <ActionCard
-            icon={<JournalIcon size={28} color={Colors.light.accent} />}
-            label="Reflect & Journal"
-          />
-          <ActionCard
-            icon={<CompassIcon size={28} color={Colors.light.accent} />}
-            label="Explore Wellness"
-          />
+        <View style={styles.actionsGrid}>
+          <View style={styles.actionsRow}>
+            <ActionCard
+              icon={<SessionIcon size={28} color={Colors.light.accent} />}
+              label="Start a Session"
+            />
+            <ActionCard
+              icon={<JournalIcon size={28} color={Colors.light.accent} />}
+              label="Reflect & Journal"
+            />
+            <ActionCard
+              icon={<CompassIcon size={28} color={Colors.light.accent} />}
+              label="Explore Wellness"
+            />
+          </View>
+          <View style={styles.actionsRow}>
+            <ActionCard
+              icon={<ResourcesIcon size={28} color={Colors.light.accent} />}
+              label="Resources"
+            />
+            <ActionCard
+              icon={<HistoryIcon size={28} color={Colors.light.accent} />}
+              label="Session History"
+            />
+            <ActionCard
+              icon={<WriteFreelyIcon size={28} color={Colors.light.accent} />}
+              label="Write Freely"
+            />
+          </View>
         </View>
 
         <View style={styles.affirmationSection}>
@@ -208,7 +278,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.md,
   },
   logoContainer: {
     flexDirection: "row",
@@ -226,7 +296,7 @@ const styles = StyleSheet.create({
   },
   greetingSection: {
     alignItems: "center",
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.md,
   },
   greetingText: {
     fontSize: 20,
@@ -244,17 +314,20 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: Colors.light.textSecondary,
   },
+  actionsGrid: {
+    gap: 8,
+    marginBottom: Spacing.sm,
+  },
   actionsRow: {
     flexDirection: "row",
     justifyContent: "space-between",
     gap: 8,
-    marginBottom: Spacing.md,
   },
   actionCard: {
     flex: 1,
     backgroundColor: Colors.light.cardBackground,
     borderRadius: 14,
-    paddingVertical: 12,
+    paddingVertical: 10,
     paddingHorizontal: 6,
     alignItems: "center",
     shadowColor: "#000",
@@ -268,7 +341,7 @@ const styles = StyleSheet.create({
     transform: [{ scale: 0.98 }],
   },
   actionIconContainer: {
-    marginBottom: 6,
+    marginBottom: 4,
   },
   actionLabel: {
     fontSize: 11,
@@ -278,14 +351,14 @@ const styles = StyleSheet.create({
   },
   affirmationSection: {
     alignItems: "center",
-    marginBottom: Spacing.md,
+    marginBottom: Spacing.sm,
   },
   affirmationText: {
     fontSize: 14,
     color: Colors.light.text,
     fontFamily: "ui-serif",
     fontStyle: "italic",
-    marginBottom: 8,
+    marginBottom: 6,
     textAlign: "center",
   },
   divider: {
@@ -297,13 +370,13 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 10,
     flex: 1,
-    maxHeight: screenHeight * 0.22,
+    maxHeight: screenHeight * 0.18,
   },
   infoCard: {
     flex: 1,
     backgroundColor: Colors.light.cardBackground,
     borderRadius: 16,
-    padding: 14,
+    padding: 12,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.03,
@@ -314,7 +387,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: "600",
     color: Colors.light.text,
-    marginBottom: 6,
+    marginBottom: 4,
   },
   sessionName: {
     fontSize: 14,
@@ -341,8 +414,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     backgroundColor: Colors.light.accent,
     borderRadius: 10,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
+    paddingVertical: 7,
+    paddingHorizontal: 10,
     gap: 4,
   },
   openWellnessText: {
