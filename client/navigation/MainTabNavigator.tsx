@@ -165,6 +165,8 @@ export default function MainTabNavigator() {
         component={ProfileScreen}
         options={{
           tabBarButton: () => null,
+          tabBarStyle: { display: "none" },
+          tabBarItemStyle: { display: "none", width: 0, height: 0 },
         }}
       />
     </Tab.Navigator>
