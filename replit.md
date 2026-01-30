@@ -71,6 +71,17 @@ shared/           # Shared code between client/server
   - `CategoryDetailScreen`: Shows category description + practitioner list
   - `PractitionerProfileScreen`: Shows photo, bio, experience, certifications, rating, price, "Book Session" button
 
+### Journal Feature (Section 4 - Mood Tab)
+- **Main Screen**: `MoodScreen.tsx` - Journal hub with mood selection and navigation
+- **UI-Only Implementation**: No data persistence, resets on reload
+- **Features**:
+  1. **Write Entry**: Opens `JournalEditorScreen` with date, multiline input, save button
+  2. **Mood Selection**: 4 mood chips (Peaceful, Grateful, Anxious, Hopeful) with visual highlight and "Mood recorded" confirmation
+  3. **Recent Entries**: `JournalEntriesListScreen` → `JournalEntryViewScreen` (5 mock entries)
+  4. **Gratitude Log**: `GratitudeScreen` → `AddGratitudeScreen` (5 mock gratitudes)
+  5. **Monthly Overview**: `MonthlyOverviewScreen` with stats blocks and reflective summary
+- **Navigation**: All screens have back button, linear flow, Journal tab always returns to main
+
 ## External Dependencies
 
 ### Core Services
