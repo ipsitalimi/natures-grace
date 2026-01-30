@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { View, StyleSheet, ScrollView, Pressable, Image } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -10,6 +9,7 @@ import Svg, { Path, Circle, Rect } from "react-native-svg";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
+import AppHeader from "@/components/AppHeader";
 
 type RootStackParamList = {
   CategoryDetail: { categoryId: string };
@@ -113,7 +113,6 @@ function CategoryCard({ icon, title, description, buttonText, onPress }: Categor
 }
 
 export default function WellnessScreen() {
-  const insets = useSafeAreaInsets();
   const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation<WellnessNavigationProp>();
   const [drawerVisible, setDrawerVisible] = useState(false);
@@ -123,30 +122,11 @@ export default function WellnessScreen() {
   };
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
+    <View style={styles.container}>
       <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
+      <AppHeader onProfilePress={() => setDrawerVisible(true)} />
+      
       <View style={styles.content}>
-        <View style={styles.topBar}>
-          <Pressable style={styles.profileButton} onPress={() => setDrawerVisible(true)}>
-            <Svg width={22} height={22} viewBox="0 0 24 24" fill="none">
-              <Circle cx="12" cy="8" r="4" fill={Colors.light.accent} opacity={0.8} />
-              <Path
-                d="M4 20C4 16 8 14 12 14C16 14 20 16 20 20"
-                stroke={Colors.light.accent}
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                fill="none"
-              />
-            </Svg>
-          </Pressable>
-          <Pressable 
-            style={styles.bellButton}
-            onPress={() => navigation.navigate("Placeholder", { title: "Notifications" })}
-          >
-            <Feather name="bell" size={22} color={Colors.light.accent} />
-          </Pressable>
-        </View>
-
         <View style={styles.titleSection}>
           <ThemedText style={styles.title}>Wellness</ThemedText>
         </View>
@@ -218,18 +198,6 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingHorizontal: Spacing.lg,
-  },
-  topBar: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: Spacing.xs,
-  },
-  profileButton: {
-    padding: 6,
-  },
-  bellButton: {
-    padding: 6,
   },
   titleSection: {
     alignItems: "center",

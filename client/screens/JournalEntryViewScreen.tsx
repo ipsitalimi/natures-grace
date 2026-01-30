@@ -1,11 +1,13 @@
-import React from "react";
-import { View, StyleSheet, Pressable, ScrollView } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import React, { useState } from "react";
+import { View, StyleSheet, ScrollView } from "react-native";
+import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing } from "@/constants/theme";
+import ProfileDrawer from "@/components/ProfileDrawer";
+import AppHeader from "@/components/AppHeader";
 
 type RouteParams = {
   JournalEntryView: { entryId: string };
@@ -40,26 +42,26 @@ const mockEntriesContent: Record<string, { date: string; fullText: string }> = {
 };
 
 export default function JournalEntryViewScreen() {
-  const insets = useSafeAreaInsets();
+  const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation();
   const route = useRoute<RouteProp<RouteParams, "JournalEntryView">>();
   const { entryId } = route.params;
+  const [drawerVisible, setDrawerVisible] = useState(false);
 
   const entry = mockEntriesContent[entryId] || mockEntriesContent["1"];
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
-      <View style={styles.header}>
-        <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>
-          <Feather name="arrow-left" size={24} color={Colors.light.accent} />
-        </Pressable>
-        <ThemedText style={styles.headerTitle}>Entry</ThemedText>
-        <View style={styles.placeholder} />
-      </View>
+    <View style={styles.container}>
+      <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
+      <AppHeader 
+        showBack 
+        title="Entry" 
+        onProfilePress={() => setDrawerVisible(true)} 
+      />
 
       <ScrollView
         style={styles.scrollView}
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + 20 }]}
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarHeight + 20 }]}
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.dateContainer}>
@@ -79,24 +81,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.light.backgroundRoot,
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: Spacing.lg,
-    marginBottom: Spacing.lg,
-  },
-  backButton: {
-    padding: 6,
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: "600",
-    color: Colors.light.text,
-  },
-  placeholder: {
-    width: 36,
   },
   scrollView: {
     flex: 1,

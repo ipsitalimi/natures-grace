@@ -1,12 +1,14 @@
 import React, { useState } from "react";
 import { View, StyleSheet, TextInput, Pressable, KeyboardAvoidingView, Platform } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
+import ProfileDrawer from "@/components/ProfileDrawer";
+import AppHeader from "@/components/AppHeader";
 
 type RootStackParamList = {
   AddReply: { discussionId: string };
@@ -21,7 +23,7 @@ export default function AddReplyScreen() {
   const navigation = useNavigation<NavigationProp>();
   const route = useRoute<AddReplyRouteProp>();
   const { discussionId } = route.params;
-
+  const [drawerVisible, setDrawerVisible] = useState(false);
   const [replyText, setReplyText] = useState("");
 
   const handleSubmit = () => {
@@ -32,16 +34,15 @@ export default function AddReplyScreen() {
 
   return (
     <KeyboardAvoidingView 
-      style={[styles.container, { paddingTop: insets.top + 12 }]}
+      style={styles.container}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
-      <View style={styles.header}>
-        <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>
-          <Feather name="x" size={22} color={Colors.light.accent} />
-        </Pressable>
-        <ThemedText style={styles.headerTitle}>Add Reply</ThemedText>
-        <View style={styles.placeholder} />
-      </View>
+      <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
+      <AppHeader 
+        showBack 
+        title="Add Reply" 
+        onProfilePress={() => setDrawerVisible(true)} 
+      />
 
       <View style={styles.content}>
         <ThemedText style={styles.prompt}>Share your thoughts with the community</ThemedText>
@@ -80,24 +81,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.light.backgroundRoot,
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: Spacing.lg,
-    marginBottom: Spacing.lg,
-  },
-  backButton: {
-    padding: 6,
-  },
-  headerTitle: {
-    fontSize: 17,
-    fontWeight: "600",
-    color: Colors.light.text,
-  },
-  placeholder: {
-    width: 34,
   },
   content: {
     flex: 1,

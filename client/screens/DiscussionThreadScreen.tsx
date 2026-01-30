@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 import { View, StyleSheet, ScrollView, Pressable } from "react-native";
+import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -8,6 +9,8 @@ import Svg, { Circle, Path } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
+import ProfileDrawer from "@/components/ProfileDrawer";
+import AppHeader from "@/components/AppHeader";
 
 type RootStackParamList = {
   DiscussionThread: { discussionId: string };
@@ -88,22 +91,18 @@ function PersonIcon({ size = 32 }: { size?: number }) {
 
 export default function DiscussionThreadScreen() {
   const insets = useSafeAreaInsets();
+  const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation<NavigationProp>();
   const route = useRoute<DiscussionThreadRouteProp>();
   const { discussionId } = route.params;
+  const [drawerVisible, setDrawerVisible] = useState(false);
 
   const discussion = discussionsData[discussionId];
 
   if (!discussion) {
     return (
-      <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
-        <View style={styles.header}>
-          <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>
-            <Feather name="arrow-left" size={22} color={Colors.light.accent} />
-          </Pressable>
-          <ThemedText style={styles.headerTitle}>Discussion</ThemedText>
-          <View style={styles.placeholder} />
-        </View>
+      <View style={styles.container}>
+        <AppHeader showBack title="Discussion" />
         <View style={styles.emptyState}>
           <ThemedText style={styles.emptyText}>Discussion not found.</ThemedText>
         </View>
@@ -116,18 +115,17 @@ export default function DiscussionThreadScreen() {
   };
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
-      <View style={styles.header}>
-        <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>
-          <Feather name="arrow-left" size={22} color={Colors.light.accent} />
-        </Pressable>
-        <ThemedText style={styles.headerTitle}>Discussion</ThemedText>
-        <View style={styles.placeholder} />
-      </View>
+    <View style={styles.container}>
+      <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
+      <AppHeader 
+        showBack 
+        title="Discussion" 
+        onProfilePress={() => setDrawerVisible(true)} 
+      />
 
       <ScrollView
         style={styles.scrollView}
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + 100 }]}
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarHeight + 100 }]}
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.questionCard}>
@@ -172,24 +170,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.light.backgroundRoot,
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: Spacing.lg,
-    marginBottom: Spacing.lg,
-  },
-  backButton: {
-    padding: 6,
-  },
-  headerTitle: {
-    fontSize: 17,
-    fontWeight: "600",
-    color: Colors.light.text,
-  },
-  placeholder: {
-    width: 34,
   },
   scrollView: {
     flex: 1,

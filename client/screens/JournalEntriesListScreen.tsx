@@ -1,12 +1,14 @@
-import React from "react";
+import React, { useState } from "react";
 import { View, StyleSheet, Pressable, ScrollView } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing } from "@/constants/theme";
+import ProfileDrawer from "@/components/ProfileDrawer";
+import AppHeader from "@/components/AppHeader";
 
 type RootStackParamList = {
   JournalEntryView: { entryId: string };
@@ -61,22 +63,22 @@ function EntryCard({ date, preview, onPress }: EntryCardProps) {
 }
 
 export default function JournalEntriesListScreen() {
-  const insets = useSafeAreaInsets();
+  const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation<NavigationProp>();
+  const [drawerVisible, setDrawerVisible] = useState(false);
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
-      <View style={styles.header}>
-        <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>
-          <Feather name="arrow-left" size={24} color={Colors.light.accent} />
-        </Pressable>
-        <ThemedText style={styles.headerTitle}>Recent Entries</ThemedText>
-        <View style={styles.placeholder} />
-      </View>
+    <View style={styles.container}>
+      <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
+      <AppHeader 
+        showBack 
+        title="Recent Entries" 
+        onProfilePress={() => setDrawerVisible(true)} 
+      />
 
       <ScrollView
         style={styles.scrollView}
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + 20 }]}
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarHeight + 20 }]}
         showsVerticalScrollIndicator={false}
       >
         <ThemedText style={styles.subtitle}>Your past reflections</ThemedText>
@@ -98,24 +100,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.light.backgroundRoot,
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: Spacing.lg,
-    marginBottom: Spacing.md,
-  },
-  backButton: {
-    padding: 6,
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: "600",
-    color: Colors.light.text,
-  },
-  placeholder: {
-    width: 36,
   },
   scrollView: {
     flex: 1,

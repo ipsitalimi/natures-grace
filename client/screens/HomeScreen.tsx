@@ -1,7 +1,6 @@
 import React, { useState, useRef } from "react";
 import { View, StyleSheet, Pressable, Dimensions, ScrollView, Image } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -13,6 +12,7 @@ import Svg, { Path, Circle, Rect, Line } from "react-native-svg";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
+import AppHeader from "@/components/AppHeader";
 import { useBooking } from "@/context/BookingContext";
 import { getAllPractitioners, Practitioner } from "@/data/practitioners";
 
@@ -257,7 +257,6 @@ function getSpecialistLabel(category: string): string {
 const featuredSpecialists = getAllPractitioners().slice(0, 4);
 
 export default function HomeScreen() {
-  const insets = useSafeAreaInsets();
   const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation<HomeScreenNavigationProp>();
   const [drawerVisible, setDrawerVisible] = useState(false);
@@ -298,30 +297,11 @@ export default function HomeScreen() {
   };
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
+    <View style={styles.container}>
       <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
+      <AppHeader onProfilePress={() => setDrawerVisible(true)} />
+      
       <View style={[styles.content, { paddingBottom: 6 }]}>
-        <View style={styles.topBar}>
-          <Pressable style={styles.profileButton} onPress={() => setDrawerVisible(true)}>
-            <Svg width={22} height={22} viewBox="0 0 24 24" fill="none">
-              <Circle cx="12" cy="8" r="4" fill={Colors.light.accent} opacity={0.8} />
-              <Path
-                d="M4 20C4 16 8 14 12 14C16 14 20 16 20 20"
-                stroke={Colors.light.accent}
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                fill="none"
-              />
-            </Svg>
-          </Pressable>
-          <Pressable 
-            style={styles.bellButton}
-            onPress={() => navigateToPlaceholder("Notifications")}
-          >
-            <Feather name="bell" size={22} color={Colors.light.accent} />
-          </Pressable>
-        </View>
-
         <View style={styles.titleSection}>
           <ThemedText style={styles.appTitle}>Nature's Grace</ThemedText>
         </View>

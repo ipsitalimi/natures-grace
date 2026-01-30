@@ -1,14 +1,16 @@
 import React, { useState } from "react";
 import { View, StyleSheet, ScrollView, Pressable, Image } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { Feather } from "@expo/vector-icons";
 import Svg, { Path } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import { getPractitionerById } from "@/data/practitioners";
+import ProfileDrawer from "@/components/ProfileDrawer";
+import AppHeader from "@/components/AppHeader";
 
 type RootStackParamList = {
   BookSession: { practitionerId: string };
@@ -131,6 +133,7 @@ function DurationIcon({ size = 20, color = Colors.light.accent }: { size?: numbe
 
 export default function BookSessionScreen() {
   const insets = useSafeAreaInsets();
+  const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation<NavigationProp>();
   const route = useRoute<BookSessionRouteProp>();
   const { practitionerId } = route.params;
@@ -138,13 +141,15 @@ export default function BookSessionScreen() {
   const [selectedDateIndex, setSelectedDateIndex] = useState<number | null>(null);
   const [selectedTimeIndex, setSelectedTimeIndex] = useState<number | null>(null);
   const [selectedDurationIndex, setSelectedDurationIndex] = useState<number | null>(null);
+  const [drawerVisible, setDrawerVisible] = useState(false);
 
   const practitioner = getPractitionerById(practitionerId);
   const dates = getNextSevenDays();
 
   if (!practitioner) {
     return (
-      <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
+      <View style={styles.container}>
+        <AppHeader showBack title="Book Session" />
         <ThemedText style={styles.errorText}>Practitioner not found</ThemedText>
       </View>
     );
@@ -171,18 +176,17 @@ export default function BookSessionScreen() {
   };
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
-      <View style={styles.header}>
-        <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>
-          <Feather name="arrow-left" size={22} color={Colors.light.accent} />
-        </Pressable>
-        <ThemedText style={styles.headerTitle}>Book Session</ThemedText>
-        <View style={styles.placeholder} />
-      </View>
+    <View style={styles.container}>
+      <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
+      <AppHeader 
+        showBack 
+        title="Book Session" 
+        onProfilePress={() => setDrawerVisible(true)} 
+      />
 
       <ScrollView
         style={styles.scrollView}
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + 100 }]}
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarHeight + 100 }]}
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.practitionerCard}>
@@ -336,25 +340,6 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.light.backgroundRoot,
   },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: Spacing.lg,
-    marginBottom: Spacing.md,
-  },
-  backButton: {
-    padding: 6,
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: "600",
-    color: Colors.light.accent,
-    fontFamily: "ui-serif",
-  },
-  placeholder: {
-    width: 34,
-  },
   scrollView: {
     flex: 1,
   },
@@ -431,14 +416,15 @@ const styles = StyleSheet.create({
   },
   datesContainer: {
     gap: 10,
-    paddingVertical: 4,
+    paddingVertical: 2,
   },
   dateCard: {
-    width: 70,
-    paddingVertical: Spacing.md,
     backgroundColor: Colors.light.cardBackground,
     borderRadius: BorderRadius.md,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
     alignItems: "center",
+    minWidth: 64,
     borderWidth: 1.5,
     borderColor: "transparent",
   },
@@ -455,11 +441,11 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: "600",
     color: Colors.light.text,
-    marginBottom: 2,
   },
   dateMonth: {
     fontSize: 11,
     color: Colors.light.textSecondary,
+    marginTop: 2,
   },
   dateTextSelected: {
     color: "#FFFFFF",
@@ -470,10 +456,10 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   timeSlot: {
-    paddingVertical: 12,
-    paddingHorizontal: 16,
     backgroundColor: Colors.light.cardBackground,
     borderRadius: BorderRadius.md,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
     borderWidth: 1.5,
     borderColor: "transparent",
   },
@@ -491,14 +477,14 @@ const styles = StyleSheet.create({
   },
   durationGrid: {
     flexDirection: "row",
+    flexWrap: "wrap",
     gap: 10,
   },
   durationOption: {
-    flex: 1,
-    paddingVertical: 14,
     backgroundColor: Colors.light.cardBackground,
     borderRadius: BorderRadius.md,
-    alignItems: "center",
+    paddingVertical: 14,
+    paddingHorizontal: 20,
     borderWidth: 1.5,
     borderColor: "transparent",
   },
@@ -508,8 +494,8 @@ const styles = StyleSheet.create({
   },
   durationText: {
     fontSize: 14,
-    fontWeight: "500",
     color: Colors.light.text,
+    fontWeight: "500",
   },
   durationTextSelected: {
     color: "#FFFFFF",
@@ -530,7 +516,6 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.md,
     paddingVertical: 16,
     alignItems: "center",
-    marginBottom: 8,
   },
   confirmButtonDisabled: {
     backgroundColor: "#A8C4A6",
@@ -542,11 +527,6 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
   },
   confirmButtonTextDisabled: {
-    opacity: 0.8,
-  },
-  bottomNote: {
-    fontSize: 12,
-    color: Colors.light.textSecondary,
-    textAlign: "center",
+    color: "#FFFFFF",
   },
 });

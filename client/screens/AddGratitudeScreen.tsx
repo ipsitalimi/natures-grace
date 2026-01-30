@@ -1,12 +1,14 @@
 import React, { useState } from "react";
 import { View, StyleSheet, Pressable, TextInput } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useNavigation } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
 import Svg, { Path } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing } from "@/constants/theme";
+import ProfileDrawer from "@/components/ProfileDrawer";
+import AppHeader from "@/components/AppHeader";
 
 function HeartIcon({ size, color }: { size: number; color: string }) {
   return (
@@ -28,10 +30,11 @@ function HeartIcon({ size, color }: { size: number; color: string }) {
 }
 
 export default function AddGratitudeScreen() {
-  const insets = useSafeAreaInsets();
+  const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation();
   const [gratitudeText, setGratitudeText] = useState("");
   const [saved, setSaved] = useState(false);
+  const [drawerVisible, setDrawerVisible] = useState(false);
 
   const handleSubmit = () => {
     setSaved(true);
@@ -41,16 +44,15 @@ export default function AddGratitudeScreen() {
   };
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
-      <View style={styles.header}>
-        <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>
-          <Feather name="arrow-left" size={24} color={Colors.light.accent} />
-        </Pressable>
-        <ThemedText style={styles.headerTitle}>Add Gratitude</ThemedText>
-        <View style={styles.placeholder} />
-      </View>
+    <View style={styles.container}>
+      <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
+      <AppHeader 
+        showBack 
+        title="Add Gratitude" 
+        onProfilePress={() => setDrawerVisible(true)} 
+      />
 
-      <View style={styles.content}>
+      <View style={[styles.content, { paddingBottom: tabBarHeight + 20 }]}>
         <View style={styles.iconContainer}>
           <HeartIcon size={40} color={Colors.light.accent} />
         </View>
@@ -67,7 +69,6 @@ export default function AddGratitudeScreen() {
           textAlignVertical="top"
           value={gratitudeText}
           onChangeText={setGratitudeText}
-          autoFocus
         />
 
         {saved ? (
@@ -93,24 +94,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.light.backgroundRoot,
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: Spacing.lg,
-    marginBottom: Spacing.lg,
-  },
-  backButton: {
-    padding: 6,
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: "600",
-    color: Colors.light.text,
-  },
-  placeholder: {
-    width: 36,
   },
   content: {
     flex: 1,
@@ -143,7 +126,6 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     alignItems: "center",
     marginTop: Spacing.lg,
-    marginBottom: Spacing.xl,
   },
   submitButtonDisabled: {
     opacity: 0.5,
@@ -160,7 +142,6 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingVertical: 14,
     marginTop: Spacing.lg,
-    marginBottom: Spacing.xl,
   },
   successText: {
     fontSize: 16,

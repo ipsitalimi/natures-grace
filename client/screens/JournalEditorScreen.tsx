@@ -1,17 +1,22 @@
 import React, { useState } from "react";
 import { View, StyleSheet, Pressable, TextInput } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useNavigation } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing } from "@/constants/theme";
+import ProfileDrawer from "@/components/ProfileDrawer";
+import AppHeader from "@/components/AppHeader";
 
 export default function JournalEditorScreen() {
   const insets = useSafeAreaInsets();
+  const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation();
   const [entryText, setEntryText] = useState("");
   const [saved, setSaved] = useState(false);
+  const [drawerVisible, setDrawerVisible] = useState(false);
 
   const todayDate = new Date().toLocaleDateString("en-US", {
     weekday: "long",
@@ -27,19 +32,19 @@ export default function JournalEditorScreen() {
   };
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + 16 }]}>
-      <View style={styles.header}>
-        <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>
-          <Feather name="arrow-left" size={22} color={Colors.light.accent} />
-        </Pressable>
-        <View style={styles.headerCenter}>
-          <ThemedText style={styles.headerTitle}>New Entry</ThemedText>
-          <ThemedText style={styles.dateText}>{todayDate}</ThemedText>
-        </View>
-        <View style={styles.headerSpacer} />
-      </View>
+    <View style={styles.container}>
+      <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
+      <AppHeader 
+        showBack 
+        title="New Entry" 
+        onProfilePress={() => setDrawerVisible(true)} 
+      />
 
       <View style={styles.content}>
+        <View style={styles.dateContainer}>
+          <ThemedText style={styles.dateText}>{todayDate}</ThemedText>
+        </View>
+        
         <View style={styles.divider} />
 
         <View style={styles.writingContainer}>
@@ -54,7 +59,7 @@ export default function JournalEditorScreen() {
           />
         </View>
 
-        <View style={[styles.bottomArea, { paddingBottom: insets.bottom + 16 }]}>
+        <View style={[styles.bottomArea, { paddingBottom: tabBarHeight + 16 }]}>
           {saved ? (
             <View style={styles.successMessage}>
               <Feather name="check" size={18} color={Colors.light.accent} />
@@ -80,38 +85,18 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.light.backgroundRoot,
   },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: Spacing.lg,
-    marginBottom: Spacing.md,
-  },
-  backButton: {
-    padding: 8,
-    marginLeft: -8,
-  },
-  headerCenter: {
-    flex: 1,
-    alignItems: "center",
-  },
-  headerTitle: {
-    fontSize: 17,
-    fontWeight: "500",
-    color: Colors.light.text,
-    letterSpacing: 0.3,
-  },
-  dateText: {
-    fontSize: 12,
-    color: Colors.light.textSecondary,
-    marginTop: 2,
-    fontWeight: "400",
-  },
-  headerSpacer: {
-    width: 38,
-  },
   content: {
     flex: 1,
     paddingHorizontal: Spacing.lg,
+  },
+  dateContainer: {
+    alignItems: "center",
+    marginBottom: Spacing.md,
+  },
+  dateText: {
+    fontSize: 13,
+    color: Colors.light.textSecondary,
+    fontWeight: "400",
   },
   divider: {
     height: 1,

@@ -4,11 +4,11 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import Svg, { Path, Circle, Rect, Line } from "react-native-svg";
 
 import HomeScreen from "@/screens/HomeScreen";
-import WellnessScreen from "@/screens/WellnessScreen";
-import CommunityScreen from "@/screens/CommunityScreen";
-import MoodScreen from "@/screens/MoodScreen";
+import WellnessStackNavigator from "@/navigation/WellnessStackNavigator";
+import CommunityStackNavigator from "@/navigation/CommunityStackNavigator";
+import MoodStackNavigator from "@/navigation/MoodStackNavigator";
 import ProfileScreen from "@/screens/ProfileScreen";
-import { Colors, Spacing } from "@/constants/theme";
+import { Colors } from "@/constants/theme";
 
 export type MainTabParamList = {
   HomeTab: undefined;
@@ -67,30 +67,6 @@ function CommunityIcon({ color, size }: { color: string; size: number }) {
         d="M12 14C8 14 5 16 5 19V20H19V19C19 16 16 14 12 14Z"
         fill={color}
         opacity={0.8}
-      />
-    </Svg>
-  );
-}
-
-function MoodIcon({ color, size }: { color: string; size: number }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-      <Circle cx="12" cy="12" r="10" stroke={color} strokeWidth="1.8" fill="none" />
-      <Circle cx="12" cy="12" r="5" fill={color} opacity={0.3} />
-    </Svg>
-  );
-}
-
-function ProfileIcon({ color, size }: { color: string; size: number }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-      <Circle cx="12" cy="8" r="4" fill={color} opacity={0.8} />
-      <Path
-        d="M4 20C4 16 8 14 12 14C16 14 20 16 20 20"
-        stroke={color}
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        fill="none"
       />
     </Svg>
   );
@@ -171,7 +147,7 @@ export default function MainTabNavigator() {
       />
       <Tab.Screen
         name="WellnessTab"
-        component={WellnessScreen}
+        component={WellnessStackNavigator}
         options={{
           title: "Wellness",
           tabBarIcon: ({ focused }) => (
@@ -183,7 +159,7 @@ export default function MainTabNavigator() {
       />
       <Tab.Screen
         name="CommunityTab"
-        component={CommunityScreen}
+        component={CommunityStackNavigator}
         options={{
           title: "Community",
           tabBarIcon: ({ focused }) => (
@@ -195,7 +171,7 @@ export default function MainTabNavigator() {
       />
       <Tab.Screen
         name="MoodTab"
-        component={MoodScreen}
+        component={MoodStackNavigator}
         options={{
           title: "Journal",
           tabBarIcon: ({ focused }) => (

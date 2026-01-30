@@ -1,14 +1,15 @@
 import React, { useState } from "react";
 import { View, StyleSheet, ScrollView, Pressable, Image } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { Feather } from "@expo/vector-icons";
 import Svg, { Path } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import { getPractitionerById } from "@/data/practitioners";
+import ProfileDrawer from "@/components/ProfileDrawer";
+import AppHeader from "@/components/AppHeader";
 
 type RootStackParamList = {
   PractitionerProfile: { practitionerId: string };
@@ -45,17 +46,19 @@ function getCategoryLabel(category: string): string {
 }
 
 export default function PractitionerProfileScreen() {
-  const insets = useSafeAreaInsets();
+  const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation<NavigationProp>();
   const route = useRoute<PractitionerProfileRouteProp>();
   const { practitionerId } = route.params;
   const [bioExpanded, setBioExpanded] = useState(false);
+  const [drawerVisible, setDrawerVisible] = useState(false);
 
   const practitioner = getPractitionerById(practitionerId);
 
   if (!practitioner) {
     return (
-      <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
+      <View style={styles.container}>
+        <AppHeader showBack title="Practitioner" />
         <ThemedText style={styles.errorText}>Practitioner not found</ThemedText>
       </View>
     );
@@ -67,20 +70,17 @@ export default function PractitionerProfileScreen() {
     : practitioner.bio;
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
-      <View style={styles.header}>
-        <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>
-          <Feather name="arrow-left" size={22} color={Colors.light.accent} />
-        </Pressable>
-        <ThemedText style={styles.headerTitle} numberOfLines={1}>
-          {practitioner.name}
-        </ThemedText>
-        <View style={styles.placeholder} />
-      </View>
+    <View style={styles.container}>
+      <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
+      <AppHeader 
+        showBack 
+        title={practitioner.name}
+        onProfilePress={() => setDrawerVisible(true)} 
+      />
 
       <ScrollView
         style={styles.scrollView}
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + 24 }]}
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarHeight + 24 }]}
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.identityBlock}>
@@ -166,27 +166,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.light.backgroundRoot,
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: Spacing.lg,
-    marginBottom: Spacing.lg,
-  },
-  backButton: {
-    padding: 6,
-  },
-  headerTitle: {
-    flex: 1,
-    fontSize: 17,
-    fontWeight: "600",
-    color: Colors.light.text,
-    textAlign: "center",
-    marginHorizontal: Spacing.sm,
-  },
-  placeholder: {
-    width: 34,
   },
   scrollView: {
     flex: 1,
