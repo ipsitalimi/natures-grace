@@ -1,0 +1,146 @@
+ABSOLUTE RULES
+
+UI only
+
+No backend
+
+No Firebase
+
+No data persistence
+
+Do NOT redesign the visual style
+
+Reuse existing components and spacing
+
+GOAL
+
+Make the Journal section fully usable from a UI perspective, where:
+
+every button works
+
+every section opens a screen
+
+nothing feels fake or broken
+
+everything resets on reload (that’s fine)
+
+FEATURES TO IMPLEMENT (UI ONLY)
+1. Write Today’s Entry
+
+When user taps “Write Today’s Entry”:
+
+Navigate to a Journal Editor screen with:
+
+Date shown at top
+
+Large multiline text input
+
+“Save Entry” button
+
+Behavior:
+
+On Save → navigate back to Journal main
+
+Show a temporary success state
+
+No real saving required
+
+2. Mood Selection
+
+When user taps a mood chip (Peaceful, Grateful, Anxious, Hopeful):
+
+Visually highlight the selected mood
+
+Store selection in temporary state
+
+Show subtle confirmation (e.g. “Mood recorded” text)
+
+No analytics, no persistence.
+
+3. Recent Entries
+
+When user taps Recent Entries:
+
+Navigate to a Journal Entries List screen with:
+
+List of mock past entries
+
+Each entry shows:
+
+Date
+
+Short preview text
+
+Tapping an entry opens:
+
+Journal Entry View screen
+
+Read-only content
+
+Back navigation
+
+4. Gratitude Log
+
+When user taps Gratitude Log:
+
+Navigate to a Gratitude screen with:
+
+List of 3–5 mock gratitude items
+
+“Add Gratitude” button
+
+Add Gratitude:
+
+Opens a simple input screen
+
+Submit returns to Gratitude list
+
+No saving required
+
+5. Monthly Overview
+
+When user taps Monthly Overview:
+
+Navigate to a Monthly Overview screen with:
+
+Mock summary text (e.g. “You wrote 8 entries this month”)
+
+Simple visual blocks (not charts)
+
+Calm, reflective tone
+
+No real calculations.
+
+NAVIGATION RULES
+
+Back button works everywhere
+
+No dead taps
+
+Linear, predictable flow
+
+Journal tab always returns to Journal main
+
+DESIGN RULES
+
+Match Home and Wellness visual hierarchy
+
+Use same card spacing and typography
+
+No new colors
+
+No animations
+
+Calm, non-therapeutic tone
+
+FINAL VALIDATION
+
+Before finishing, confirm:
+
+Every Journal button opens a screen
+
+Every screen has a way back
+
+Nothing feels “placeholder-ish”
+
+Journal feels like a real feature, not decoration
