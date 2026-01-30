@@ -8,11 +8,19 @@ import {
   Modal,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Feather } from "@expo/vector-icons";
 import Svg, { Path, Circle, Rect } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing } from "@/constants/theme";
+
+type RootStackParamList = {
+  Placeholder: { title: string };
+};
+
+type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
 const DRAWER_WIDTH = SCREEN_WIDTH * 0.8;
@@ -153,8 +161,16 @@ interface ProfileDrawerProps {
 
 export default function ProfileDrawer({ visible, onClose }: ProfileDrawerProps) {
   const insets = useSafeAreaInsets();
+  const navigation = useNavigation<NavigationProp>();
   const slideAnim = useRef(new Animated.Value(-DRAWER_WIDTH)).current;
   const fadeAnim = useRef(new Animated.Value(0)).current;
+
+  const navigateTo = (title: string) => {
+    onClose();
+    setTimeout(() => {
+      navigation.navigate("Placeholder", { title });
+    }, 250);
+  };
 
   useEffect(() => {
     if (visible) {
@@ -242,14 +258,17 @@ export default function ProfileDrawer({ visible, onClose }: ProfileDrawerProps) 
             <MenuItem
               icon={<SessionIcon size={20} color={Colors.light.accent} />}
               title="Session History"
+              onPress={() => navigateTo("Session History")}
             />
             <MenuItem
               icon={<StarIcon size={20} color={Colors.light.accent} />}
               title="My Reviews"
+              onPress={() => navigateTo("My Reviews")}
             />
             <MenuItem
               icon={<HeartIcon size={20} color={Colors.light.accent} />}
               title="Favorites"
+              onPress={() => navigateTo("Favorites")}
             />
           </View>
 
@@ -258,19 +277,23 @@ export default function ProfileDrawer({ visible, onClose }: ProfileDrawerProps) 
             <MenuItem
               icon={<UserIcon size={20} color={Colors.light.accent} />}
               title="Account Info"
+              onPress={() => navigateTo("Account Info")}
             />
             <MenuItem
               icon={<CreditCardIcon size={20} color={Colors.light.accent} />}
               title="Payment Methods"
               badge="2"
+              onPress={() => navigateTo("Payment Methods")}
             />
             <MenuItem
               icon={<BellIcon size={20} color={Colors.light.accent} />}
               title="Notifications"
+              onPress={() => navigateTo("Notifications")}
             />
             <MenuItem
               icon={<HelpIcon size={20} color={Colors.light.accent} />}
               title="Support"
+              onPress={() => navigateTo("Support")}
             />
           </View>
 
@@ -279,6 +302,7 @@ export default function ProfileDrawer({ visible, onClose }: ProfileDrawerProps) 
               icon={<Feather name="log-out" size={20} color="#D4534A" />}
               title="Sign Out"
               isSignOut
+              onPress={() => navigateTo("Sign Out")}
             />
           </View>
         </Animated.View>
