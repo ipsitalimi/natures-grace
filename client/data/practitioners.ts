@@ -314,3 +314,7 @@ export function getPractitionerById(practitionerId: string): Practitioner | unde
   }
   return undefined;
 }
+
+export function getAllPractitioners(): Practitioner[] {
+  return categories.flatMap((cat) => cat.practitioners);
+}

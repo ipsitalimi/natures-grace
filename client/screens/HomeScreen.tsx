@@ -12,6 +12,8 @@ import Svg, { Path, Circle, Rect, Line } from "react-native-svg";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
+import { useBooking } from "@/context/BookingContext";
+import { getAllPractitioners, Practitioner } from "@/data/practitioners";
 
 type RootStackParamList = {
   Main: undefined;
@@ -234,12 +236,33 @@ function ActionCard({ icon, label, onPress }: ActionCardProps) {
   );
 }
 
+function getSpecialistLabel(category: string): string {
+  switch (category) {
+    case "Healings":
+      return "Healing Practitioner";
+    case "Counseling":
+      return "Counselor";
+    case "Therapies":
+      return "Therapist";
+    case "Spiritual Guidance":
+      return "Spiritual Guide";
+    case "Financial Guidance":
+      return "Financial Advisor";
+    default:
+      return "Specialist";
+  }
+}
+
+const featuredSpecialists = getAllPractitioners().slice(0, 4);
+
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation<HomeScreenNavigationProp>();
   const [drawerVisible, setDrawerVisible] = useState(false);
   const [activeAffirmation, setActiveAffirmation] = useState(0);
+  const [activeSpecialist, setActiveSpecialist] = useState(0);
+  const { upcomingBooking } = useBooking();
   const affirmations = [
     "I am worthy of love and happiness.",
     "I trust the journey of my life.",
@@ -333,23 +356,75 @@ export default function HomeScreen() {
 
         <View style={styles.infoCardsRow}>
           <View style={styles.sessionCard}>
-            <ThemedText style={styles.infoCardTitle}>Your Next Session</ThemedText>
-            <ThemedText style={styles.sessionName}>Reiki with Ms Neelam</ThemedText>
-            <ThemedText style={styles.sessionTime}>Today at 3:00 PM</ThemedText>
-            <View style={styles.placeholderImage}>
-              <Image 
-                source={require("../../assets/images/session-placeholder.png")} 
-                style={styles.sessionImage}
-                resizeMode="cover"
-              />
-            </View>
-            <Pressable 
-              style={styles.openWellnessButton}
-              onPress={() => navigateToPlaceholder("Session Details")}
-            >
-              <ThemedText style={styles.openWellnessText}>View Details</ThemedText>
-              <Feather name="chevron-right" size={12} color="#FFFFFF" />
-            </Pressable>
+            {upcomingBooking ? (
+              <>
+                <ThemedText style={styles.infoCardTitle}>Your Next Session</ThemedText>
+                <ThemedText style={styles.sessionName}>
+                  {upcomingBooking.category.split(" ")[0]} with {upcomingBooking.practitionerName.split(" ")[0]}
+                </ThemedText>
+                <ThemedText style={styles.sessionTime}>
+                  {upcomingBooking.date.dayName}, {upcomingBooking.date.dayNum} {upcomingBooking.date.monthName} at {upcomingBooking.time}
+                </ThemedText>
+                <View style={styles.placeholderImage}>
+                  <Image 
+                    source={{ uri: upcomingBooking.practitionerPhoto }} 
+                    style={styles.sessionImage}
+                    resizeMode="cover"
+                  />
+                </View>
+                <Pressable 
+                  style={styles.openWellnessButton}
+                  onPress={() => navigateToPlaceholder("Session Details")}
+                >
+                  <ThemedText style={styles.openWellnessText}>View Details</ThemedText>
+                  <Feather name="chevron-right" size={12} color="#FFFFFF" />
+                </Pressable>
+              </>
+            ) : (
+              <ScrollView
+                horizontal
+                pagingEnabled
+                showsHorizontalScrollIndicator={false}
+                style={styles.specialistCarousel}
+                contentContainerStyle={styles.specialistCarouselContent}
+                onScroll={(e) => {
+                  const cardWidth = 160;
+                  const index = Math.round(e.nativeEvent.contentOffset.x / cardWidth);
+                  setActiveSpecialist(index);
+                }}
+                scrollEventThrottle={16}
+              >
+                {featuredSpecialists.map((specialist, index) => (
+                  <View key={specialist.id} style={styles.specialistSlide}>
+                    <ThemedText style={styles.infoCardTitle}>Meet Our Specialists</ThemedText>
+                    <View style={styles.specialistPhotoContainer}>
+                      <Image 
+                        source={{ uri: specialist.photo }} 
+                        style={styles.specialistPhoto}
+                        resizeMode="cover"
+                      />
+                    </View>
+                    <ThemedText style={styles.specialistName} numberOfLines={1}>
+                      {specialist.name}
+                    </ThemedText>
+                    <ThemedText style={styles.specialistCategory} numberOfLines={1}>
+                      {getSpecialistLabel(specialist.category)}
+                    </ThemedText>
+                    <View style={styles.specialistDots}>
+                      {featuredSpecialists.map((_, dotIndex) => (
+                        <View
+                          key={dotIndex}
+                          style={[
+                            styles.carouselDot,
+                            activeSpecialist === dotIndex && styles.carouselDotActive,
+                          ]}
+                        />
+                      ))}
+                    </View>
+                  </View>
+                ))}
+              </ScrollView>
+            )}
           </View>
 
           <View style={styles.rightCardsColumn}>
@@ -735,5 +810,47 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: "#FFFFFF",
     fontWeight: "500",
+  },
+  specialistCarousel: {
+    flex: 1,
+  },
+  specialistCarouselContent: {
+    alignItems: "stretch",
+  },
+  specialistSlide: {
+    width: 160,
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingVertical: 4,
+  },
+  specialistPhotoContainer: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    overflow: "hidden",
+    marginVertical: 8,
+    backgroundColor: Colors.light.backgroundSecondary,
+  },
+  specialistPhoto: {
+    width: "100%",
+    height: "100%",
+  },
+  specialistName: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: Colors.light.text,
+    textAlign: "center",
+    marginBottom: 2,
+  },
+  specialistCategory: {
+    fontSize: 11,
+    color: Colors.light.textSecondary,
+    textAlign: "center",
+    marginBottom: 8,
+  },
+  specialistDots: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
   },
 });

@@ -9,6 +9,7 @@ import Svg, { Path } from "react-native-svg";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import { getPractitionerById } from "@/data/practitioners";
+import { useBooking } from "@/context/BookingContext";
 
 type RootStackParamList = {
   SessionSummary: {
@@ -63,6 +64,7 @@ export default function SessionSummaryScreen() {
   const navigation = useNavigation<NavigationProp>();
   const route = useRoute<SessionSummaryRouteProp>();
   const { practitionerId, selectedDate, selectedTime, duration } = route.params;
+  const { setUpcomingBooking } = useBooking();
 
   const practitioner = getPractitionerById(practitionerId);
 
@@ -77,6 +79,15 @@ export default function SessionSummaryScreen() {
   const sessionPrice = calculatePrice(practitioner.pricePerSession, duration);
 
   const handleConfirmBooking = () => {
+    setUpcomingBooking({
+      practitionerId,
+      practitionerName: practitioner.name,
+      practitionerPhoto: practitioner.photo,
+      category: getCategoryLabel(practitioner.category),
+      date: selectedDate,
+      time: selectedTime,
+      duration,
+    });
     navigation.navigate("Placeholder", { title: "Booking Confirmed" });
   };
 
