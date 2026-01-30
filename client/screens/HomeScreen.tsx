@@ -394,24 +394,24 @@ export default function HomeScreen() {
                 }}
                 scrollEventThrottle={16}
               >
-                {featuredSpecialists.map((specialist, index) => (
+                {featuredSpecialists.map((specialist: Practitioner, index: number) => (
                   <View key={specialist.id} style={styles.specialistSlide}>
                     <ThemedText style={styles.infoCardTitle}>Meet Our Specialists</ThemedText>
-                    <View style={styles.specialistPhotoContainer}>
-                      <Image 
-                        source={{ uri: specialist.photo }} 
-                        style={styles.specialistPhoto}
-                        resizeMode="cover"
-                      />
-                    </View>
                     <ThemedText style={styles.specialistName} numberOfLines={1}>
                       {specialist.name}
                     </ThemedText>
                     <ThemedText style={styles.specialistCategory} numberOfLines={1}>
                       {getSpecialistLabel(specialist.category)}
                     </ThemedText>
+                    <View style={styles.placeholderImage}>
+                      <Image 
+                        source={{ uri: specialist.photo }} 
+                        style={styles.sessionImage}
+                        resizeMode="cover"
+                      />
+                    </View>
                     <View style={styles.specialistDots}>
-                      {featuredSpecialists.map((_, dotIndex) => (
+                      {featuredSpecialists.map((_: Practitioner, dotIndex: number) => (
                         <View
                           key={dotIndex}
                           style={[
@@ -813,44 +813,29 @@ const styles = StyleSheet.create({
   },
   specialistCarousel: {
     flex: 1,
+    marginHorizontal: -Spacing.md,
   },
   specialistCarouselContent: {
-    alignItems: "stretch",
+    paddingHorizontal: Spacing.md,
   },
   specialistSlide: {
     width: 160,
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingVertical: 4,
-  },
-  specialistPhotoContainer: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    overflow: "hidden",
-    marginVertical: 8,
-    backgroundColor: Colors.light.backgroundSecondary,
-  },
-  specialistPhoto: {
-    width: "100%",
-    height: "100%",
+    paddingRight: Spacing.md,
   },
   specialistName: {
-    fontSize: 13,
-    fontWeight: "600",
+    fontSize: 14,
+    fontWeight: "500",
     color: Colors.light.text,
-    textAlign: "center",
     marginBottom: 2,
   },
   specialistCategory: {
-    fontSize: 11,
+    fontSize: 12,
     color: Colors.light.textSecondary,
-    textAlign: "center",
-    marginBottom: 8,
   },
   specialistDots: {
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
+    marginTop: 4,
   },
 });
