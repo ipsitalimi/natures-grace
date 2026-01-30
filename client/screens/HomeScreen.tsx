@@ -381,49 +381,39 @@ export default function HomeScreen() {
                 </Pressable>
               </>
             ) : (
-              <ScrollView
-                horizontal
-                pagingEnabled
-                showsHorizontalScrollIndicator={false}
-                style={styles.specialistCarousel}
-                contentContainerStyle={styles.specialistCarouselContent}
-                onScroll={(e) => {
-                  const cardWidth = 160;
-                  const index = Math.round(e.nativeEvent.contentOffset.x / cardWidth);
-                  setActiveSpecialist(index);
-                }}
-                scrollEventThrottle={16}
-              >
-                {featuredSpecialists.map((specialist: Practitioner, index: number) => (
-                  <View key={specialist.id} style={styles.specialistSlide}>
-                    <ThemedText style={styles.infoCardTitle}>Meet Our Specialists</ThemedText>
-                    <ThemedText style={styles.specialistName} numberOfLines={1}>
-                      {specialist.name}
-                    </ThemedText>
-                    <ThemedText style={styles.specialistCategory} numberOfLines={1}>
-                      {getSpecialistLabel(specialist.category)}
-                    </ThemedText>
-                    <View style={styles.placeholderImage}>
-                      <Image 
-                        source={{ uri: specialist.photo }} 
-                        style={styles.sessionImage}
-                        resizeMode="cover"
-                      />
-                    </View>
-                    <View style={styles.specialistDots}>
-                      {featuredSpecialists.map((_: Practitioner, dotIndex: number) => (
-                        <View
-                          key={dotIndex}
-                          style={[
-                            styles.carouselDot,
-                            activeSpecialist === dotIndex && styles.carouselDotActive,
-                          ]}
-                        />
-                      ))}
-                    </View>
-                  </View>
-                ))}
-              </ScrollView>
+              <>
+                <ThemedText style={styles.infoCardTitle}>Meet Our Specialists</ThemedText>
+                <ThemedText style={styles.specialistName} numberOfLines={1}>
+                  {featuredSpecialists[activeSpecialist]?.name}
+                </ThemedText>
+                <ThemedText style={styles.specialistCategory} numberOfLines={1}>
+                  {getSpecialistLabel(featuredSpecialists[activeSpecialist]?.category || "")}
+                </ThemedText>
+                <Pressable 
+                  style={styles.placeholderImage}
+                  onPress={() => {
+                    setActiveSpecialist((prev) => (prev + 1) % featuredSpecialists.length);
+                  }}
+                >
+                  <Image 
+                    source={{ uri: featuredSpecialists[activeSpecialist]?.photo }} 
+                    style={styles.sessionImage}
+                    resizeMode="cover"
+                  />
+                </Pressable>
+                <View style={styles.specialistDots}>
+                  {featuredSpecialists.map((_: Practitioner, dotIndex: number) => (
+                    <Pressable
+                      key={dotIndex}
+                      onPress={() => setActiveSpecialist(dotIndex)}
+                      style={[
+                        styles.carouselDot,
+                        activeSpecialist === dotIndex && styles.carouselDotActive,
+                      ]}
+                    />
+                  ))}
+                </View>
+              </>
             )}
           </View>
 
@@ -810,16 +800,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: "#FFFFFF",
     fontWeight: "500",
-  },
-  specialistCarousel: {
-    flex: 1,
-  },
-  specialistCarouselContent: {
-    flexGrow: 1,
-  },
-  specialistSlide: {
-    width: 160,
-    flex: 1,
   },
   specialistName: {
     fontSize: 14,
