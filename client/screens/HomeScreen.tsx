@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { View, StyleSheet, Pressable, Dimensions, ScrollView, Image } from "react-native";
+import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useNavigation } from "@react-navigation/native";
@@ -263,6 +264,28 @@ export default function HomeScreen() {
   const [activeAffirmation, setActiveAffirmation] = useState(0);
   const [activeSpecialist, setActiveSpecialist] = useState(0);
   const { upcomingBooking } = useBooking();
+
+  const goToNextSpecialist = () => {
+    setActiveSpecialist((prev) => (prev + 1) % featuredSpecialists.length);
+  };
+
+  const goToPrevSpecialist = () => {
+    setActiveSpecialist((prev) => 
+      prev === 0 ? featuredSpecialists.length - 1 : prev - 1
+    );
+  };
+
+  const swipeGesture = Gesture.Pan()
+    .activeOffsetX([-20, 20])
+    .onEnd((e) => {
+      if (e.translationX < -50) {
+        goToNextSpecialist();
+      } else if (e.translationX > 50) {
+        goToPrevSpecialist();
+      }
+    })
+    .runOnJS(true);
+
   const affirmations = [
     "I am worthy of love and happiness.",
     "I trust the journey of my life.",
@@ -389,18 +412,15 @@ export default function HomeScreen() {
                 <ThemedText style={styles.specialistCategory} numberOfLines={1}>
                   {getSpecialistLabel(featuredSpecialists[activeSpecialist]?.category || "")}
                 </ThemedText>
-                <Pressable 
-                  style={styles.placeholderImage}
-                  onPress={() => {
-                    setActiveSpecialist((prev) => (prev + 1) % featuredSpecialists.length);
-                  }}
-                >
-                  <Image 
-                    source={{ uri: featuredSpecialists[activeSpecialist]?.photo }} 
-                    style={styles.sessionImage}
-                    resizeMode="cover"
-                  />
-                </Pressable>
+                <GestureDetector gesture={swipeGesture}>
+                  <View style={styles.placeholderImage}>
+                    <Image 
+                      source={{ uri: featuredSpecialists[activeSpecialist]?.photo }} 
+                      style={styles.sessionImage}
+                      resizeMode="cover"
+                    />
+                  </View>
+                </GestureDetector>
                 <View style={styles.specialistDots}>
                   {featuredSpecialists.map((_: Practitioner, dotIndex: number) => (
                     <Pressable
