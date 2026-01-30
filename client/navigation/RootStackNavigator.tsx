@@ -10,6 +10,12 @@ import SessionSummaryScreen from "@/screens/SessionSummaryScreen";
 import EventDetailScreen from "@/screens/EventDetailScreen";
 import DiscussionThreadScreen from "@/screens/DiscussionThreadScreen";
 import AddReplyScreen from "@/screens/AddReplyScreen";
+import JournalEditorScreen from "@/screens/JournalEditorScreen";
+import JournalEntriesListScreen from "@/screens/JournalEntriesListScreen";
+import JournalEntryViewScreen from "@/screens/JournalEntryViewScreen";
+import GratitudeScreen from "@/screens/GratitudeScreen";
+import AddGratitudeScreen from "@/screens/AddGratitudeScreen";
+import MonthlyOverviewScreen from "@/screens/MonthlyOverviewScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type RootStackParamList = {
@@ -28,6 +34,12 @@ export type RootStackParamList = {
   EventDetail: { eventId: string };
   DiscussionThread: { discussionId: string };
   AddReply: { discussionId: string };
+  JournalEditor: undefined;
+  JournalEntriesList: undefined;
+  JournalEntryView: { entryId: string };
+  Gratitude: undefined;
+  AddGratitude: undefined;
+  MonthlyOverview: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -88,6 +100,36 @@ export default function RootStackNavigator() {
       <Stack.Screen
         name="AddReply"
         component={AddReplyScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="JournalEditor"
+        component={JournalEditorScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="JournalEntriesList"
+        component={JournalEntriesListScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="JournalEntryView"
+        component={JournalEntryViewScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="Gratitude"
+        component={GratitudeScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="AddGratitude"
+        component={AddGratitudeScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="MonthlyOverview"
+        component={MonthlyOverviewScreen}
         options={{ headerShown: false }}
       />
     </Stack.Navigator>

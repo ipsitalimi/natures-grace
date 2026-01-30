@@ -2,12 +2,23 @@ import React, { useState } from "react";
 import { View, StyleSheet, ScrollView, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
+import { useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Feather } from "@expo/vector-icons";
 import Svg, { Path, Circle, Rect } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
+
+type RootStackParamList = {
+  JournalEditor: undefined;
+  JournalEntriesList: undefined;
+  Gratitude: undefined;
+  MonthlyOverview: undefined;
+};
+
+type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 function BookIcon({ size, color }: { size: number; color: string }) {
   return (
@@ -100,16 +111,27 @@ function MenuItem({ icon, title, subtitle, badge, onPress }: MenuItemProps) {
   );
 }
 
+const moodOptions = ["Peaceful", "Grateful", "Anxious", "Hopeful"];
+
 export default function MoodScreen() {
   const insets = useSafeAreaInsets();
   const tabBarHeight = useBottomTabBarHeight();
+  const navigation = useNavigation<NavigationProp>();
   const [drawerVisible, setDrawerVisible] = useState(false);
+  const [selectedMood, setSelectedMood] = useState<string | null>(null);
+  const [moodConfirmed, setMoodConfirmed] = useState(false);
 
   const todayDate = new Date().toLocaleDateString("en-US", {
     weekday: "long",
     month: "long",
     day: "numeric",
   });
+
+  const handleMoodSelect = (mood: string) => {
+    setSelectedMood(mood);
+    setMoodConfirmed(true);
+    setTimeout(() => setMoodConfirmed(false), 2000);
+  };
 
   return (
     <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
@@ -148,7 +170,7 @@ export default function MoodScreen() {
           <ThemedText style={styles.promptText}>
             Take a moment to reflect on your day and capture your thoughts.
           </ThemedText>
-          <Pressable style={styles.writeButton}>
+          <Pressable style={styles.writeButton} onPress={() => navigation.navigate("JournalEditor")}>
             <PenIcon size={16} color="#FFFFFF" />
             <ThemedText style={styles.writeButtonText}>Write Today's Entry</ThemedText>
           </Pressable>
@@ -157,19 +179,32 @@ export default function MoodScreen() {
         <View style={styles.moodSection}>
           <ThemedText style={styles.sectionTitle}>How are you feeling?</ThemedText>
           <View style={styles.moodRow}>
-            <Pressable style={styles.moodOption}>
-              <ThemedText style={styles.moodEmoji}>Peaceful</ThemedText>
-            </Pressable>
-            <Pressable style={styles.moodOption}>
-              <ThemedText style={styles.moodEmoji}>Grateful</ThemedText>
-            </Pressable>
-            <Pressable style={styles.moodOption}>
-              <ThemedText style={styles.moodEmoji}>Anxious</ThemedText>
-            </Pressable>
-            <Pressable style={styles.moodOption}>
-              <ThemedText style={styles.moodEmoji}>Hopeful</ThemedText>
-            </Pressable>
+            {moodOptions.map((mood) => (
+              <Pressable
+                key={mood}
+                style={[
+                  styles.moodOption,
+                  selectedMood === mood && styles.moodOptionSelected,
+                ]}
+                onPress={() => handleMoodSelect(mood)}
+              >
+                <ThemedText
+                  style={[
+                    styles.moodEmoji,
+                    selectedMood === mood && styles.moodEmojiSelected,
+                  ]}
+                >
+                  {mood}
+                </ThemedText>
+              </Pressable>
+            ))}
           </View>
+          {moodConfirmed ? (
+            <View style={styles.moodConfirmation}>
+              <Feather name="check" size={14} color={Colors.light.accent} />
+              <ThemedText style={styles.moodConfirmationText}>Mood recorded</ThemedText>
+            </View>
+          ) : null}
         </View>
 
         <View style={styles.sectionHeader}>
@@ -180,6 +215,7 @@ export default function MoodScreen() {
           icon={<BookIcon size={22} color={Colors.light.accent} />}
           title="Recent Entries"
           subtitle="View your past reflections"
+          onPress={() => navigation.navigate("JournalEntriesList")}
         />
 
         <MenuItem
@@ -187,12 +223,14 @@ export default function MoodScreen() {
           title="Gratitude Log"
           subtitle="Things you're thankful for"
           badge="3"
+          onPress={() => navigation.navigate("Gratitude")}
         />
 
         <MenuItem
           icon={<CalendarIcon size={22} color={Colors.light.accent} />}
           title="Monthly Overview"
           subtitle="Track your emotional journey"
+          onPress={() => navigation.navigate("MonthlyOverview")}
         />
       </ScrollView>
     </View>
@@ -292,6 +330,24 @@ const styles = StyleSheet.create({
   moodEmoji: {
     fontSize: 11,
     color: Colors.light.text,
+    fontWeight: "500",
+  },
+  moodOptionSelected: {
+    backgroundColor: Colors.light.accent,
+  },
+  moodEmojiSelected: {
+    color: "#FFFFFF",
+  },
+  moodConfirmation: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+    marginTop: 10,
+  },
+  moodConfirmationText: {
+    fontSize: 13,
+    color: Colors.light.accent,
     fontWeight: "500",
   },
   sectionHeader: {
