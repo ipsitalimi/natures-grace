@@ -813,14 +813,13 @@ const styles = StyleSheet.create({
   },
   specialistCarousel: {
     flex: 1,
-    marginHorizontal: -Spacing.md,
   },
   specialistCarouselContent: {
-    paddingHorizontal: Spacing.md,
+    flexGrow: 1,
   },
   specialistSlide: {
     width: 160,
-    paddingRight: Spacing.md,
+    flex: 1,
   },
   specialistName: {
     fontSize: 14,
@@ -836,6 +835,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
-    marginTop: 4,
+    paddingTop: 4,
   },
 });
