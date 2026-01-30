@@ -6,6 +6,7 @@ import PlaceholderScreen from "@/screens/PlaceholderScreen";
 import CategoryDetailScreen from "@/screens/CategoryDetailScreen";
 import PractitionerProfileScreen from "@/screens/PractitionerProfileScreen";
 import BookSessionScreen from "@/screens/BookSessionScreen";
+import SessionSummaryScreen from "@/screens/SessionSummaryScreen";
 import EventDetailScreen from "@/screens/EventDetailScreen";
 import DiscussionThreadScreen from "@/screens/DiscussionThreadScreen";
 import AddReplyScreen from "@/screens/AddReplyScreen";
@@ -18,6 +19,12 @@ export type RootStackParamList = {
   CategoryDetail: { categoryId: string };
   PractitionerProfile: { practitionerId: string };
   BookSession: { practitionerId: string };
+  SessionSummary: {
+    practitionerId: string;
+    selectedDate: { dayName: string; dayNum: number; monthName: string };
+    selectedTime: string;
+    duration: number;
+  };
   EventDetail: { eventId: string };
   DiscussionThread: { discussionId: string };
   AddReply: { discussionId: string };
@@ -61,6 +68,11 @@ export default function RootStackNavigator() {
       <Stack.Screen
         name="BookSession"
         component={BookSessionScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="SessionSummary"
+        component={SessionSummaryScreen}
         options={{ headerShown: false }}
       />
       <Stack.Screen

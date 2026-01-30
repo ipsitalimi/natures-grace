@@ -12,6 +12,12 @@ import { getPractitionerById } from "@/data/practitioners";
 
 type RootStackParamList = {
   BookSession: { practitionerId: string };
+  SessionSummary: {
+    practitionerId: string;
+    selectedDate: { dayName: string; dayNum: number; monthName: string };
+    selectedTime: string;
+    duration: number;
+  };
   Placeholder: { title: string };
 };
 
@@ -98,6 +104,31 @@ const timeSlots = [
   "5:00 PM",
 ];
 
+const durationOptions = [
+  { minutes: 15, label: "15 mins" },
+  { minutes: 30, label: "30 mins" },
+  { minutes: 45, label: "45 mins" },
+  { minutes: 60, label: "1 hr" },
+];
+
+function DurationIcon({ size = 20, color = Colors.light.accent }: { size?: number; color?: string }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <Path
+        d="M12 2V6M12 18V22M6 12H2M22 12H18"
+        stroke={color}
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <Path
+        d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z"
+        stroke={color}
+        strokeWidth="1.8"
+      />
+    </Svg>
+  );
+}
+
 export default function BookSessionScreen() {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<NavigationProp>();
@@ -106,6 +137,7 @@ export default function BookSessionScreen() {
 
   const [selectedDateIndex, setSelectedDateIndex] = useState<number | null>(null);
   const [selectedTimeIndex, setSelectedTimeIndex] = useState<number | null>(null);
+  const [selectedDurationIndex, setSelectedDurationIndex] = useState<number | null>(null);
 
   const practitioner = getPractitionerById(practitionerId);
   const dates = getNextSevenDays();
@@ -118,12 +150,24 @@ export default function BookSessionScreen() {
     );
   }
 
-  const canConfirm = selectedDateIndex !== null && selectedTimeIndex !== null;
+  const canContinue = selectedDateIndex !== null && selectedTimeIndex !== null && selectedDurationIndex !== null;
   const selectedDate = selectedDateIndex !== null ? dates[selectedDateIndex] : null;
   const selectedTime = selectedTimeIndex !== null ? timeSlots[selectedTimeIndex] : null;
+  const selectedDuration = selectedDurationIndex !== null ? durationOptions[selectedDurationIndex] : null;
 
-  const handleConfirmBooking = () => {
-    navigation.navigate("Placeholder", { title: "Booking Confirmed" });
+  const handleContinue = () => {
+    if (selectedDate && selectedTime && selectedDuration) {
+      navigation.navigate("SessionSummary", {
+        practitionerId,
+        selectedDate: {
+          dayName: selectedDate.dayName,
+          dayNum: selectedDate.dayNum,
+          monthName: selectedDate.monthName,
+        },
+        selectedTime,
+        duration: selectedDuration.minutes,
+      });
+    }
   };
 
   return (
@@ -239,60 +283,49 @@ export default function BookSessionScreen() {
           </View>
         </View>
 
-        <View style={styles.summaryCard}>
-          <ThemedText style={styles.summaryTitle}>Session Summary</ThemedText>
-          
-          <View style={styles.summaryRow}>
-            <ThemedText style={styles.summaryLabel}>Session Type</ThemedText>
-            <ThemedText style={styles.summaryValue}>One-on-One Session</ThemedText>
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <DurationIcon size={18} />
+            <ThemedText style={styles.sectionTitle}>Select Duration</ThemedText>
           </View>
-          
-          <View style={styles.summaryRow}>
-            <ThemedText style={styles.summaryLabel}>Duration</ThemedText>
-            <ThemedText style={styles.summaryValue}>60 minutes</ThemedText>
-          </View>
-          
-          <View style={styles.summaryRow}>
-            <ThemedText style={styles.summaryLabel}>Date</ThemedText>
-            <ThemedText style={styles.summaryValue}>
-              {selectedDate 
-                ? `${selectedDate.dayName}, ${selectedDate.dayNum} ${selectedDate.monthName}`
-                : "Not selected"}
-            </ThemedText>
-          </View>
-          
-          <View style={styles.summaryRow}>
-            <ThemedText style={styles.summaryLabel}>Time</ThemedText>
-            <ThemedText style={styles.summaryValue}>
-              {selectedTime || "Not selected"}
-            </ThemedText>
-          </View>
-          
-          <View style={styles.divider} />
-          
-          <View style={styles.summaryRow}>
-            <ThemedText style={styles.totalLabel}>Total</ThemedText>
-            <ThemedText style={styles.totalValue}>
-              ₹{practitioner.pricePerSession.toLocaleString()}
-            </ThemedText>
+          <ThemedText style={styles.sectionSubtitle}>
+            How long would you like your session?
+          </ThemedText>
+          <View style={styles.durationGrid}>
+            {durationOptions.map((option, index) => (
+              <Pressable
+                key={index}
+                style={[
+                  styles.durationOption,
+                  selectedDurationIndex === index && styles.durationOptionSelected,
+                ]}
+                onPress={() => setSelectedDurationIndex(index)}
+              >
+                <ThemedText
+                  style={[
+                    styles.durationText,
+                    selectedDurationIndex === index && styles.durationTextSelected,
+                  ]}
+                >
+                  {option.label}
+                </ThemedText>
+              </Pressable>
+            ))}
           </View>
         </View>
       </ScrollView>
 
       <View style={[styles.bottomBar, { paddingBottom: insets.bottom + 16 }]}>
         <Pressable
-          style={[styles.confirmButton, !canConfirm && styles.confirmButtonDisabled]}
-          onPress={canConfirm ? handleConfirmBooking : undefined}
-          disabled={!canConfirm}
-          testID={canConfirm ? "confirm-booking-enabled" : "confirm-booking-disabled"}
+          style={[styles.confirmButton, !canContinue && styles.confirmButtonDisabled]}
+          onPress={canContinue ? handleContinue : undefined}
+          disabled={!canContinue}
+          testID={canContinue ? "continue-button-enabled" : "continue-button-disabled"}
         >
-          <ThemedText style={[styles.confirmButtonText, !canConfirm && styles.confirmButtonTextDisabled]}>
-            {canConfirm ? "Confirm Booking" : "Select Date & Time"}
+          <ThemedText style={[styles.confirmButtonText, !canContinue && styles.confirmButtonTextDisabled]}>
+            {canContinue ? "Continue" : "Select Date, Time & Duration"}
           </ThemedText>
         </Pressable>
-        <ThemedText style={styles.bottomNote}>
-          You can cancel up to 24 hours before the session
-        </ThemedText>
       </View>
     </View>
   );
@@ -456,51 +489,30 @@ const styles = StyleSheet.create({
   timeSlotTextSelected: {
     color: "#FFFFFF",
   },
-  summaryCard: {
-    backgroundColor: Colors.light.cardBackground,
-    borderRadius: BorderRadius.lg,
-    padding: Spacing.lg,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 2,
-  },
-  summaryTitle: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: Colors.light.text,
-    marginBottom: Spacing.md,
-  },
-  summaryRow: {
+  durationGrid: {
     flexDirection: "row",
-    justifyContent: "space-between",
+    gap: 10,
+  },
+  durationOption: {
+    flex: 1,
+    paddingVertical: 14,
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: BorderRadius.md,
     alignItems: "center",
-    marginBottom: 10,
+    borderWidth: 1.5,
+    borderColor: "transparent",
   },
-  summaryLabel: {
-    fontSize: 14,
-    color: Colors.light.textSecondary,
+  durationOptionSelected: {
+    backgroundColor: Colors.light.accent,
+    borderColor: Colors.light.accent,
   },
-  summaryValue: {
+  durationText: {
     fontSize: 14,
-    color: Colors.light.text,
     fontWeight: "500",
-  },
-  divider: {
-    height: 1,
-    backgroundColor: Colors.light.divider,
-    marginVertical: Spacing.md,
-  },
-  totalLabel: {
-    fontSize: 16,
-    fontWeight: "600",
     color: Colors.light.text,
   },
-  totalValue: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: Colors.light.accent,
+  durationTextSelected: {
+    color: "#FFFFFF",
   },
   bottomBar: {
     position: "absolute",
