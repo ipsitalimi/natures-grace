@@ -792,10 +792,12 @@ const styles = StyleSheet.create({
     fontWeight: "500",
     color: Colors.light.text,
     marginBottom: 2,
+    textAlign: "center",
   },
   sessionTime: {
     fontSize: 12,
     color: Colors.light.textSecondary,
+    textAlign: "center",
   },
   cardSpacer: {
     flex: 1,
