@@ -26,7 +26,7 @@ type RootStackParamList = {
 type MainTabParamList = {
   HomeTab: undefined;
   WellnessTab: undefined;
-  CommunityTab: undefined;
+  CommunityTab: { screen?: string; params?: { eventId: string } } | undefined;
   MoodTab: undefined;
 };
 
@@ -469,9 +469,9 @@ export default function HomeScreen() {
               </View>
               <Pressable 
                 style={styles.joinFreeButton}
-                onPress={() => navigateToPlaceholder("Har Ghar Dhyan")}
+                onPress={() => navigation.navigate("CommunityTab", { screen: "EventDetail", params: { eventId: "har-ghar-dhyan" } })}
               >
-                <ThemedText style={styles.joinFreeText}>Join Free</ThemedText>
+                <ThemedText style={styles.joinFreeText}>Join Now</ThemedText>
                 <Feather name="chevron-right" size={12} color="#FFFFFF" />
               </Pressable>
             </View>
