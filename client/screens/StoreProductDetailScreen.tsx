@@ -2,10 +2,10 @@ import React, { useState } from "react";
 import { View, StyleSheet, ScrollView, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
+import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-import AppHeader from "@/components/AppHeader";
 import { getProductById } from "@/data/storeProducts";
 
 export default function StoreProductDetailScreen() {
@@ -25,7 +25,18 @@ export default function StoreProductDetailScreen() {
   if (!product) {
     return (
       <View style={styles.container}>
-        <AppHeader showBack title="Product" />
+        <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
+          <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()}>
+            <Feather name="arrow-left" size={22} color={Colors.light.accent} />
+          </Pressable>
+          <View style={styles.headerCenter} />
+          <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
+            <Feather name="bell" size={22} color={Colors.light.accent} />
+          </Pressable>
+        </View>
+        <View style={styles.titleSection}>
+          <ThemedText style={styles.pageTitle}>Product</ThemedText>
+        </View>
         <View style={styles.emptyState}>
           <ThemedText style={styles.emptyText}>Product not found</ThemedText>
         </View>
@@ -35,7 +46,15 @@ export default function StoreProductDetailScreen() {
 
   return (
     <View style={styles.container}>
-      <AppHeader showBack />
+      <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
+        <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()}>
+          <Feather name="arrow-left" size={22} color={Colors.light.accent} />
+        </Pressable>
+        <View style={styles.headerCenter} />
+        <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
+          <Feather name="bell" size={22} color={Colors.light.accent} />
+        </Pressable>
+      </View>
 
       <ScrollView
         style={styles.scrollView}
@@ -91,6 +110,32 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.light.backgroundRoot,
+  },
+  headerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: Spacing.lg,
+    paddingBottom: 8,
+    backgroundColor: Colors.light.backgroundRoot,
+  },
+  headerIconButton: {
+    padding: 8,
+  },
+  headerCenter: {
+    flex: 1,
+  },
+  titleSection: {
+    alignItems: "center",
+    marginBottom: Spacing.lg,
+    paddingHorizontal: Spacing.lg,
+  },
+  pageTitle: {
+    fontSize: 34,
+    fontWeight: "600",
+    color: Colors.light.accent,
+    fontFamily: "ui-serif",
+    letterSpacing: 0.5,
   },
   scrollView: {
     flex: 1,

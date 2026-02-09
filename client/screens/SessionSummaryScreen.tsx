@@ -12,7 +12,6 @@ import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import { getPractitionerById } from "@/data/practitioners";
 import { useBooking } from "@/context/BookingContext";
 import ProfileDrawer from "@/components/ProfileDrawer";
-import AppHeader from "@/components/AppHeader";
 
 type RootStackParamList = {
   SessionSummary: {
@@ -76,7 +75,18 @@ export default function SessionSummaryScreen() {
   if (!practitioner) {
     return (
       <View style={styles.container}>
-        <AppHeader showBack title="Session Summary" />
+        <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
+          <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()}>
+            <Feather name="arrow-left" size={22} color={Colors.light.accent} />
+          </Pressable>
+          <View style={styles.headerCenter} />
+          <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
+            <Feather name="bell" size={22} color={Colors.light.accent} />
+          </Pressable>
+        </View>
+        <View style={styles.titleSection}>
+          <ThemedText style={styles.pageTitle}>Session Summary</ThemedText>
+        </View>
         <ThemedText style={styles.errorText}>Practitioner not found</ThemedText>
       </View>
     );
@@ -100,11 +110,19 @@ export default function SessionSummaryScreen() {
   return (
     <View style={styles.container}>
       <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
-      <AppHeader 
-        showBack 
-        title="Session Summary" 
-        onProfilePress={() => setDrawerVisible(true)} 
-      />
+      <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
+        <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()}>
+          <Feather name="arrow-left" size={22} color={Colors.light.accent} />
+        </Pressable>
+        <View style={styles.headerCenter} />
+        <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
+          <Feather name="bell" size={22} color={Colors.light.accent} />
+        </Pressable>
+      </View>
+
+      <View style={styles.titleSection}>
+        <ThemedText style={styles.pageTitle}>Session Summary</ThemedText>
+      </View>
 
       <ScrollView
         style={styles.scrollView}
@@ -187,6 +205,32 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.light.backgroundRoot,
+  },
+  headerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: Spacing.lg,
+    paddingBottom: 8,
+    backgroundColor: Colors.light.backgroundRoot,
+  },
+  headerIconButton: {
+    padding: 8,
+  },
+  headerCenter: {
+    flex: 1,
+  },
+  titleSection: {
+    alignItems: "center",
+    marginBottom: Spacing.lg,
+    paddingHorizontal: Spacing.lg,
+  },
+  pageTitle: {
+    fontSize: 34,
+    fontWeight: "600",
+    color: Colors.light.accent,
+    fontFamily: "ui-serif",
+    letterSpacing: 0.5,
   },
   scrollView: {
     flex: 1,

@@ -6,7 +6,6 @@ import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-import AppHeader from "@/components/AppHeader";
 import { mockEvents } from "@/data/mockEvents";
 
 type ParamList = {
@@ -37,7 +36,15 @@ export default function EventRegistrationScreen() {
   if (submitted) {
     return (
       <View style={styles.container}>
-        <AppHeader showBack />
+        <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
+          <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()}>
+            <Feather name="arrow-left" size={22} color={Colors.light.accent} />
+          </Pressable>
+          <View style={styles.headerCenter} />
+          <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
+            <Feather name="bell" size={22} color={Colors.light.accent} />
+          </Pressable>
+        </View>
         <View style={styles.confirmationContainer}>
           <View style={styles.confirmationIcon}>
             <Feather name="check-circle" size={56} color={Colors.light.accent} />
@@ -62,7 +69,19 @@ export default function EventRegistrationScreen() {
 
   return (
     <View style={styles.container}>
-      <AppHeader showBack />
+      <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
+        <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()}>
+          <Feather name="arrow-left" size={22} color={Colors.light.accent} />
+        </Pressable>
+        <View style={styles.headerCenter} />
+        <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
+          <Feather name="bell" size={22} color={Colors.light.accent} />
+        </Pressable>
+      </View>
+
+      <View style={styles.titleSection}>
+        <ThemedText style={styles.pageTitle}>Register</ThemedText>
+      </View>
 
       <ScrollView
         style={styles.scrollView}
@@ -73,7 +92,6 @@ export default function EventRegistrationScreen() {
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        <ThemedText style={styles.title}>Register</ThemedText>
         {event ? (
           <ThemedText style={styles.subtitle}>{event.title}</ThemedText>
         ) : null}
@@ -163,18 +181,37 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.light.backgroundRoot,
   },
+  headerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: Spacing.lg,
+    paddingBottom: 8,
+    backgroundColor: Colors.light.backgroundRoot,
+  },
+  headerIconButton: {
+    padding: 8,
+  },
+  headerCenter: {
+    flex: 1,
+  },
+  titleSection: {
+    alignItems: "center",
+    marginBottom: Spacing.lg,
+    paddingHorizontal: Spacing.lg,
+  },
+  pageTitle: {
+    fontSize: 34,
+    fontWeight: "600",
+    color: Colors.light.accent,
+    fontFamily: "ui-serif",
+    letterSpacing: 0.5,
+  },
   scrollView: {
     flex: 1,
   },
   scrollContent: {
     paddingHorizontal: Spacing.lg,
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: "600",
-    color: Colors.light.accent,
-    fontFamily: "ui-serif",
-    marginBottom: 4,
   },
   subtitle: {
     fontSize: 15,
