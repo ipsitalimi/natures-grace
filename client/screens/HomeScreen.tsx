@@ -336,7 +336,7 @@ export default function HomeScreen() {
           <View style={styles.actionsRow}>
             <ActionCard
               icon={<ResourcesIcon size={28} color={Colors.light.accent} />}
-              label="Resources & Courses"
+              label="Courses & Resources"
               onPress={() => navigation.navigate("Resources")}
             />
             <ActionCard
