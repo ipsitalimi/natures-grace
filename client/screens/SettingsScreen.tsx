@@ -12,6 +12,11 @@ import ProfileDrawer from "@/components/ProfileDrawer";
 
 type RootStackParamList = {
   Placeholder: { title: string };
+  EditProfile: undefined;
+  ChangePassword: undefined;
+  Help: undefined;
+  Contact: undefined;
+  About: undefined;
 };
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
@@ -78,9 +83,9 @@ export default function SettingsScreen() {
         <View style={styles.section}>
           <ThemedText style={styles.sectionTitle}>Account</ThemedText>
           <View style={styles.sectionCard}>
-            <SettingsRow label="Edit Profile" onPress={() => navigateToPlaceholder("Edit Profile")} />
+            <SettingsRow label="Edit Profile" onPress={() => navigation.navigate("EditProfile")} />
             <View style={styles.divider} />
-            <SettingsRow label="Change Password" onPress={() => navigateToPlaceholder("Change Password")} />
+            <SettingsRow label="Change Password" onPress={() => navigation.navigate("ChangePassword")} />
           </View>
         </View>
 
@@ -104,11 +109,11 @@ export default function SettingsScreen() {
         <View style={styles.section}>
           <ThemedText style={styles.sectionTitle}>Support</ThemedText>
           <View style={styles.sectionCard}>
-            <SettingsRow label="Help" onPress={() => navigateToPlaceholder("Help")} />
+            <SettingsRow label="Help" onPress={() => navigation.navigate("Help")} />
             <View style={styles.divider} />
-            <SettingsRow label="Contact" onPress={() => navigateToPlaceholder("Contact")} />
+            <SettingsRow label="Contact" onPress={() => navigation.navigate("Contact")} />
             <View style={styles.divider} />
-            <SettingsRow label="About Nature's Grace" onPress={() => navigateToPlaceholder("About Nature's Grace")} />
+            <SettingsRow label="About Nature's Grace" onPress={() => navigation.navigate("About")} />
           </View>
         </View>
       </ScrollView>

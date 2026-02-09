@@ -20,6 +20,11 @@ type RootStackParamList = {
   Placeholder: { title: string };
   Settings: undefined;
   SessionHistory: undefined;
+  MyReviews: undefined;
+  Favorites: undefined;
+  PaymentMethods: undefined;
+  Support: undefined;
+  Notifications: undefined;
 };
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
@@ -270,12 +275,22 @@ export default function ProfileDrawer({ visible, onClose }: ProfileDrawerProps) 
             <MenuItem
               icon={<StarIcon size={20} color={Colors.light.accent} />}
               title="My Reviews"
-              onPress={() => navigateTo("My Reviews")}
+              onPress={() => {
+                onClose();
+                setTimeout(() => {
+                  navigation.navigate("MyReviews" as never);
+                }, 250);
+              }}
             />
             <MenuItem
               icon={<HeartIcon size={20} color={Colors.light.accent} />}
               title="Favorites"
-              onPress={() => navigateTo("Favorites")}
+              onPress={() => {
+                onClose();
+                setTimeout(() => {
+                  navigation.navigate("Favorites" as never);
+                }, 250);
+              }}
             />
           </View>
 
@@ -295,7 +310,12 @@ export default function ProfileDrawer({ visible, onClose }: ProfileDrawerProps) 
               icon={<CreditCardIcon size={20} color={Colors.light.accent} />}
               title="Payment Methods"
               badge="2"
-              onPress={() => navigateTo("Payment Methods")}
+              onPress={() => {
+                onClose();
+                setTimeout(() => {
+                  navigation.navigate("PaymentMethods" as never);
+                }, 250);
+              }}
             />
             <MenuItem
               icon={<BellIcon size={20} color={Colors.light.accent} />}
@@ -310,7 +330,12 @@ export default function ProfileDrawer({ visible, onClose }: ProfileDrawerProps) 
             <MenuItem
               icon={<HelpIcon size={20} color={Colors.light.accent} />}
               title="Support"
-              onPress={() => navigateTo("Support")}
+              onPress={() => {
+                onClose();
+                setTimeout(() => {
+                  navigation.navigate("Support" as never);
+                }, 250);
+              }}
             />
           </View>
 

@@ -14,6 +14,15 @@ import ResourcesScreen from "@/screens/ResourcesScreen";
 import ResourceDetailScreen from "@/screens/ResourceDetailScreen";
 import NGStoreScreen from "@/screens/NGStoreScreen";
 import StoreProductDetailScreen from "@/screens/StoreProductDetailScreen";
+import EditProfileScreen from "@/screens/EditProfileScreen";
+import ChangePasswordScreen from "@/screens/ChangePasswordScreen";
+import MyReviewsScreen from "@/screens/MyReviewsScreen";
+import FavoritesScreen from "@/screens/FavoritesScreen";
+import PaymentMethodsScreen from "@/screens/PaymentMethodsScreen";
+import HelpScreen from "@/screens/HelpScreen";
+import ContactScreen from "@/screens/ContactScreen";
+import AboutScreen from "@/screens/AboutScreen";
+import SupportScreen from "@/screens/SupportScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type RootStackParamList = {
@@ -29,6 +38,15 @@ export type RootStackParamList = {
   ResourceDetail: { resourceId: string };
   NGStore: undefined;
   StoreProductDetail: { productId: string };
+  EditProfile: undefined;
+  ChangePassword: undefined;
+  MyReviews: undefined;
+  Favorites: undefined;
+  PaymentMethods: undefined;
+  Help: undefined;
+  Contact: undefined;
+  About: undefined;
+  Support: undefined;
   Modal: undefined;
   Placeholder: { title: string };
 };
@@ -98,6 +116,51 @@ export default function RootStackNavigator() {
       <Stack.Screen
         name="StoreProductDetail"
         component={StoreProductDetailScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="EditProfile"
+        component={EditProfileScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="ChangePassword"
+        component={ChangePasswordScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="MyReviews"
+        component={MyReviewsScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="Favorites"
+        component={FavoritesScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="PaymentMethods"
+        component={PaymentMethodsScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="Help"
+        component={HelpScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="Contact"
+        component={ContactScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="About"
+        component={AboutScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="Support"
+        component={SupportScreen}
         options={{ headerShown: false }}
       />
       <Stack.Screen
