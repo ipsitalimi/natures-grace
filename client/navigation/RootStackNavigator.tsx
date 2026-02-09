@@ -10,6 +10,8 @@ import NotificationsScreen from "@/screens/NotificationsScreen";
 import SettingsScreen from "@/screens/SettingsScreen";
 import SessionHistoryScreen from "@/screens/SessionHistoryScreen";
 import SessionDetailScreen from "@/screens/SessionDetailScreen";
+import ResourcesScreen from "@/screens/ResourcesScreen";
+import ResourceDetailScreen from "@/screens/ResourceDetailScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type RootStackParamList = {
@@ -21,6 +23,8 @@ export type RootStackParamList = {
   Settings: undefined;
   SessionHistory: undefined;
   SessionDetail: { sessionId: string };
+  Resources: undefined;
+  ResourceDetail: { resourceId: string };
   Modal: undefined;
   Placeholder: { title: string };
 };
@@ -70,6 +74,16 @@ export default function RootStackNavigator() {
       <Stack.Screen
         name="SessionDetail"
         component={SessionDetailScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="Resources"
+        component={ResourcesScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="ResourceDetail"
+        component={ResourceDetailScreen}
         options={{ headerShown: false }}
       />
       <Stack.Screen

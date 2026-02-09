@@ -19,6 +19,7 @@ import { getAllPractitioners, Practitioner } from "@/data/practitioners";
 type RootStackParamList = {
   Main: undefined;
   Placeholder: { title: string };
+  Resources: undefined;
 };
 
 type MainTabParamList = {
@@ -335,7 +336,7 @@ export default function HomeScreen() {
             <ActionCard
               icon={<ResourcesIcon size={28} color={Colors.light.accent} />}
               label="Resources & Courses"
-              onPress={() => navigateToPlaceholder("Resources & Courses")}
+              onPress={() => navigation.navigate("Resources")}
             />
             <ActionCard
               icon={<StoreIcon size={28} color={Colors.light.accent} />}
