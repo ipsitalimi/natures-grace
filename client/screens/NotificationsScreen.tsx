@@ -1,11 +1,11 @@
 import React, { useState } from "react";
-import { View, StyleSheet, ScrollView } from "react-native";
+import { View, StyleSheet, ScrollView, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useNavigation } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-import AppHeader from "@/components/AppHeader";
 import ProfileDrawer from "@/components/ProfileDrawer";
 import { mockNotifications, NotificationItem } from "@/data/mockNotifications";
 
@@ -27,17 +27,24 @@ function NotificationCard({ notification }: { notification: NotificationItem }) 
 
 export default function NotificationsScreen() {
   const insets = useSafeAreaInsets();
+  const navigation = useNavigation();
   const [drawerVisible, setDrawerVisible] = useState(false);
   const notifications = mockNotifications;
 
   return (
     <View style={styles.container}>
       <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
-      <AppHeader
-        showBack
-        title="Notifications"
-        onProfilePress={() => setDrawerVisible(true)}
-      />
+      <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
+        <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()}>
+          <Feather name="arrow-left" size={22} color={Colors.light.accent} />
+        </Pressable>
+        <View style={styles.headerCenter} />
+        <View style={styles.headerIconButton} />
+      </View>
+
+      <View style={styles.titleSection}>
+        <ThemedText style={styles.pageTitle}>Notifications</ThemedText>
+      </View>
 
       {notifications.length > 0 ? (
         <ScrollView
@@ -63,6 +70,32 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.light.backgroundRoot,
+  },
+  headerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: Spacing.lg,
+    paddingBottom: 8,
+    backgroundColor: Colors.light.backgroundRoot,
+  },
+  headerIconButton: {
+    padding: 8,
+  },
+  headerCenter: {
+    flex: 1,
+  },
+  titleSection: {
+    alignItems: "center",
+    marginBottom: Spacing.lg,
+    paddingHorizontal: Spacing.lg,
+  },
+  pageTitle: {
+    fontSize: 34,
+    fontWeight: "600",
+    color: Colors.light.accent,
+    fontFamily: "ui-serif",
+    letterSpacing: 0.5,
   },
   scrollView: {
     flex: 1,
