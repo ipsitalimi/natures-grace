@@ -101,6 +101,10 @@ export default function StoreCategoryProductsScreen() {
     <View style={styles.container}>
       <AppHeader showBack title={category.name} />
 
+      <View style={styles.titleSection}>
+        <ThemedText style={styles.title}>{category.name}</ThemedText>
+      </View>
+
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={[
@@ -109,12 +113,9 @@ export default function StoreCategoryProductsScreen() {
         ]}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.categoryHeader}>
-          <ThemedText style={styles.categoryTitle}>{category.name}</ThemedText>
-          <ThemedText style={styles.categoryDescription}>
-            {category.description}
-          </ThemedText>
-        </View>
+        <ThemedText style={styles.subtitle}>
+          {category.description}
+        </ThemedText>
 
         {category.products.map((product) => (
           <ProductCard
@@ -140,24 +141,27 @@ const styles = StyleSheet.create({
   scrollView: {
     flex: 1,
   },
-  scrollContent: {
+  titleSection: {
+    alignItems: "center",
+    marginBottom: Spacing.lg,
     paddingHorizontal: Spacing.lg,
-    paddingTop: Spacing.md,
   },
-  categoryHeader: {
-    marginBottom: Spacing.xl,
-  },
-  categoryTitle: {
-    fontSize: 22,
+  title: {
+    fontSize: 34,
     fontWeight: "600",
     color: Colors.light.accent,
-    marginBottom: 6,
     fontFamily: "ui-serif",
+    letterSpacing: 0.5,
+    textAlign: "center",
   },
-  categoryDescription: {
-    fontSize: 14,
+  scrollContent: {
+    paddingHorizontal: Spacing.lg,
+  },
+  subtitle: {
+    fontSize: 15,
     color: Colors.light.textSecondary,
-    lineHeight: 20,
+    textAlign: "center",
+    marginBottom: Spacing.xl,
   },
   productCard: {
     backgroundColor: Colors.light.cardBackground,

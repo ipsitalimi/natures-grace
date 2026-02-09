@@ -70,6 +70,10 @@ export default function NGStoreScreen() {
     <View style={styles.container}>
       <AppHeader showBack title="NG Store" />
 
+      <View style={styles.titleSection}>
+        <ThemedText style={styles.title}>NG Store</ThemedText>
+      </View>
+
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={[
@@ -78,16 +82,14 @@ export default function NGStoreScreen() {
         ]}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.introSection}>
-          <ThemedText style={styles.introTitle}>
-            Your Holistic Sanctuary, All in One App
-          </ThemedText>
-          <ThemedText style={styles.introBody}>
-            We believe true health is a harmony of the physical, mental, and
-            emotional. Explore our community-vetted products designed to support
-            your daily rituals and wellbeing.
-          </ThemedText>
-        </View>
+        <ThemedText style={styles.subtitle}>
+          Your Holistic Sanctuary, All in One App
+        </ThemedText>
+        <ThemedText style={styles.introBody}>
+          We believe true health is a harmony of the physical, mental, and
+          emotional. Explore our community-vetted products designed to support
+          your daily rituals and wellbeing.
+        </ThemedText>
 
         <View style={styles.divider} />
 
@@ -132,27 +134,33 @@ const styles = StyleSheet.create({
   scrollView: {
     flex: 1,
   },
-  scrollContent: {
-    paddingHorizontal: Spacing.lg,
-    paddingTop: Spacing.md,
-  },
-  introSection: {
+  titleSection: {
     alignItems: "center",
-    marginBottom: Spacing.xl,
+    marginBottom: Spacing.lg,
+    paddingHorizontal: Spacing.lg,
   },
-  introTitle: {
-    fontSize: 20,
+  title: {
+    fontSize: 34,
     fontWeight: "600",
     color: Colors.light.accent,
+    fontFamily: "ui-serif",
+    letterSpacing: 0.5,
+  },
+  scrollContent: {
+    paddingHorizontal: Spacing.lg,
+  },
+  subtitle: {
+    fontSize: 15,
+    color: Colors.light.textSecondary,
     textAlign: "center",
     marginBottom: Spacing.md,
-    fontFamily: "ui-serif",
   },
   introBody: {
     fontSize: 14,
     lineHeight: 22,
     color: Colors.light.textSecondary,
     textAlign: "center",
+    marginBottom: Spacing.xl,
   },
   divider: {
     width: 60,

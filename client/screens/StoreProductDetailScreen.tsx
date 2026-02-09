@@ -58,7 +58,7 @@ export default function StoreProductDetailScreen() {
 
           <View style={styles.divider} />
 
-          <ThemedText style={styles.descriptionLabel}>About this product</ThemedText>
+          <ThemedText style={styles.sectionTitle}>About this product</ThemedText>
           <ThemedText style={styles.productDescription}>
             {product.description}
           </ThemedText>
@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
     opacity: 0.1,
   },
   detailSection: {
-    paddingHorizontal: Spacing.xl,
+    paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.xl,
   },
   categoryLabel: {
@@ -124,10 +124,11 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   productName: {
-    fontSize: 24,
+    fontSize: 34,
     fontWeight: "600",
-    color: Colors.light.text,
+    color: Colors.light.accent,
     fontFamily: "ui-serif",
+    letterSpacing: 0.5,
     marginBottom: Spacing.sm,
   },
   productPrice: {
@@ -141,8 +142,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.light.divider,
     marginBottom: Spacing.lg,
   },
-  descriptionLabel: {
-    fontSize: 14,
+  sectionTitle: {
+    fontSize: 18,
     fontWeight: "600",
     color: Colors.light.text,
     marginBottom: Spacing.sm,
