@@ -20,6 +20,7 @@ type RootStackParamList = {
   Main: undefined;
   Placeholder: { title: string };
   Resources: undefined;
+  NGStore: undefined;
 };
 
 type MainTabParamList = {
@@ -341,7 +342,7 @@ export default function HomeScreen() {
             <ActionCard
               icon={<StoreIcon size={28} color={Colors.light.accent} />}
               label="Nature's Grace Store"
-              onPress={() => navigateToPlaceholder("Nature's Grace Store")}
+              onPress={() => navigation.navigate("NGStore")}
             />
             <ActionCard
               icon={<AIBuddyIcon size={28} color={Colors.light.accent} />}

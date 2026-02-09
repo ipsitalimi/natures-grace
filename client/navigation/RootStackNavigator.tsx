@@ -12,6 +12,9 @@ import SessionHistoryScreen from "@/screens/SessionHistoryScreen";
 import SessionDetailScreen from "@/screens/SessionDetailScreen";
 import ResourcesScreen from "@/screens/ResourcesScreen";
 import ResourceDetailScreen from "@/screens/ResourceDetailScreen";
+import NGStoreScreen from "@/screens/NGStoreScreen";
+import StoreCategoryProductsScreen from "@/screens/StoreCategoryProductsScreen";
+import StoreProductDetailScreen from "@/screens/StoreProductDetailScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type RootStackParamList = {
@@ -25,6 +28,9 @@ export type RootStackParamList = {
   SessionDetail: { sessionId: string };
   Resources: undefined;
   ResourceDetail: { resourceId: string };
+  NGStore: undefined;
+  StoreCategoryProducts: { categoryId: string };
+  StoreProductDetail: { productId: string };
   Modal: undefined;
   Placeholder: { title: string };
 };
@@ -84,6 +90,21 @@ export default function RootStackNavigator() {
       <Stack.Screen
         name="ResourceDetail"
         component={ResourceDetailScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="NGStore"
+        component={NGStoreScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="StoreCategoryProducts"
+        component={StoreCategoryProductsScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="StoreProductDetail"
+        component={StoreProductDetailScreen}
         options={{ headerShown: false }}
       />
       <Stack.Screen
