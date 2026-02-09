@@ -148,7 +148,7 @@ export default function MainTabNavigator() {
           alignItems: "center",
         },
         tabBarLabelStyle: {
-          fontSize: 11,
+          fontSize: 10,
           fontWeight: "500",
           marginTop: 2,
           color: Colors.light.accent,
@@ -166,7 +166,7 @@ export default function MainTabNavigator() {
           title: "Home",
           tabBarIcon: ({ focused }) => (
             <TabIcon focused={focused}>
-              <HomeIcon color={Colors.light.accent} size={24} />
+              <HomeIcon color={Colors.light.accent} size={22} />
             </TabIcon>
           ),
         }}
@@ -178,7 +178,7 @@ export default function MainTabNavigator() {
           title: "Wellness",
           tabBarIcon: ({ focused }) => (
             <TabIcon focused={focused}>
-              <WellnessIcon color={Colors.light.accent} size={24} />
+              <WellnessIcon color={Colors.light.accent} size={22} />
             </TabIcon>
           ),
         }}
@@ -190,7 +190,7 @@ export default function MainTabNavigator() {
           title: "Community",
           tabBarIcon: ({ focused }) => (
             <TabIcon focused={focused}>
-              <CommunityIcon color={Colors.light.accent} size={24} />
+              <CommunityIcon color={Colors.light.accent} size={22} />
             </TabIcon>
           ),
         }}
@@ -199,10 +199,10 @@ export default function MainTabNavigator() {
         name="StoreTab"
         component={StoreStackNavigator}
         options={{
-          title: "NG Store",
+          title: "Store",
           tabBarIcon: ({ focused }) => (
             <TabIcon focused={focused}>
-              <StoreIcon color={Colors.light.accent} size={24} />
+              <StoreIcon color={Colors.light.accent} size={22} />
             </TabIcon>
           ),
         }}
@@ -214,7 +214,7 @@ export default function MainTabNavigator() {
           title: "Journal",
           tabBarIcon: ({ focused }) => (
             <TabIcon focused={focused}>
-              <JournalIcon color={Colors.light.accent} size={24} />
+              <JournalIcon color={Colors.light.accent} size={22} />
             </TabIcon>
           ),
         }}
