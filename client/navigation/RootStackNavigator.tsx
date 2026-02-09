@@ -7,6 +7,9 @@ import LoginScreen from "@/screens/LoginScreen";
 import SignupScreen from "@/screens/SignupScreen";
 import ForgotPasswordScreen from "@/screens/ForgotPasswordScreen";
 import NotificationsScreen from "@/screens/NotificationsScreen";
+import SettingsScreen from "@/screens/SettingsScreen";
+import SessionHistoryScreen from "@/screens/SessionHistoryScreen";
+import SessionDetailScreen from "@/screens/SessionDetailScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type RootStackParamList = {
@@ -15,6 +18,9 @@ export type RootStackParamList = {
   ForgotPassword: undefined;
   Main: undefined;
   Notifications: undefined;
+  Settings: undefined;
+  SessionHistory: undefined;
+  SessionDetail: { sessionId: string };
   Modal: undefined;
   Placeholder: { title: string };
 };
@@ -49,6 +55,21 @@ export default function RootStackNavigator() {
       <Stack.Screen
         name="Notifications"
         component={NotificationsScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="Settings"
+        component={SettingsScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="SessionHistory"
+        component={SessionHistoryScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="SessionDetail"
+        component={SessionDetailScreen}
         options={{ headerShown: false }}
       />
       <Stack.Screen
