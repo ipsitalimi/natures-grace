@@ -153,6 +153,7 @@ const styles = StyleSheet.create({
     fontFamily: "ui-serif",
     letterSpacing: 0.5,
     textAlign: "center",
+    lineHeight: 42,
   },
   scrollContent: {
     paddingHorizontal: Spacing.lg,
