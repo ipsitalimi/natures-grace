@@ -26,7 +26,18 @@ export default function AppHeader({ title, showBack = false, onProfilePress }: A
             <Feather name="arrow-left" size={22} color={Colors.light.accent} />
           </Pressable>
         ) : (
-          <View style={styles.iconPlaceholder} />
+          <Pressable style={styles.iconButton} onPress={onProfilePress} testID="button-profile">
+            <Svg width={22} height={22} viewBox="0 0 24 24" fill="none">
+              <Circle cx="12" cy="8" r="4" fill={Colors.light.accent} opacity={0.8} />
+              <Path
+                d="M4 20C4 16 8 14 12 14C16 14 20 16 20 20"
+                stroke={Colors.light.accent}
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                fill="none"
+              />
+            </Svg>
+          </Pressable>
         )}
       </View>
 
@@ -39,18 +50,6 @@ export default function AppHeader({ title, showBack = false, onProfilePress }: A
       <View style={styles.rightSection}>
         <Pressable style={styles.iconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
           <Feather name="bell" size={22} color={Colors.light.accent} />
-        </Pressable>
-        <Pressable style={styles.iconButton} onPress={onProfilePress}>
-          <Svg width={22} height={22} viewBox="0 0 24 24" fill="none">
-            <Circle cx="12" cy="8" r="4" fill={Colors.light.accent} opacity={0.8} />
-            <Path
-              d="M4 20C4 16 8 14 12 14C16 14 20 16 20 20"
-              stroke={Colors.light.accent}
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              fill="none"
-            />
-          </Svg>
         </Pressable>
       </View>
     </View>
@@ -78,7 +77,6 @@ const styles = StyleSheet.create({
     width: 80,
     flexDirection: "row",
     justifyContent: "flex-end",
-    gap: 4,
   },
   iconButton: {
     padding: 8,

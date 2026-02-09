@@ -1,22 +1,32 @@
 import React, { useState } from "react";
 import { View, StyleSheet, ScrollView, Pressable, Image } from "react-native";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { CompositeNavigationProp } from "@react-navigation/native";
+import { BottomTabNavigationProp } from "@react-navigation/bottom-tabs";
 import { Feather } from "@expo/vector-icons";
 import Svg, { Path, Circle, Rect } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
-import AppHeader from "@/components/AppHeader";
 
-type RootStackParamList = {
+type WellnessStackParamList = {
   CategoryDetail: { categoryId: string };
   Placeholder: { title: string };
 };
 
-type WellnessNavigationProp = NativeStackNavigationProp<RootStackParamList>;
+type MainTabParamList = {
+  HomeTab: undefined;
+  WellnessTab: undefined;
+};
+
+type WellnessNavigationProp = CompositeNavigationProp<
+  NativeStackNavigationProp<WellnessStackParamList>,
+  BottomTabNavigationProp<MainTabParamList>
+>;
 
 function LeafIcon({ size = 24, color = Colors.light.accent }: { size?: number; color?: string }) {
   return (
@@ -114,6 +124,7 @@ function CategoryCard({ icon, title, description, buttonText, onPress }: Categor
 
 export default function WellnessScreen() {
   const tabBarHeight = useBottomTabBarHeight();
+  const insets = useSafeAreaInsets();
   const navigation = useNavigation<WellnessNavigationProp>();
   const [drawerVisible, setDrawerVisible] = useState(false);
 
@@ -121,10 +132,22 @@ export default function WellnessScreen() {
     navigation.navigate("CategoryDetail", { categoryId });
   };
 
+  const goBackToHome = () => {
+    navigation.navigate("HomeTab");
+  };
+
   return (
     <View style={styles.container}>
       <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
-      <AppHeader onProfilePress={() => setDrawerVisible(true)} />
+      <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
+        <Pressable style={styles.headerIconButton} onPress={goBackToHome} testID="button-back-home">
+          <Feather name="arrow-left" size={22} color={Colors.light.accent} />
+        </Pressable>
+        <View style={styles.headerCenter} />
+        <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
+          <Feather name="bell" size={22} color={Colors.light.accent} />
+        </Pressable>
+      </View>
       
       <View style={styles.content}>
         <View style={styles.titleSection}>
@@ -195,6 +218,20 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.light.backgroundRoot,
+  },
+  headerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: Spacing.lg,
+    paddingBottom: 8,
+    backgroundColor: Colors.light.backgroundRoot,
+  },
+  headerIconButton: {
+    padding: 8,
+  },
+  headerCenter: {
+    flex: 1,
   },
   content: {
     paddingHorizontal: Spacing.lg,
