@@ -84,6 +84,13 @@ shared/           # Shared code between client/server
   5. **Monthly Overview**: `MonthlyOverviewScreen` with stats blocks and reflective summary
 - **Navigation**: All screens have back button, linear flow, Journal tab always returns to main
 
+### Settings & Session History (Profile Drawer)
+- **UI-Only Implementation**: No data persistence, no backend
+- **Settings Screen** (`SettingsScreen.tsx`): Account section (Edit Profile, Change Password → Placeholder), Preferences section (Notifications toggle, Dark Mode toggle - visual only), Support section (Help, Contact, About Nature's Grace → Placeholder)
+- **Session History Screen** (`SessionHistoryScreen.tsx`): Scrollable list of 5 mock session cards with practitioner name, service type, date, status (Completed/Upcoming/Cancelled), duration
+- **Session Detail Screen** (`SessionDetailScreen.tsx`): Full session details with practitioner, service, date/time, duration, price, status. Upcoming sessions show "Join Session" and "Cancel Session" buttons (visual only)
+- **Profile Drawer Wiring**: "Account Info" → Settings screen, "Session History" → SessionHistory screen. Other drawer items still go to Placeholder
+
 ## External Dependencies
 
 ### Core Services
