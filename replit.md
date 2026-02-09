@@ -15,7 +15,9 @@ Preferred communication style: Simple, everyday language.
 ### Frontend Architecture
 - **Framework**: React Native with Expo SDK 54
 - **Navigation**: React Navigation with bottom tab navigation as the primary pattern
-  - Root Stack Navigator wraps Main Tab Navigator
+  - Root Stack Navigator wraps Auth screens + Main Tab Navigator
+  - Auth screens (Login, Signup, ForgotPassword) are outside tab navigation, no tab bar shown
+  - Login is the initial route; Login/Signup navigate to Main via navigation.reset()
   - Five main tabs: Home, Wellness, Explore (Community), Mood, Profile
   - Modal screens presented via native stack navigator
 - **State Management**: TanStack React Query for server state
