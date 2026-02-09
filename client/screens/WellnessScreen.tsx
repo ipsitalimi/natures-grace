@@ -169,6 +169,15 @@ export default function WellnessScreen() {
         <View style={styles.categoriesGrid}>
           <View style={styles.categoriesRow}>
             <CategoryCard
+              icon={<LeafIcon size={32} color={Colors.light.accent} />}
+              title="Healings"
+              description="Reiki, Chakra Healing, and energy balancing"
+              buttonText="Explore"
+              onPress={() => navigateToCategory("healings")}
+            />
+          </View>
+          <View style={styles.categoriesRow}>
+            <CategoryCard
               icon={<StarIcon size={32} color={Colors.light.accent} />}
               title="Spiritual Guidance"
               description="Tarot readings and intuitive insights"
@@ -197,15 +206,6 @@ export default function WellnessScreen() {
               description="Mindful money management and planning"
               buttonText="Get Advice"
               onPress={() => navigateToCategory("financial-guidance")}
-            />
-          </View>
-          <View style={styles.categoriesRow}>
-            <CategoryCard
-              icon={<LeafIcon size={32} color={Colors.light.accent} />}
-              title="Healings"
-              description="Reiki, Chakra Healing, and energy balancing"
-              buttonText="Explore"
-              onPress={() => navigateToCategory("healings")}
             />
           </View>
         </View>
