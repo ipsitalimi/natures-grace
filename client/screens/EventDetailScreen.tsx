@@ -90,7 +90,6 @@ export default function EventDetailScreen() {
       <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
       <AppHeader
         showBack
-        title="Event Details"
         onProfilePress={() => setDrawerVisible(true)}
       />
 
