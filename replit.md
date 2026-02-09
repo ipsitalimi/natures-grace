@@ -86,10 +86,22 @@ shared/           # Shared code between client/server
 
 ### Settings & Session History (Profile Drawer)
 - **UI-Only Implementation**: No data persistence, no backend
-- **Settings Screen** (`SettingsScreen.tsx`): Account section (Edit Profile, Change Password → Placeholder), Preferences section (Notifications toggle, Dark Mode toggle - visual only), Support section (Help, Contact, About Nature's Grace → Placeholder)
+- **Settings Screen** (`SettingsScreen.tsx`): Account section (Edit Profile, Change Password), Preferences section (Notifications toggle, Dark Mode toggle - visual only), Support section (Help, Contact, About Nature's Grace)
 - **Session History Screen** (`SessionHistoryScreen.tsx`): Scrollable list of 5 mock session cards with practitioner name, service type, date, status (Completed/Upcoming/Cancelled), duration
 - **Session Detail Screen** (`SessionDetailScreen.tsx`): Full session details with practitioner, service, date/time, duration, price, status. Upcoming sessions show "Join Session" and "Cancel Session" buttons (visual only)
-- **Profile Drawer Wiring**: "Account Info" → Settings screen, "Session History" → SessionHistory screen. Other drawer items still go to Placeholder
+- **Profile Drawer Wiring**: All drawer items navigate to dedicated screens (no more Placeholder screens)
+  - Session History section: Session History → SessionHistoryScreen, My Reviews → MyReviewsScreen, Favorites → FavoritesScreen
+  - Settings section: Account Info → SettingsScreen, Payment Methods → PaymentMethodsScreen, Notifications → NotificationsScreen, Support → SupportScreen
+- **Profile Section Screens** (all UI-only with mock data):
+  - `EditProfileScreen.tsx`: Profile editing form (name, email, phone, bio) with "Save Changes" button and temporary confirmation
+  - `ChangePasswordScreen.tsx`: Password change form (current, new, confirm) with requirements note and temporary confirmation
+  - `MyReviewsScreen.tsx`: 4 mock review cards with practitioner name, service, star ratings, review text, date
+  - `FavoritesScreen.tsx`: 4 favorited practitioner cards with heart icons and "View Profile" buttons
+  - `PaymentMethodsScreen.tsx`: 2 saved cards (Visa 4242 default, Mastercard 8531) with delete icons and "Add Payment Method" button
+  - `HelpScreen.tsx`: 5 expandable FAQ sections with toggle visibility
+  - `ContactScreen.tsx`: Contact info cards (email, phone, hours) plus "Send Message" form with confirmation
+  - `AboutScreen.tsx`: App logo, name, version 1.0.0, description, mission statement, "11 Years of Healing" badge
+  - `SupportScreen.tsx`: Support hub with 3 navigable cards linking to Help, Contact, About screens
 
 ### Resources (Home Card)
 - **UI-Only Implementation**: No data persistence, no backend, no media playback
