@@ -68,7 +68,7 @@ export default function NGStoreScreen() {
 
   return (
     <View style={styles.container}>
-      <AppHeader showBack title="NG Store" />
+      <AppHeader showBack />
 
       <View style={styles.titleSection}>
         <ThemedText style={styles.title}>NG Store</ThemedText>

@@ -35,7 +35,7 @@ export default function StoreProductDetailScreen() {
 
   return (
     <View style={styles.container}>
-      <AppHeader showBack title="Product" />
+      <AppHeader showBack />
 
       <ScrollView
         style={styles.scrollView}

@@ -99,7 +99,7 @@ export default function StoreCategoryProductsScreen() {
 
   return (
     <View style={styles.container}>
-      <AppHeader showBack title={category.name} />
+      <AppHeader showBack />
 
       <View style={styles.titleSection}>
         <ThemedText style={styles.title}>{category.name}</ThemedText>
