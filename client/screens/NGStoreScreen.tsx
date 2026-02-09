@@ -42,32 +42,24 @@ interface ProductCardProps {
 
 function ProductCard({ product, onPress }: ProductCardProps) {
   return (
-    <View style={styles.productCard} testID={`card-product-${product.id}`}>
+    <Pressable
+      style={({ pressed }) => [
+        styles.productCard,
+        pressed && styles.productCardPressed,
+      ]}
+      onPress={onPress}
+      testID={`card-product-${product.id}`}
+    >
       <View style={styles.productImagePlaceholder}>
         <View style={styles.placeholderCircle} />
       </View>
       <View style={styles.productInfo}>
-        <ThemedText style={styles.productName}>{product.name}</ThemedText>
-        <ThemedText style={styles.productDescription} numberOfLines={2}>
-          {product.description}
+        <ThemedText style={styles.productName} numberOfLines={2}>{product.name}</ThemedText>
+        <ThemedText style={styles.productPrice}>
+          ${product.price.toFixed(2)}
         </ThemedText>
-        <View style={styles.productFooter}>
-          <ThemedText style={styles.productPrice}>
-            ${product.price.toFixed(2)}
-          </ThemedText>
-          <Pressable
-            style={({ pressed }) => [
-              styles.viewButton,
-              pressed && styles.viewButtonPressed,
-            ]}
-            onPress={onPress}
-            testID={`button-view-${product.id}`}
-          >
-            <ThemedText style={styles.viewButtonText}>View</ThemedText>
-          </Pressable>
-        </View>
       </View>
-    </View>
+    </Pressable>
   );
 }
 
@@ -176,17 +168,20 @@ export default function NGStoreScreen() {
               </View>
             </View>
 
-            {category.products.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onPress={() =>
-                  navigation.navigate("StoreProductDetail", {
-                    productId: product.id,
-                  })
-                }
-              />
-            ))}
+            <View style={styles.productsGrid}>
+              {category.products.map((product) => (
+                <View key={product.id} style={styles.productCardWrapper}>
+                  <ProductCard
+                    product={product}
+                    onPress={() =>
+                      navigation.navigate("StoreProductDetail", {
+                        productId: product.id,
+                      })
+                    }
+                  />
+                </View>
+              ))}
+            </View>
           </View>
         ))}
       </ScrollView>
@@ -290,7 +285,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   categorySection: {
-    marginBottom: Spacing["2xl"],
+    marginBottom: Spacing.xl,
   },
   sectionHeader: {
     flexDirection: "row",
@@ -319,62 +314,51 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: Colors.light.textSecondary,
   },
+  productsGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    marginHorizontal: -5,
+  },
+  productCardWrapper: {
+    width: "50%",
+    paddingHorizontal: 5,
+    marginBottom: 10,
+  },
   productCard: {
     backgroundColor: Colors.light.cardBackground,
     borderRadius: BorderRadius.md,
-    marginBottom: Spacing.md,
     overflow: "hidden",
   },
+  productCardPressed: {
+    opacity: 0.85,
+    transform: [{ scale: 0.98 }],
+  },
   productImagePlaceholder: {
-    height: 140,
+    height: 100,
     backgroundColor: Colors.light.backgroundSecondary,
     alignItems: "center",
     justifyContent: "center",
   },
   placeholderCircle: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
     backgroundColor: Colors.light.accent,
     opacity: 0.08,
   },
   productInfo: {
-    padding: Spacing.lg,
+    padding: Spacing.md,
   },
   productName: {
-    fontSize: 16,
+    fontSize: 13,
     fontWeight: "600",
     color: Colors.light.text,
     marginBottom: 4,
-  },
-  productDescription: {
-    fontSize: 13,
-    color: Colors.light.textSecondary,
-    lineHeight: 19,
-    marginBottom: Spacing.md,
-  },
-  productFooter: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    lineHeight: 17,
   },
   productPrice: {
-    fontSize: 17,
+    fontSize: 15,
     fontWeight: "700",
     color: Colors.light.accent,
-  },
-  viewButton: {
-    backgroundColor: Colors.light.accent,
-    borderRadius: BorderRadius.xs,
-    paddingVertical: 8,
-    paddingHorizontal: 20,
-  },
-  viewButtonPressed: {
-    opacity: 0.85,
-  },
-  viewButtonText: {
-    fontSize: 13,
-    fontWeight: "600",
-    color: "#FFFFFF",
   },
 });
