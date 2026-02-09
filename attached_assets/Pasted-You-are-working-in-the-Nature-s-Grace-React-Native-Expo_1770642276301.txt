@@ -1,0 +1,172 @@
+You are working in the Nature’s Grace React Native / Expo app.
+
+Create the NG Store section accessible from the “NG Store” button on the Home screen.
+
+Do NOT implement payments.
+Do NOT implement checkout.
+Do NOT implement backend or Firebase.
+Use mock product data only.
+
+This is a catalog browsing experience, not e-commerce.
+
+GOAL
+
+Build a calm, curated store browsing experience that matches the Nature’s Grace aesthetic.
+
+Users should be able to:
+Home → NG Store → Category → Product → Add to Cart (visual only)
+
+STORE ENTRY SCREEN — NG STORE
+
+Create a screen called NG Store.
+
+Layout:
+
+AppHeader with back button
+
+Title: “NG Store”
+
+Intro text section
+
+Include this intro copy:
+
+“Your Holistic Sanctuary, All in One App
+We believe true health is a harmony of the physical, mental, and emotional.
+Explore our community-vetted products designed to support your daily rituals and wellbeing.”
+
+Below this, show category cards in a 2-column grid.
+
+STORE CATEGORIES (CREATE THESE)
+
+Each category card should include:
+
+Title
+
+Short description
+
+Subtle icon or placeholder image
+
+Categories:
+
+Spiritual Manifestation & Protection
+Mindful Radiance
+Conscious Nutrition
+Spirit & Space
+Sacred Rituals
+Daily Vitality
+
+Cards navigate to Category Product List screen.
+
+CATEGORY PRODUCT LIST SCREEN
+
+Create a reusable Product List screen.
+
+Layout:
+
+Header with category name
+
+Scrollable product cards
+
+Each product card includes:
+
+product name
+
+short description
+
+price
+
+image placeholder
+
+“View” button
+
+Use the same Card component style as the rest of the app.
+
+PRODUCT DETAIL SCREEN
+
+Create a Product Detail screen.
+
+Include:
+
+Product image placeholder
+
+Product name
+
+Category label
+
+Description text
+
+Price
+
+“Add to Cart” button
+
+“Back to Store” navigation
+
+Button behavior:
+
+Show temporary confirmation message:
+“Added to cart”
+
+No cart system required.
+
+MOCK DATA
+
+Create a mock data file for products with:
+
+3 products per category
+
+name
+
+description
+
+price
+
+category
+
+Example product types:
+
+Switchword Energy Circles
+Evil Eye Bracelet
+Copper Pyramid
+Organic Face Serum
+Superfood Blend
+Healing Crystal
+Puja Kit
+Yoga Mat
+
+DESIGN RULES
+
+Match Wellness page card style
+
+Same rounded corners
+
+Same muted palette
+
+Same spacing rhythm
+
+Calm, premium feel
+
+No banners
+
+No discount badges
+
+No ratings
+
+No shopping-cart icon in header
+
+The store should feel like a curated wellness boutique, not Amazon.
+
+FINAL CHECK
+
+Before finishing:
+
+NG Store button on Home opens Store
+
+Categories open product lists
+
+Products open detail screen
+
+Add-to-cart feedback works
+
+Navigation is smooth
+
+No backend. No checkout. No inventory logic.
