@@ -342,7 +342,7 @@ export default function HomeScreen() {
             <ActionCard
               icon={<StoreIcon size={28} color={Colors.light.accent} />}
               label="Nature's Grace Store"
-              onPress={() => navigation.navigate("NGStore")}
+              onPress={() => navigation.navigate("StoreTab" as never)}
             />
             <ActionCard
               icon={<AIBuddyIcon size={28} color={Colors.light.accent} />}

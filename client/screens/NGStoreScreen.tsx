@@ -1,20 +1,30 @@
 import React, { useState, useRef } from "react";
 import { View, StyleSheet, ScrollView, Pressable, Modal, LayoutChangeEvent } from "react-native";
+import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { CompositeNavigationProp } from "@react-navigation/native";
+import { BottomTabNavigationProp } from "@react-navigation/bottom-tabs";
 import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-import AppHeader from "@/components/AppHeader";
 import { storeCategories, StoreCategory, StoreProduct } from "@/data/storeProducts";
 
-type StoreParamList = {
+type StoreStackParamList = {
   StoreProductDetail: { productId: string };
 };
 
-type NavigationProp = NativeStackNavigationProp<StoreParamList>;
+type MainTabParamList = {
+  HomeTab: undefined;
+  StoreTab: undefined;
+};
+
+type NavigationProp = CompositeNavigationProp<
+  NativeStackNavigationProp<StoreStackParamList>,
+  BottomTabNavigationProp<MainTabParamList>
+>;
 
 function getCategoryIcon(icon: string, size: number, color: string) {
   switch (icon) {
@@ -65,6 +75,7 @@ function ProductCard({ product, onPress }: ProductCardProps) {
 
 export default function NGStoreScreen() {
   const insets = useSafeAreaInsets();
+  const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation<NavigationProp>();
   const scrollRef = useRef<ScrollView>(null);
   const [menuVisible, setMenuVisible] = useState(false);
@@ -83,9 +94,21 @@ export default function NGStoreScreen() {
     }
   };
 
+  const goBackToHome = () => {
+    navigation.navigate("HomeTab");
+  };
+
   return (
     <View style={styles.container}>
-      <AppHeader showBack />
+      <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
+        <Pressable style={styles.headerIconButton} onPress={goBackToHome} testID="button-back-home">
+          <Feather name="arrow-left" size={22} color={Colors.light.accent} />
+        </Pressable>
+        <View style={styles.headerCenter} />
+        <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
+          <Feather name="bell" size={22} color={Colors.light.accent} />
+        </Pressable>
+      </View>
 
       <View style={styles.titleRow}>
         <View style={styles.titleRowSpacer} />
@@ -135,7 +158,7 @@ export default function NGStoreScreen() {
         style={styles.scrollView}
         contentContainerStyle={[
           styles.scrollContent,
-          { paddingBottom: insets.bottom + Spacing.xl },
+          { paddingBottom: tabBarHeight + 20 },
         ]}
         showsVerticalScrollIndicator={false}
       >
@@ -193,6 +216,20 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.light.backgroundRoot,
+  },
+  headerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: Spacing.lg,
+    paddingBottom: 8,
+    backgroundColor: Colors.light.backgroundRoot,
+  },
+  headerIconButton: {
+    padding: 8,
+  },
+  headerCenter: {
+    flex: 1,
   },
   scrollView: {
     flex: 1,
