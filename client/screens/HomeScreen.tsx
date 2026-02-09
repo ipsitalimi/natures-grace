@@ -324,7 +324,7 @@ export default function HomeScreen() {
             <ActionCard
               icon={<SessionIcon size={28} color={Colors.light.accent} />}
               label="Book a Session"
-              onPress={() => navigateToPlaceholder("Book a Session")}
+              onPress={() => navigation.navigate("WellnessTab")}
             />
             <ActionCard
               icon={<JournalIcon size={28} color={Colors.light.accent} />}

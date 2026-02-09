@@ -300,7 +300,12 @@ export default function ProfileDrawer({ visible, onClose }: ProfileDrawerProps) 
             <MenuItem
               icon={<BellIcon size={20} color={Colors.light.accent} />}
               title="Notifications"
-              onPress={() => navigateTo("Notifications")}
+              onPress={() => {
+                onClose();
+                setTimeout(() => {
+                  navigation.navigate("Notifications" as never);
+                }, 250);
+              }}
             />
             <MenuItem
               icon={<HelpIcon size={20} color={Colors.light.accent} />}
