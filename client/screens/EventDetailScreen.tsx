@@ -138,7 +138,7 @@ export default function EventDetailScreen() {
           <ThemedText style={styles.ctaButtonText}>{event.ctaText}</ThemedText>
         </Pressable>
         <ThemedText style={styles.bottomNote}>
-          Free to attend. No commitment required.
+          {event.bottomNote}
         </ThemedText>
       </View>
     </View>

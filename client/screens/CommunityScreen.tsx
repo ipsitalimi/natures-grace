@@ -156,17 +156,17 @@ export default function CommunityScreen() {
         </View>
 
         <EventCard
-          icon={<MeditationIcon size={28} color={Colors.light.accent} />}
-          title="Har Ghar Dhyan"
-          description="Reiki, Chakra Healing, and energy balancing"
-          onPress={() => navigateToEvent("har-ghar-dhyan")}
+          icon={<ChatIcon size={28} color={Colors.light.accent} />}
+          title="Listening Ear (Suno - Sunao)"
+          description="Monthly community listening circle"
+          onPress={() => navigateToEvent("listening-ear")}
         />
 
         <EventCard
-          icon={<ChatIcon size={28} color={Colors.light.accent} />}
-          title="Listening Ear (Suno - Sunao)"
-          description="Supportive Sharing Circle"
-          onPress={() => navigateToEvent("listening-ear")}
+          icon={<MeditationIcon size={28} color={Colors.light.accent} />}
+          title="Har Ghar Dhyan"
+          description="7-day monthly guided meditation experience"
+          onPress={() => navigateToEvent("har-ghar-dhyan")}
         />
 
         <View style={[styles.sectionHeader, { marginTop: 20 }]}>

@@ -6,36 +6,39 @@ export interface EventData {
   time: string;
   whatToExpect: string[];
   ctaText: string;
+  bottomNote: string;
 }
 
 export const mockEvents: Record<string, EventData> = {
   "har-ghar-dhyan": {
     id: "har-ghar-dhyan",
     title: "Har Ghar Dhyan",
-    description: "A complimentary guided meditation session by Dr. Neelam Parwani. This weekly event brings the community together for collective healing and inner peace.",
-    date: "Every Sunday",
-    time: "7:00 AM - 8:00 AM",
+    description: "A 7-day monthly guided meditation experience by Dr. Neelam Parwani, designed to help you build a consistent meditation practice at home through breathwork, mudras, and awareness techniques.",
+    date: "7 Days Every Month",
+    time: "Morning Sessions",
     whatToExpect: [
-      "Guided meditation for 30-40 minutes",
-      "Energy healing and chakra balancing",
-      "Group sharing and reflection",
-      "Simple breathing exercises for daily practice",
+      "Guided meditation using Mudra + Breath framework",
+      "Relaxation and awareness practices",
+      "Tools to build a daily meditation habit",
+      "Suitable for beginners to advanced participants",
     ],
     ctaText: "Join Event",
+    bottomNote: "Nominal community registration fee applies.",
   },
   "listening-ear": {
     id: "listening-ear",
     title: "Listening Ear (Suno - Sunao)",
-    description: "A supportive sharing circle where you can speak freely and be heard without judgment. A safe space for emotional expression and community connection.",
-    date: "Every Wednesday",
+    description: "A monthly community listening circle where you can share your thoughts, emotions, and experiences in a safe, confidential space. Created to celebrate 11 years of Nature's Grace, this gathering focuses on connection, trust, and the simple power of being heard.",
+    date: "Once a Month",
     time: "6:00 PM - 7:30 PM",
     whatToExpect: [
-      "Confidential, judgment-free environment",
-      "Opportunity to share or simply listen",
-      "Facilitated by trained wellness guides",
-      "Small group setting for comfort",
+      "Confidential, non-judgmental sharing circle",
+      "Option to speak or simply listen",
+      "Facilitated by Nature's Grace wellness team",
+      "Small group setting for meaningful connection",
     ],
     ctaText: "Register Interest",
+    bottomNote: "Minimal registration charges apply.",
   },
 };
 
