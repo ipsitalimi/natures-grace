@@ -14,6 +14,7 @@ import { mockEvents } from "@/data/mockEvents";
 
 type RootStackParamList = {
   EventDetail: { eventId: string };
+  EventRegistration: { eventId: string };
   Placeholder: { title: string };
 };
 
@@ -79,10 +80,7 @@ export default function EventDetailScreen() {
   }
 
   const handleJoin = () => {
-    const confirmationTitle = event.ctaText === "Join Event"
-      ? "You're Registered"
-      : "Interest Registered";
-    navigation.navigate("Placeholder", { title: confirmationTitle });
+    navigation.navigate("EventRegistration", { eventId });
   };
 
   return (
