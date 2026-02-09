@@ -6,6 +6,7 @@ import PlaceholderScreen from "@/screens/PlaceholderScreen";
 import LoginScreen from "@/screens/LoginScreen";
 import SignupScreen from "@/screens/SignupScreen";
 import ForgotPasswordScreen from "@/screens/ForgotPasswordScreen";
+import NotificationsScreen from "@/screens/NotificationsScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type RootStackParamList = {
@@ -13,6 +14,7 @@ export type RootStackParamList = {
   Signup: undefined;
   ForgotPassword: undefined;
   Main: undefined;
+  Notifications: undefined;
   Modal: undefined;
   Placeholder: { title: string };
 };
@@ -42,6 +44,11 @@ export default function RootStackNavigator() {
       <Stack.Screen
         name="Main"
         component={MainTabNavigator}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="Notifications"
+        component={NotificationsScreen}
         options={{ headerShown: false }}
       />
       <Stack.Screen

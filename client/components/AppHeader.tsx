@@ -37,7 +37,7 @@ export default function AppHeader({ title, showBack = false, onProfilePress }: A
       )}
 
       <View style={styles.rightSection}>
-        <Pressable style={styles.iconButton}>
+        <Pressable style={styles.iconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
           <Feather name="bell" size={22} color={Colors.light.accent} />
         </Pressable>
         <Pressable style={styles.iconButton} onPress={onProfilePress}>
