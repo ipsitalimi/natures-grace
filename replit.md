@@ -91,6 +91,16 @@ shared/           # Shared code between client/server
 - **Session Detail Screen** (`SessionDetailScreen.tsx`): Full session details with practitioner, service, date/time, duration, price, status. Upcoming sessions show "Join Session" and "Cancel Session" buttons (visual only)
 - **Profile Drawer Wiring**: "Account Info" → Settings screen, "Session History" → SessionHistory screen. Other drawer items still go to Placeholder
 
+### Resources (Home Card)
+- **UI-Only Implementation**: No data persistence, no backend, no media playback
+- **Resources Screen** (`ResourcesScreen.tsx`): Scrollable list organized into 3 sections
+  - **Articles** (3): "Understanding Energy Balance", "Journaling as Reflection", "Breathing for Calm" — each with "Open" button
+  - **Audio Sessions** (3): "5-minute grounding" (5 min), "Evening reset" (10 min), "Body awareness" (8 min) — each with duration and "Play" button
+  - **Practices** (3): "Morning intention", "Gratitude pause", "Gentle breathing" — each with "Start" button
+- **Resource Detail Screen** (`ResourceDetailScreen.tsx`): Title, section label, optional duration, body text with placeholder content
+- **Home Wiring**: "Resources & Courses" action card on HomeScreen navigates to Resources screen
+- **Mock Data**: Exported from `ResourcesScreen.tsx` as `mockResources` array, shared with detail screen
+
 ## External Dependencies
 
 ### Core Services
