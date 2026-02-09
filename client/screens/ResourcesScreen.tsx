@@ -73,7 +73,7 @@ export default function ResourcesScreen() {
       <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
       <AppHeader
         showBack
-        title="Resources"
+        title="Courses & Resources"
         onProfilePress={() => setDrawerVisible(true)}
       />
 
