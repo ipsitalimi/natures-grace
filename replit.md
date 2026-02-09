@@ -101,6 +101,17 @@ shared/           # Shared code between client/server
 - **Home Wiring**: "Resources & Courses" action card on HomeScreen navigates to Resources screen
 - **Mock Data**: Exported from `ResourcesScreen.tsx` as `mockResources` array, shared with detail screen
 
+### NG Store (Home Card)
+- **UI-Only Implementation**: No backend, no checkout, no payments, no inventory
+- **Mock Data**: `client/data/storeProducts.ts` - 6 categories, 3 products each
+- **Categories**: Spiritual Manifestation & Protection, Mindful Radiance, Conscious Nutrition, Spirit & Space, Sacred Rituals, Daily Vitality
+- **Screens**:
+  - `NGStoreScreen`: Intro text + 2-column category card grid
+  - `StoreCategoryProductsScreen`: Scrollable product cards with image placeholder, name, description, price, "View" button
+  - `StoreProductDetailScreen`: Product image placeholder, category label, name, price, description, "Add to Cart" button with temporary "Added to cart" confirmation
+- **Navigation**: Home "Nature's Grace Store" card → NGStore → StoreCategoryProducts → StoreProductDetail, all in RootStackNavigator
+- **Design**: Matches wellness card style with rounded corners, muted palette, no banners/badges/ratings
+
 ## External Dependencies
 
 ### Core Services
