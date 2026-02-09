@@ -126,7 +126,7 @@ export default function CommunityScreen() {
 
         <View style={styles.sectionHeader}>
           <ThemedText style={styles.sectionTitle}>Events</ThemedText>
-          <Pressable style={styles.viewAllButton}>
+          <Pressable style={styles.viewAllButton} onPress={() => navigation.navigate("Placeholder", { title: "All Events" })}>
             <ThemedText style={styles.viewAllText}>View All</ThemedText>
             <Feather name="chevron-right" size={14} color={Colors.light.accent} />
           </Pressable>
