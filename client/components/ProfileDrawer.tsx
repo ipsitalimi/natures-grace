@@ -18,6 +18,8 @@ import { Colors, Spacing } from "@/constants/theme";
 
 type RootStackParamList = {
   Placeholder: { title: string };
+  Settings: undefined;
+  SessionHistory: undefined;
 };
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
@@ -258,7 +260,12 @@ export default function ProfileDrawer({ visible, onClose }: ProfileDrawerProps) 
             <MenuItem
               icon={<SessionIcon size={20} color={Colors.light.accent} />}
               title="Session History"
-              onPress={() => navigateTo("Session History")}
+              onPress={() => {
+                onClose();
+                setTimeout(() => {
+                  navigation.navigate("SessionHistory" as never);
+                }, 250);
+              }}
             />
             <MenuItem
               icon={<StarIcon size={20} color={Colors.light.accent} />}
@@ -277,7 +284,12 @@ export default function ProfileDrawer({ visible, onClose }: ProfileDrawerProps) 
             <MenuItem
               icon={<UserIcon size={20} color={Colors.light.accent} />}
               title="Account Info"
-              onPress={() => navigateTo("Account Info")}
+              onPress={() => {
+                onClose();
+                setTimeout(() => {
+                  navigation.navigate("Settings" as never);
+                }, 250);
+              }}
             />
             <MenuItem
               icon={<CreditCardIcon size={20} color={Colors.light.accent} />}
