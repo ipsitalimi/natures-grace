@@ -11,6 +11,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
 import AppHeader from "@/components/AppHeader";
+import { mockDiscussions } from "@/data/mockEvents";
 
 type RootStackParamList = {
   DiscussionThread: { discussionId: string };
@@ -19,62 +20,6 @@ type RootStackParamList = {
 
 type DiscussionThreadRouteProp = RouteProp<RootStackParamList, "DiscussionThread">;
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
-
-interface Reply {
-  id: string;
-  author: string;
-  text: string;
-  timeAgo: string;
-}
-
-interface Discussion {
-  id: string;
-  title: string;
-  question: string;
-  date: string;
-  replies: Reply[];
-}
-
-const discussionsData: Record<string, Discussion> = {
-  "daily-wellness": {
-    id: "daily-wellness",
-    title: "Daily Wellness Discussion",
-    question: "How do you nurture your inner peace in daily life?",
-    date: "Today",
-    replies: [
-      {
-        id: "r1",
-        author: "Priya",
-        text: "I start each morning with 10 minutes of silent meditation before checking my phone. It really sets a calm tone for the day.",
-        timeAgo: "2 hours ago",
-      },
-      {
-        id: "r2",
-        author: "Arjun",
-        text: "Walking in nature helps me the most. Even a short walk in the park during lunch break makes a difference.",
-        timeAgo: "3 hours ago",
-      },
-      {
-        id: "r3",
-        author: "Meera",
-        text: "Gratitude journaling before bed. Writing three things I'm grateful for helps me sleep peacefully.",
-        timeAgo: "5 hours ago",
-      },
-      {
-        id: "r4",
-        author: "Vikram",
-        text: "Deep breathing whenever I feel stressed. Just 5 slow breaths can completely shift my state.",
-        timeAgo: "6 hours ago",
-      },
-      {
-        id: "r5",
-        author: "Ananya",
-        text: "Limiting news and social media consumption. Being mindful about what I let into my mental space.",
-        timeAgo: "8 hours ago",
-      },
-    ],
-  },
-};
 
 function PersonIcon({ size = 32 }: { size?: number }) {
   return (
@@ -97,14 +42,15 @@ export default function DiscussionThreadScreen() {
   const { discussionId } = route.params;
   const [drawerVisible, setDrawerVisible] = useState(false);
 
-  const discussion = discussionsData[discussionId];
+  const discussion = mockDiscussions[discussionId];
 
   if (!discussion) {
     return (
       <View style={styles.container}>
         <AppHeader showBack title="Discussion" />
         <View style={styles.emptyState}>
-          <ThemedText style={styles.emptyText}>Discussion not found.</ThemedText>
+          <Feather name="message-circle" size={36} color={Colors.light.textSecondary} />
+          <ThemedText style={styles.emptyText}>Nothing here yet.</ThemedText>
         </View>
       </View>
     );
@@ -117,10 +63,10 @@ export default function DiscussionThreadScreen() {
   return (
     <View style={styles.container}>
       <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
-      <AppHeader 
-        showBack 
-        title="Discussion" 
-        onProfilePress={() => setDrawerVisible(true)} 
+      <AppHeader
+        showBack
+        title="Discussion"
+        onProfilePress={() => setDrawerVisible(true)}
       />
 
       <ScrollView
@@ -181,21 +127,17 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
+    gap: 12,
   },
   emptyText: {
-    fontSize: 15,
+    fontSize: 16,
     color: Colors.light.textSecondary,
   },
   questionCard: {
     backgroundColor: Colors.light.cardBackground,
-    borderRadius: BorderRadius.lg,
+    borderRadius: BorderRadius.sm,
     padding: Spacing.lg,
     marginBottom: Spacing.xl,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 2,
   },
   questionTitle: {
     fontSize: 18,
@@ -228,7 +170,7 @@ const styles = StyleSheet.create({
   },
   replyCard: {
     backgroundColor: Colors.light.cardBackground,
-    borderRadius: BorderRadius.md,
+    borderRadius: BorderRadius.sm,
     padding: Spacing.md,
     marginBottom: 10,
   },
@@ -279,7 +221,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: Colors.light.accent,
-    borderRadius: BorderRadius.md,
+    borderRadius: BorderRadius.sm,
     paddingVertical: 14,
     gap: 8,
   },

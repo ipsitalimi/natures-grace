@@ -6,43 +6,16 @@ import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
-import { Colors, Spacing } from "@/constants/theme";
+import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
 import AppHeader from "@/components/AppHeader";
+import { mockJournalEntries } from "@/data/mockJournalEntries";
 
 type RootStackParamList = {
   JournalEntryView: { entryId: string };
 };
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
-
-const mockEntries = [
-  {
-    id: "1",
-    date: "January 28, 2026",
-    preview: "Today was a peaceful day. I spent time in the garden and felt truly connected to nature...",
-  },
-  {
-    id: "2",
-    date: "January 25, 2026",
-    preview: "Reflecting on the week, I'm grateful for the small moments of joy that brightened each day...",
-  },
-  {
-    id: "3",
-    date: "January 22, 2026",
-    preview: "Started my morning meditation practice again. It's amazing how 10 minutes can shift my entire perspective...",
-  },
-  {
-    id: "4",
-    date: "January 18, 2026",
-    preview: "Had a wonderful conversation with an old friend. Sometimes reconnecting with people reminds us of who we are...",
-  },
-  {
-    id: "5",
-    date: "January 15, 2026",
-    preview: "The rain today felt cleansing. I sat by the window and let my thoughts flow freely without judgment...",
-  },
-];
 
 interface EntryCardProps {
   date: string;
@@ -66,32 +39,40 @@ export default function JournalEntriesListScreen() {
   const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation<NavigationProp>();
   const [drawerVisible, setDrawerVisible] = useState(false);
+  const entries = mockJournalEntries;
 
   return (
     <View style={styles.container}>
       <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
-      <AppHeader 
-        showBack 
-        title="Recent Entries" 
-        onProfilePress={() => setDrawerVisible(true)} 
+      <AppHeader
+        showBack
+        title="Recent Entries"
+        onProfilePress={() => setDrawerVisible(true)}
       />
 
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarHeight + 20 }]}
-        showsVerticalScrollIndicator={false}
-      >
-        <ThemedText style={styles.subtitle}>Your past reflections</ThemedText>
+      {entries.length > 0 ? (
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarHeight + 20 }]}
+          showsVerticalScrollIndicator={false}
+        >
+          <ThemedText style={styles.subtitle}>Your past reflections</ThemedText>
 
-        {mockEntries.map((entry) => (
-          <EntryCard
-            key={entry.id}
-            date={entry.date}
-            preview={entry.preview}
-            onPress={() => navigation.navigate("JournalEntryView", { entryId: entry.id })}
-          />
-        ))}
-      </ScrollView>
+          {entries.map((entry) => (
+            <EntryCard
+              key={entry.id}
+              date={entry.date}
+              preview={entry.preview}
+              onPress={() => navigation.navigate("JournalEntryView", { entryId: entry.id })}
+            />
+          ))}
+        </ScrollView>
+      ) : (
+        <View style={styles.emptyState}>
+          <Feather name="book-open" size={36} color={Colors.light.textSecondary} />
+          <ThemedText style={styles.emptyText}>Nothing here yet.</ThemedText>
+        </View>
+      )}
     </View>
   );
 }
@@ -114,8 +95,8 @@ const styles = StyleSheet.create({
   },
   entryCard: {
     backgroundColor: Colors.light.cardBackground,
-    borderRadius: 14,
-    padding: 16,
+    borderRadius: BorderRadius.sm,
+    padding: Spacing.lg,
     marginBottom: 12,
     position: "relative",
   },
@@ -135,5 +116,15 @@ const styles = StyleSheet.create({
     position: "absolute",
     right: 16,
     top: "50%",
+  },
+  emptyState: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 12,
+  },
+  emptyText: {
+    fontSize: 16,
+    color: Colors.light.textSecondary,
   },
 });

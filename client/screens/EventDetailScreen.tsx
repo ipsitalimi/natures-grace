@@ -10,6 +10,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
 import AppHeader from "@/components/AppHeader";
+import { mockEvents } from "@/data/mockEvents";
 
 type RootStackParamList = {
   EventDetail: { eventId: string };
@@ -18,47 +19,6 @@ type RootStackParamList = {
 
 type EventDetailRouteProp = RouteProp<RootStackParamList, "EventDetail">;
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
-
-interface EventData {
-  id: string;
-  title: string;
-  description: string;
-  date: string;
-  time: string;
-  whatToExpect: string[];
-  ctaText: string;
-}
-
-const eventsData: Record<string, EventData> = {
-  "har-ghar-dhyan": {
-    id: "har-ghar-dhyan",
-    title: "Har Ghar Dhyan",
-    description: "A complimentary guided meditation session by Dr. Neelam Parwani. This weekly event brings the community together for collective healing and inner peace.",
-    date: "Every Sunday",
-    time: "7:00 AM - 8:00 AM",
-    whatToExpect: [
-      "Guided meditation for 30-40 minutes",
-      "Energy healing and chakra balancing",
-      "Group sharing and reflection",
-      "Simple breathing exercises for daily practice",
-    ],
-    ctaText: "Join Event",
-  },
-  "listening-ear": {
-    id: "listening-ear",
-    title: "Listening Ear (Suno - Sunao)",
-    description: "A supportive sharing circle where you can speak freely and be heard without judgment. A safe space for emotional expression and community connection.",
-    date: "Every Wednesday",
-    time: "6:00 PM - 7:30 PM",
-    whatToExpect: [
-      "Confidential, judgment-free environment",
-      "Opportunity to share or simply listen",
-      "Facilitated by trained wellness guides",
-      "Small group setting for comfort",
-    ],
-    ctaText: "Register Interest",
-  },
-};
 
 function CalendarIcon({ size = 20, color = Colors.light.accent }: { size?: number; color?: string }) {
   return (
@@ -105,7 +65,7 @@ export default function EventDetailScreen() {
   const { eventId } = route.params;
   const [drawerVisible, setDrawerVisible] = useState(false);
 
-  const event = eventsData[eventId];
+  const event = mockEvents[eventId];
 
   if (!event) {
     return (
@@ -119,8 +79,8 @@ export default function EventDetailScreen() {
   }
 
   const handleJoin = () => {
-    const confirmationTitle = event.ctaText === "Join Event" 
-      ? "You're Registered" 
+    const confirmationTitle = event.ctaText === "Join Event"
+      ? "You're Registered"
       : "Interest Registered";
     navigation.navigate("Placeholder", { title: confirmationTitle });
   };
@@ -128,10 +88,10 @@ export default function EventDetailScreen() {
   return (
     <View style={styles.container}>
       <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
-      <AppHeader 
-        showBack 
-        title="Event Details" 
-        onProfilePress={() => setDrawerVisible(true)} 
+      <AppHeader
+        showBack
+        title="Event Details"
+        onProfilePress={() => setDrawerVisible(true)}
       />
 
       <ScrollView
@@ -202,7 +162,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   emptyText: {
-    fontSize: 15,
+    fontSize: 16,
     color: Colors.light.textSecondary,
   },
   eventTitle: {
@@ -220,14 +180,9 @@ const styles = StyleSheet.create({
   },
   infoCard: {
     backgroundColor: Colors.light.cardBackground,
-    borderRadius: BorderRadius.lg,
+    borderRadius: BorderRadius.sm,
     padding: Spacing.lg,
     marginBottom: Spacing.xl,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 2,
   },
   infoRow: {
     flexDirection: "row",
@@ -295,8 +250,8 @@ const styles = StyleSheet.create({
   },
   ctaButton: {
     backgroundColor: Colors.light.accent,
-    borderRadius: BorderRadius.md,
-    paddingVertical: 16,
+    borderRadius: BorderRadius.sm,
+    paddingVertical: 14,
     alignItems: "center",
     marginBottom: 8,
   },

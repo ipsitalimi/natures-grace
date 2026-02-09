@@ -7,7 +7,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import AppHeader from "@/components/AppHeader";
 import ProfileDrawer from "@/components/ProfileDrawer";
-import { mockResources } from "@/screens/ResourcesScreen";
+import { mockResources } from "@/data/mockResources";
 
 type ParamList = {
   ResourceDetail: { resourceId: string };

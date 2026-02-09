@@ -7,9 +7,10 @@ import { Feather } from "@expo/vector-icons";
 import Svg, { Path } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
-import { Colors, Spacing } from "@/constants/theme";
+import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
 import AppHeader from "@/components/AppHeader";
+import { mockGratitudes } from "@/data/mockJournalEntries";
 
 type RootStackParamList = {
   AddGratitude: undefined;
@@ -36,14 +37,6 @@ function HeartIcon({ size, color }: { size: number; color: string }) {
   );
 }
 
-const initialGratitudes = [
-  { id: "1", text: "The warm sunshine on my morning walk", date: "Today" },
-  { id: "2", text: "A good conversation with a friend", date: "Yesterday" },
-  { id: "3", text: "Finding peace in a quiet moment", date: "Jan 27" },
-  { id: "4", text: "A delicious home-cooked meal", date: "Jan 25" },
-  { id: "5", text: "The sound of rain on the window", date: "Jan 23" },
-];
-
 interface GratitudeItemProps {
   text: string;
   date: string;
@@ -66,47 +59,54 @@ function GratitudeItem({ text, date }: GratitudeItemProps) {
 export default function GratitudeScreen() {
   const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation<NavigationProp>();
-  const [gratitudes] = useState(initialGratitudes);
+  const [gratitudes] = useState(mockGratitudes);
   const [drawerVisible, setDrawerVisible] = useState(false);
 
   return (
     <View style={styles.container}>
       <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
-      <AppHeader 
-        showBack 
-        title="Gratitude Log" 
-        onProfilePress={() => setDrawerVisible(true)} 
+      <AppHeader
+        showBack
+        title="Gratitude Log"
+        onProfilePress={() => setDrawerVisible(true)}
       />
 
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarHeight + 20 }]}
-        showsVerticalScrollIndicator={false}
-      >
-        <View style={styles.introCard}>
-          <HeartIcon size={24} color={Colors.light.accent} />
-          <ThemedText style={styles.introText}>
-            Taking time to appreciate the little things can transform your perspective.
-          </ThemedText>
-        </View>
-
-        <View style={styles.sectionHeader}>
-          <ThemedText style={styles.sectionTitle}>Things you're thankful for</ThemedText>
-          <ThemedText style={styles.countBadge}>{gratitudes.length}</ThemedText>
-        </View>
-
-        {gratitudes.map((item) => (
-          <GratitudeItem key={item.id} text={item.text} date={item.date} />
-        ))}
-
-        <Pressable
-          style={styles.addButton}
-          onPress={() => navigation.navigate("AddGratitude")}
+      {gratitudes.length > 0 ? (
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarHeight + 20 }]}
+          showsVerticalScrollIndicator={false}
         >
-          <Feather name="plus" size={20} color="#FFFFFF" />
-          <ThemedText style={styles.addButtonText}>Add Gratitude</ThemedText>
-        </Pressable>
-      </ScrollView>
+          <View style={styles.introCard}>
+            <HeartIcon size={24} color={Colors.light.accent} />
+            <ThemedText style={styles.introText}>
+              Taking time to appreciate the little things can transform your perspective.
+            </ThemedText>
+          </View>
+
+          <View style={styles.sectionHeader}>
+            <ThemedText style={styles.sectionTitle}>Things you're thankful for</ThemedText>
+            <ThemedText style={styles.countBadge}>{gratitudes.length}</ThemedText>
+          </View>
+
+          {gratitudes.map((item) => (
+            <GratitudeItem key={item.id} text={item.text} date={item.date} />
+          ))}
+
+          <Pressable
+            style={styles.addButton}
+            onPress={() => navigation.navigate("AddGratitude")}
+          >
+            <Feather name="plus" size={20} color="#FFFFFF" />
+            <ThemedText style={styles.addButtonText}>Add Gratitude</ThemedText>
+          </Pressable>
+        </ScrollView>
+      ) : (
+        <View style={styles.emptyState}>
+          <HeartIcon size={36} color={Colors.light.textSecondary} />
+          <ThemedText style={styles.emptyText}>Nothing here yet.</ThemedText>
+        </View>
+      )}
     </View>
   );
 }
@@ -124,8 +124,8 @@ const styles = StyleSheet.create({
   },
   introCard: {
     backgroundColor: `${Colors.light.accent}10`,
-    borderRadius: 14,
-    padding: 16,
+    borderRadius: BorderRadius.sm,
+    padding: Spacing.lg,
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
@@ -157,8 +157,8 @@ const styles = StyleSheet.create({
   gratitudeItem: {
     flexDirection: "row",
     backgroundColor: Colors.light.cardBackground,
-    borderRadius: 12,
-    padding: 14,
+    borderRadius: BorderRadius.sm,
+    padding: Spacing.lg,
     marginBottom: 10,
   },
   heartContainer: {
@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: Colors.light.accent,
-    borderRadius: 12,
+    borderRadius: BorderRadius.sm,
     paddingVertical: 14,
     marginTop: Spacing.md,
     gap: 8,
@@ -192,5 +192,15 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: "600",
     color: "#FFFFFF",
+  },
+  emptyState: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 12,
+  },
+  emptyText: {
+    fontSize: 16,
+    color: Colors.light.textSecondary,
   },
 });

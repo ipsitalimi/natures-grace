@@ -8,7 +8,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import AppHeader from "@/components/AppHeader";
 import ProfileDrawer from "@/components/ProfileDrawer";
-import { mockSessions, SessionData } from "@/screens/SessionHistoryScreen";
+import { mockSessions, SessionData } from "@/data/mockSessions";
 
 type ParamList = {
   SessionDetail: { sessionId: string };
@@ -93,7 +93,7 @@ export default function SessionDetailScreen() {
           <View style={styles.divider} />
           <DetailRow label="Duration" value={session.duration} />
           <View style={styles.divider} />
-          <DetailRow label="Price" value={`₹${session.price}`} />
+          <DetailRow label="Price" value={`\u20B9${session.price}`} />
         </View>
 
         {session.status === "Completed" ? (

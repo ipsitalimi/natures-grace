@@ -7,42 +7,9 @@ import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import AppHeader from "@/components/AppHeader";
 import ProfileDrawer from "@/components/ProfileDrawer";
+import { mockNotifications, NotificationItem } from "@/data/mockNotifications";
 
-interface Notification {
-  id: string;
-  message: string;
-  time: string;
-  unread: boolean;
-}
-
-const mockNotifications: Notification[] = [
-  {
-    id: "1",
-    message: "Your session with Ms Neelam is tomorrow at 3:00 PM",
-    time: "2 hours ago",
-    unread: true,
-  },
-  {
-    id: "2",
-    message: "New Har Ghar Dhyan event is available",
-    time: "Yesterday",
-    unread: true,
-  },
-  {
-    id: "3",
-    message: "You wrote 3 journal entries this week",
-    time: "3 days ago",
-    unread: false,
-  },
-  {
-    id: "4",
-    message: "Welcome to Nature's Grace",
-    time: "Last week",
-    unread: false,
-  },
-];
-
-function NotificationCard({ notification }: { notification: Notification }) {
+function NotificationCard({ notification }: { notification: NotificationItem }) {
   return (
     <View style={[styles.card, notification.unread && styles.cardUnread]}>
       <View style={styles.cardContent}>
@@ -84,8 +51,8 @@ export default function NotificationsScreen() {
         </ScrollView>
       ) : (
         <View style={styles.emptyState}>
-          <Feather name="bell-off" size={40} color={Colors.light.textSecondary} />
-          <ThemedText style={styles.emptyText}>No notifications yet.</ThemedText>
+          <Feather name="bell-off" size={36} color={Colors.light.textSecondary} />
+          <ThemedText style={styles.emptyText}>Nothing here yet.</ThemedText>
         </View>
       )}
     </View>

@@ -1,77 +1,15 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { View, StyleSheet, ScrollView, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import AppHeader from "@/components/AppHeader";
 import ProfileDrawer from "@/components/ProfileDrawer";
-
-export interface SessionData {
-  id: string;
-  practitionerName: string;
-  serviceType: string;
-  date: string;
-  status: "Completed" | "Upcoming" | "Cancelled";
-  duration: string;
-  price: string;
-  time: string;
-}
-
-const mockSessions: SessionData[] = [
-  {
-    id: "1",
-    practitionerName: "Ms Neelam",
-    serviceType: "Reiki",
-    date: "Jan 20, 2025",
-    status: "Completed",
-    duration: "45 min",
-    price: "1,500",
-    time: "3:00 PM",
-  },
-  {
-    id: "2",
-    practitionerName: "Dr Maya",
-    serviceType: "Counseling",
-    date: "Jan 15, 2025",
-    status: "Completed",
-    duration: "60 min",
-    price: "2,000",
-    time: "11:00 AM",
-  },
-  {
-    id: "3",
-    practitionerName: "Arun",
-    serviceType: "Financial Guidance",
-    date: "Jan 10, 2025",
-    status: "Completed",
-    duration: "30 min",
-    price: "1,200",
-    time: "2:00 PM",
-  },
-  {
-    id: "4",
-    practitionerName: "Ms Neelam",
-    serviceType: "Reiki",
-    date: "Upcoming",
-    status: "Upcoming",
-    duration: "45 min",
-    price: "1,500",
-    time: "3:00 PM",
-  },
-  {
-    id: "5",
-    practitionerName: "Priya",
-    serviceType: "Meditation",
-    date: "Dec 28, 2024",
-    status: "Cancelled",
-    duration: "30 min",
-    price: "800",
-    time: "10:00 AM",
-  },
-];
+import { mockSessions, SessionData } from "@/data/mockSessions";
 
 type RootStackParamList = {
   SessionDetail: { sessionId: string };
@@ -115,10 +53,31 @@ function SessionCard({ session, onPress }: { session: SessionData; onPress: () =
   );
 }
 
+function SkeletonCard() {
+  return (
+    <View style={styles.card}>
+      <View style={styles.cardTop}>
+        <View style={styles.cardInfo}>
+          <View style={styles.skeletonLine} />
+          <View style={[styles.skeletonLine, { width: 80, marginTop: 6 }]} />
+        </View>
+      </View>
+      <View style={[styles.skeletonLine, { width: 120, marginTop: 8 }]} />
+    </View>
+  );
+}
+
 export default function SessionHistoryScreen() {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<NavigationProp>();
   const [drawerVisible, setDrawerVisible] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const sessions = mockSessions;
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 400);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <View style={styles.container}>
@@ -129,24 +88,35 @@ export default function SessionHistoryScreen() {
         onProfilePress={() => setDrawerVisible(true)}
       />
 
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + 24 }]}
-        showsVerticalScrollIndicator={false}
-      >
-        {mockSessions.map((session) => (
-          <SessionCard
-            key={session.id}
-            session={session}
-            onPress={() => navigation.navigate("SessionDetail", { sessionId: session.id })}
-          />
-        ))}
-      </ScrollView>
+      {loading ? (
+        <View style={styles.loadingContainer}>
+          <SkeletonCard />
+          <SkeletonCard />
+          <SkeletonCard />
+        </View>
+      ) : sessions.length > 0 ? (
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + 24 }]}
+          showsVerticalScrollIndicator={false}
+        >
+          {sessions.map((session) => (
+            <SessionCard
+              key={session.id}
+              session={session}
+              onPress={() => navigation.navigate("SessionDetail", { sessionId: session.id })}
+            />
+          ))}
+        </ScrollView>
+      ) : (
+        <View style={styles.emptyState}>
+          <Feather name="clock" size={36} color={Colors.light.textSecondary} />
+          <ThemedText style={styles.emptyText}>Nothing here yet.</ThemedText>
+        </View>
+      )}
     </View>
   );
 }
-
-export { mockSessions };
 
 const styles = StyleSheet.create({
   container: {
@@ -159,6 +129,12 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: Spacing.lg,
     gap: 10,
+  },
+  loadingContainer: {
+    flex: 1,
+    paddingHorizontal: Spacing.lg,
+    gap: 10,
+    paddingTop: Spacing.sm,
   },
   card: {
     backgroundColor: Colors.light.cardBackground,
@@ -205,5 +181,21 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: Colors.light.textSecondary,
     marginHorizontal: 4,
+  },
+  emptyState: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 12,
+  },
+  emptyText: {
+    fontSize: 16,
+    color: Colors.light.textSecondary,
+  },
+  skeletonLine: {
+    height: 14,
+    width: 140,
+    borderRadius: 6,
+    backgroundColor: Colors.light.backgroundSecondary,
   },
 });
