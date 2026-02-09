@@ -69,9 +69,6 @@ export default function PractitionerProfileScreen() {
             <Feather name="bell" size={22} color={Colors.light.accent} />
           </Pressable>
         </View>
-        <View style={styles.titleSection}>
-          <ThemedText style={styles.pageTitle}>Practitioner</ThemedText>
-        </View>
         <ThemedText style={styles.errorText}>Practitioner not found</ThemedText>
       </View>
     );
@@ -93,10 +90,6 @@ export default function PractitionerProfileScreen() {
         <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
           <Feather name="bell" size={22} color={Colors.light.accent} />
         </Pressable>
-      </View>
-
-      <View style={styles.titleSection}>
-        <ThemedText style={styles.pageTitle}>{practitioner.name}</ThemedText>
       </View>
 
       <ScrollView

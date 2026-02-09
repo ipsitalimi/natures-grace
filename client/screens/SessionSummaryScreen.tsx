@@ -84,9 +84,6 @@ export default function SessionSummaryScreen() {
             <Feather name="bell" size={22} color={Colors.light.accent} />
           </Pressable>
         </View>
-        <View style={styles.titleSection}>
-          <ThemedText style={styles.pageTitle}>Session Summary</ThemedText>
-        </View>
         <ThemedText style={styles.errorText}>Practitioner not found</ThemedText>
       </View>
     );
@@ -118,10 +115,6 @@ export default function SessionSummaryScreen() {
         <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
           <Feather name="bell" size={22} color={Colors.light.accent} />
         </Pressable>
-      </View>
-
-      <View style={styles.titleSection}>
-        <ThemedText style={styles.pageTitle}>Session Summary</ThemedText>
       </View>
 
       <ScrollView

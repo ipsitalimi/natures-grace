@@ -42,9 +42,6 @@ export default function CategoryDetailScreen() {
             <Feather name="bell" size={22} color={Colors.light.accent} />
           </Pressable>
         </View>
-        <View style={styles.titleSection}>
-          <ThemedText style={styles.pageTitle}>Category</ThemedText>
-        </View>
         <ThemedText style={styles.errorText}>Category not found</ThemedText>
       </View>
     );
@@ -61,10 +58,6 @@ export default function CategoryDetailScreen() {
         <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
           <Feather name="bell" size={22} color={Colors.light.accent} />
         </Pressable>
-      </View>
-
-      <View style={styles.titleSection}>
-        <ThemedText style={styles.pageTitle}>{category.name}</ThemedText>
       </View>
 
       <ScrollView
