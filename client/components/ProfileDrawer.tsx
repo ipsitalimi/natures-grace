@@ -382,7 +382,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingBottom: 20,
     borderBottomWidth: 1,
-    borderBottomColor: `${Colors.light.accent}15`,
+    borderBottomColor: Colors.light.brownLight,
     marginBottom: 16,
   },
   avatarContainer: {
@@ -404,7 +404,7 @@ const styles = StyleSheet.create({
   },
   userEmail: {
     fontSize: 13,
-    color: Colors.light.textSecondary,
+    color: Colors.light.textMuted,
     marginBottom: 10,
   },
   bioContainer: {
@@ -457,13 +457,13 @@ const styles = StyleSheet.create({
   },
   badgeText: {
     fontSize: 12,
-    color: Colors.light.textSecondary,
+    color: Colors.light.brown,
     fontWeight: "500",
   },
   signOutSection: {
     marginTop: "auto",
     borderTopWidth: 1,
-    borderTopColor: `${Colors.light.accent}15`,
+    borderTopColor: Colors.light.brownLight,
     paddingTop: 12,
   },
 });

@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
   },
   categoryLabel: {
     fontSize: 14,
-    color: Colors.light.textSecondary,
+    color: Colors.light.textMuted,
     marginBottom: Spacing.sm,
   },
   ratingRow: {
@@ -342,7 +342,7 @@ const styles = StyleSheet.create({
   },
   availabilityHint: {
     fontSize: 13,
-    color: Colors.light.textSecondary,
+    color: Colors.light.textMuted,
     textAlign: "center",
     fontStyle: "italic",
   },

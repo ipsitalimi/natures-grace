@@ -532,7 +532,7 @@ const styles = StyleSheet.create({
   },
   subGreeting: {
     fontSize: 15,
-    color: Colors.light.textSecondary,
+    color: Colors.light.textMuted,
   },
   actionsGrid: {
     gap: 10,
@@ -576,7 +576,7 @@ const styles = StyleSheet.create({
   },
   affirmationText: {
     fontSize: 14,
-    color: Colors.light.text,
+    color: Colors.light.brown,
     fontFamily: "ui-serif",
     fontStyle: "italic",
     marginBottom: 6,
@@ -585,7 +585,7 @@ const styles = StyleSheet.create({
   divider: {
     width: 50,
     height: 1,
-    backgroundColor: Colors.light.divider,
+    backgroundColor: Colors.light.brownLight,
   },
   infoCardsRow: {
     flexDirection: "row",
@@ -724,7 +724,7 @@ const styles = StyleSheet.create({
     width: 5,
     height: 5,
     borderRadius: 2.5,
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.brown,
     marginRight: 8,
     opacity: 0.7,
   },
@@ -786,7 +786,7 @@ const styles = StyleSheet.create({
   },
   quoteText: {
     fontSize: 13,
-    color: Colors.light.textSecondary,
+    color: Colors.light.brown,
     fontStyle: "italic",
     lineHeight: 18,
   },

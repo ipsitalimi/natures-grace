@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: 15,
-    color: Colors.light.textSecondary,
+    color: Colors.light.textMuted,
     textAlign: "center",
     marginBottom: 20,
   },
@@ -305,7 +305,7 @@ const styles = StyleSheet.create({
   },
   categoryDescription: {
     fontSize: 11,
-    color: Colors.light.textSecondary,
+    color: Colors.light.textMuted,
     textAlign: "center",
     marginBottom: 8,
     lineHeight: 15,

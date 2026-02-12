@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 14,
     fontWeight: "600",
-    color: Colors.light.textSecondary,
+    color: Colors.light.textMuted,
     textTransform: "uppercase",
     letterSpacing: 0.5,
     marginBottom: Spacing.sm,
@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-    backgroundColor: Colors.light.divider,
+    backgroundColor: Colors.light.brownLight,
     marginHorizontal: Spacing.lg,
   },
 });

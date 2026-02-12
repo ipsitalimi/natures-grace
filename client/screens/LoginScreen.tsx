@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
   },
   tagline: {
     fontSize: 15,
-    color: Colors.light.textSecondary,
+    color: Colors.light.textMuted,
     marginTop: 6,
   },
   formArea: {

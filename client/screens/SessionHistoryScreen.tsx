@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
   },
   cardDetail: {
     fontSize: 13,
-    color: Colors.light.textSecondary,
+    color: Colors.light.textMuted,
   },
   cardDot: {
     fontSize: 13,

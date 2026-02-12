@@ -398,7 +398,7 @@ const styles = StyleSheet.create({
   },
   menuSubtitle: {
     fontSize: 12,
-    color: Colors.light.textSecondary,
+    color: Colors.light.textMuted,
     marginTop: 2,
   },
   badge: {

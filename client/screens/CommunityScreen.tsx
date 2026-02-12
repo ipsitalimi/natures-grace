@@ -377,7 +377,7 @@ const styles = StyleSheet.create({
   },
   discussionDate: {
     fontSize: 12,
-    color: Colors.light.textSecondary,
+    color: Colors.light.textMuted,
     marginBottom: 8,
   },
   discussionQuestion: {
@@ -393,7 +393,7 @@ const styles = StyleSheet.create({
   },
   repliesCount: {
     fontSize: 13,
-    color: Colors.light.textSecondary,
+    color: Colors.light.textMuted,
   },
   addReplyButton: {
     backgroundColor: Colors.light.button,
