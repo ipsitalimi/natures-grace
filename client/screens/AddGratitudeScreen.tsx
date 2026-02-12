@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
     maxHeight: 200,
   },
   submitButton: {
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
     borderRadius: 12,
     paddingVertical: 14,
     alignItems: "center",

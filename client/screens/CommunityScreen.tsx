@@ -396,7 +396,7 @@ const styles = StyleSheet.create({
     color: Colors.light.textSecondary,
   },
   addReplyButton: {
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 8,

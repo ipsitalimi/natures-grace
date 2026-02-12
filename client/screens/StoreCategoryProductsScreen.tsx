@@ -254,7 +254,7 @@ const styles = StyleSheet.create({
     color: Colors.light.accent,
   },
   viewButton: {
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
     borderRadius: BorderRadius.xs,
     paddingVertical: 8,
     paddingHorizontal: 20,

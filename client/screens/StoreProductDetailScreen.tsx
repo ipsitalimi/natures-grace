@@ -206,7 +206,7 @@ const styles = StyleSheet.create({
     borderTopColor: Colors.light.divider,
   },
   addToCartButton: {
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
     borderRadius: BorderRadius.sm,
     paddingVertical: 16,
     alignItems: "center",

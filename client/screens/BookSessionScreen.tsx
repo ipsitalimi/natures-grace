@@ -467,8 +467,8 @@ const styles = StyleSheet.create({
     borderColor: "transparent",
   },
   dateCardSelected: {
-    backgroundColor: Colors.light.accent,
-    borderColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
+    borderColor: Colors.light.button,
   },
   dateDayName: {
     fontSize: 12,
@@ -502,8 +502,8 @@ const styles = StyleSheet.create({
     borderColor: "transparent",
   },
   timeSlotSelected: {
-    backgroundColor: Colors.light.accent,
-    borderColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
+    borderColor: Colors.light.button,
   },
   timeSlotText: {
     fontSize: 14,
@@ -527,8 +527,8 @@ const styles = StyleSheet.create({
     borderColor: "transparent",
   },
   durationOptionSelected: {
-    backgroundColor: Colors.light.accent,
-    borderColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
+    borderColor: Colors.light.button,
   },
   durationText: {
     fontSize: 14,
@@ -550,13 +550,13 @@ const styles = StyleSheet.create({
     borderTopColor: Colors.light.divider,
   },
   confirmButton: {
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
     borderRadius: BorderRadius.md,
     paddingVertical: 16,
     alignItems: "center",
   },
   confirmButtonDisabled: {
-    backgroundColor: "#A8C4A6",
+    backgroundColor: "#B8AF6F",
     opacity: 0.6,
   },
   confirmButtonText: {

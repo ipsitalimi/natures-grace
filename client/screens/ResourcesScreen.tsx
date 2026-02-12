@@ -225,7 +225,7 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
   actionButton: {
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
     borderRadius: 8,
     paddingHorizontal: 14,
     paddingVertical: 8,

@@ -150,13 +150,13 @@ const styles = StyleSheet.create({
     borderTopColor: Colors.light.divider,
   },
   submitButton: {
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
     borderRadius: BorderRadius.md,
     paddingVertical: 16,
     alignItems: "center",
   },
   submitButtonDisabled: {
-    backgroundColor: "#A8C4A6",
+    backgroundColor: "#B8AF6F",
     opacity: 0.6,
   },
   submitButtonText: {

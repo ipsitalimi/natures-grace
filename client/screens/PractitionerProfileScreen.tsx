@@ -329,7 +329,7 @@ const styles = StyleSheet.create({
     color: Colors.light.accent,
   },
   bookButton: {
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
     borderRadius: BorderRadius.xs,
     paddingVertical: 14,
     alignItems: "center",

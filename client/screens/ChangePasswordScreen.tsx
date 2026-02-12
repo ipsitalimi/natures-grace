@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   updateButton: {
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
     borderRadius: BorderRadius.sm,
     paddingVertical: 16,
     alignItems: "center",

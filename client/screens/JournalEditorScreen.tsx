@@ -157,7 +157,7 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.lg,
   },
   saveButton: {
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
     borderRadius: 14,
     paddingVertical: 16,
     alignItems: "center",

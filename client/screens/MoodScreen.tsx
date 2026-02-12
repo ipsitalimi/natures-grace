@@ -341,7 +341,7 @@ const styles = StyleSheet.create({
     fontWeight: "500",
   },
   moodOptionSelected: {
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
   },
   moodEmojiSelected: {
     color: "#FFFFFF",

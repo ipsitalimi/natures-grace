@@ -288,7 +288,7 @@ const styles = StyleSheet.create({
     borderTopColor: Colors.light.divider,
   },
   ctaButton: {
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
     borderRadius: BorderRadius.sm,
     paddingVertical: 14,
     alignItems: "center",

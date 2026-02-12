@@ -353,7 +353,7 @@ const styles = StyleSheet.create({
     borderTopColor: Colors.light.divider,
   },
   confirmButton: {
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
     borderRadius: BorderRadius.md,
     paddingVertical: 16,
     alignItems: "center",

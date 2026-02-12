@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
     fontWeight: "500",
   },
   primaryButton: {
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
     borderRadius: BorderRadius.sm,
     paddingVertical: 16,
     alignItems: "center",

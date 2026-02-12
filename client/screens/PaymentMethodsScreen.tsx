@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
     marginTop: Spacing.sm,
   },
   addButton: {
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
     borderRadius: BorderRadius.sm,
     paddingVertical: 16,
     flexDirection: "row",

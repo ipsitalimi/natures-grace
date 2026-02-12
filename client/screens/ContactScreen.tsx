@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   sendButton: {
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
     borderRadius: BorderRadius.sm,
     paddingVertical: 16,
     alignItems: "center",

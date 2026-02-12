@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.light.divider,
   },
   primaryButton: {
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
     borderRadius: BorderRadius.sm,
     paddingVertical: 16,
     alignItems: "center",

@@ -273,7 +273,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   joinButton: {
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
     borderRadius: BorderRadius.sm,
     paddingVertical: 14,
     alignItems: "center",

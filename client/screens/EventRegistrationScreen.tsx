@@ -260,7 +260,7 @@ const styles = StyleSheet.create({
     paddingTop: 12,
   },
   submitButton: {
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
     borderRadius: BorderRadius.sm,
     paddingVertical: 14,
     alignItems: "center",
@@ -303,7 +303,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.xl,
   },
   doneButton: {
-    backgroundColor: Colors.light.accent,
+    backgroundColor: Colors.light.button,
     borderRadius: BorderRadius.sm,
     paddingVertical: 14,
     paddingHorizontal: 48,
