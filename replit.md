@@ -29,8 +29,11 @@ Critical UI requirements from design guidelines:
 - Home screen must NOT scroll - entire content fits in one viewport
 - No background images, landscapes, or mountains
 - Minimal animations
-- Warm, muted color palette (sage greens, off-white, soft charcoal)
+- Earthy olive-green color palette: #EDE5BE (backgrounds), #D3CA96 (cards), #B8AF6F (containers/dividers), #80853B (buttons), #4A5A2B (nav bar), #314024 (headings/text)
+- Buttons use #80853B with #64722F hover states
+- Navigation bar uses dark olive #4A5A2B with light #EDE5BE text/icons
 - Rounded corners throughout
+- Practitioner-flow pages (PractitionerProfile, CategoryDetail, BookSession, SessionSummary) use minimal headers without big titles
 
 ### Backend Architecture
 - **Framework**: Express 5 with TypeScript
