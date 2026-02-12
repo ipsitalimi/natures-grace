@@ -1,10 +1,14 @@
+import { ImageSourcePropType } from "react-native";
 import { Colors } from "@/constants/theme";
+
+import drNeelamPhoto from "../../assets/images/dr-neelam-parwani.png";
 
 export interface Practitioner {
   id: string;
   name: string;
   category: string;
   photo: string;
+  localPhoto?: ImageSourcePropType;
   bio: string;
   experience: string;
   certifications: string[];
@@ -26,7 +30,8 @@ const healingsPractitioners: Practitioner[] = [
     id: "h1",
     name: "Dr. Neelam Parwani",
     category: "Healings",
-    photo: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=200&h=200&fit=crop&crop=face",
+    photo: "",
+    localPhoto: drNeelamPhoto,
     bio: "Reiki Grand Master and TEDx Speaker with over 20 years of experience in energy healing and spiritual transformation.",
     experience: "20+ years in Reiki and Energy Healing",
     certifications: ["Reiki Grand Master", "Certified Pranic Healer", "TEDx Speaker"],

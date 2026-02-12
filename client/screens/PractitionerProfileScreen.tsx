@@ -99,7 +99,7 @@ export default function PractitionerProfileScreen() {
       >
         <View style={styles.identityBlock}>
           <Image
-            source={{ uri: practitioner.photo }}
+            source={practitioner.localPhoto || { uri: practitioner.photo }}
             style={styles.photo}
             resizeMode="cover"
           />

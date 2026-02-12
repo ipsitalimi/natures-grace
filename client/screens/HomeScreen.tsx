@@ -397,7 +397,7 @@ export default function HomeScreen() {
                 <GestureDetector gesture={swipeGesture}>
                   <View style={styles.placeholderImage}>
                     <Image 
-                      source={{ uri: featuredSpecialists[activeSpecialist]?.photo }} 
+                      source={featuredSpecialists[activeSpecialist]?.localPhoto || { uri: featuredSpecialists[activeSpecialist]?.photo }} 
                       style={styles.sessionImage}
                       resizeMode="cover"
                     />
