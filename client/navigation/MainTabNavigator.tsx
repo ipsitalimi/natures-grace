@@ -117,7 +117,7 @@ function TabIcon({ children, focused }: { children: React.ReactNode; focused: bo
         <View style={{ 
           width: 20, 
           height: 3, 
-          backgroundColor: Colors.light.accent, 
+          backgroundColor: Colors.light.navBarText, 
           borderRadius: 2, 
           marginTop: 4 
         }} />
@@ -131,11 +131,11 @@ export default function MainTabNavigator() {
     <Tab.Navigator
       initialRouteName="HomeTab"
       screenOptions={{
-        tabBarActiveTintColor: Colors.light.accent,
-        tabBarInactiveTintColor: Colors.light.accent,
+        tabBarActiveTintColor: Colors.light.navBarText,
+        tabBarInactiveTintColor: "#B8AF6F",
         tabBarShowLabel: true,
         tabBarStyle: {
-          backgroundColor: Colors.light.backgroundRoot,
+          backgroundColor: Colors.light.navBar,
           borderTopWidth: 0,
           elevation: 0,
           height: Platform.OS === "ios" ? 85 : 65,
@@ -151,7 +151,6 @@ export default function MainTabNavigator() {
           fontSize: 10,
           fontWeight: "500",
           marginTop: 2,
-          color: Colors.light.accent,
         },
         tabBarIconStyle: {
           marginBottom: 0,
@@ -164,9 +163,9 @@ export default function MainTabNavigator() {
         component={HomeScreen}
         options={{
           title: "Home",
-          tabBarIcon: ({ focused }) => (
+          tabBarIcon: ({ color, focused }) => (
             <TabIcon focused={focused}>
-              <HomeIcon color={Colors.light.accent} size={22} />
+              <HomeIcon color={color} size={22} />
             </TabIcon>
           ),
         }}
@@ -176,9 +175,9 @@ export default function MainTabNavigator() {
         component={WellnessStackNavigator}
         options={{
           title: "Wellness",
-          tabBarIcon: ({ focused }) => (
+          tabBarIcon: ({ color, focused }) => (
             <TabIcon focused={focused}>
-              <WellnessIcon color={Colors.light.accent} size={22} />
+              <WellnessIcon color={color} size={22} />
             </TabIcon>
           ),
         }}
@@ -188,9 +187,9 @@ export default function MainTabNavigator() {
         component={CommunityStackNavigator}
         options={{
           title: "Community",
-          tabBarIcon: ({ focused }) => (
+          tabBarIcon: ({ color, focused }) => (
             <TabIcon focused={focused}>
-              <CommunityIcon color={Colors.light.accent} size={22} />
+              <CommunityIcon color={color} size={22} />
             </TabIcon>
           ),
         }}
@@ -200,9 +199,9 @@ export default function MainTabNavigator() {
         component={StoreStackNavigator}
         options={{
           title: "Store",
-          tabBarIcon: ({ focused }) => (
+          tabBarIcon: ({ color, focused }) => (
             <TabIcon focused={focused}>
-              <StoreIcon color={Colors.light.accent} size={22} />
+              <StoreIcon color={color} size={22} />
             </TabIcon>
           ),
         }}
@@ -212,9 +211,9 @@ export default function MainTabNavigator() {
         component={MoodStackNavigator}
         options={{
           title: "Journal",
-          tabBarIcon: ({ focused }) => (
+          tabBarIcon: ({ color, focused }) => (
             <TabIcon focused={focused}>
-              <JournalIcon color={Colors.light.accent} size={22} />
+              <JournalIcon color={color} size={22} />
             </TabIcon>
           ),
         }}
