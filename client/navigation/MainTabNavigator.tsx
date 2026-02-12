@@ -132,11 +132,12 @@ export default function MainTabNavigator() {
       initialRouteName="HomeTab"
       screenOptions={{
         tabBarActiveTintColor: Colors.light.navBarText,
-        tabBarInactiveTintColor: "#B8AF6F",
+        tabBarInactiveTintColor: "#9C974F",
         tabBarShowLabel: true,
         tabBarStyle: {
           backgroundColor: Colors.light.navBar,
-          borderTopWidth: 0,
+          borderTopWidth: 1,
+          borderTopColor: Colors.light.brownLight,
           elevation: 0,
           height: Platform.OS === "ios" ? 85 : 65,
           paddingTop: 6,
