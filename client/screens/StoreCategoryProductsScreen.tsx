@@ -1,5 +1,5 @@
 import React from "react";
-import { View, StyleSheet, ScrollView, Pressable } from "react-native";
+import { View, StyleSheet, ScrollView, Pressable, Image } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -7,7 +7,7 @@ import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-import { getCategoryById, StoreProduct } from "@/data/storeProducts";
+import { getCategoryById, StoreProduct, productImages } from "@/data/storeProducts";
 
 type ParamList = {
   StoreCategoryProducts: { categoryId: string };
@@ -25,9 +25,11 @@ function ProductCard({ product, onPress }: ProductCardProps) {
   return (
     <View style={styles.productCard} testID={`card-product-${product.id}`}>
       <View style={styles.productImagePlaceholder}>
-        <ThemedText style={styles.placeholderEmoji}>
-          {getProductVisual(product.category)}
-        </ThemedText>
+        {productImages[product.id] ? (
+          <Image source={productImages[product.id]} style={styles.productImage} resizeMode="cover" />
+        ) : (
+          <View style={styles.imageFallback} />
+        )}
       </View>
 
       <View style={styles.productInfo}>
@@ -206,6 +208,17 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.light.backgroundSecondary,
     alignItems: "center",
     justifyContent: "center",
+  },
+  productImage: {
+    width: "100%",
+    height: "100%",
+  },
+  imageFallback: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: Colors.light.accent,
+    opacity: 0.1,
   },
   placeholderEmoji: {
     fontSize: 10,

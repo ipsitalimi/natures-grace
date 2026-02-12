@@ -1,3 +1,26 @@
+import { ImageSourcePropType } from "react-native";
+
+export const productImages: Record<string, ImageSourcePropType> = {
+  "sp-1": require("../../assets/images/store/sp-1.png"),
+  "sp-2": require("../../assets/images/store/sp-2.png"),
+  "sp-3": require("../../assets/images/store/sp-3.png"),
+  "mr-1": require("../../assets/images/store/mr-1.png"),
+  "mr-2": require("../../assets/images/store/mr-2.png"),
+  "mr-3": require("../../assets/images/store/mr-3.png"),
+  "cn-1": require("../../assets/images/store/cn-1.png"),
+  "cn-2": require("../../assets/images/store/cn-2.png"),
+  "cn-3": require("../../assets/images/store/cn-3.png"),
+  "ss-1": require("../../assets/images/store/ss-1.png"),
+  "ss-2": require("../../assets/images/store/ss-2.png"),
+  "ss-3": require("../../assets/images/store/ss-3.png"),
+  "sr-1": require("../../assets/images/store/sr-1.png"),
+  "sr-2": require("../../assets/images/store/sr-2.png"),
+  "sr-3": require("../../assets/images/store/sr-3.png"),
+  "dv-1": require("../../assets/images/store/dv-1.png"),
+  "dv-2": require("../../assets/images/store/dv-2.png"),
+  "dv-3": require("../../assets/images/store/dv-3.png"),
+};
+
 export interface StoreProduct {
   id: string;
   name: string;
