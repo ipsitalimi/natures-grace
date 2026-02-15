@@ -155,6 +155,8 @@ export default function MainTabNavigator() {
         },
         tabBarIconStyle: {
           marginBottom: 0,
+          width: 28,
+          height: 28,
         },
         headerShown: false,
       }}
@@ -166,7 +168,7 @@ export default function MainTabNavigator() {
           title: "Home",
           tabBarIcon: ({ color, focused }) => (
             <TabIcon focused={focused}>
-              <HomeIcon color={color} size={22} />
+              <HomeIcon color={color} size={26} />
             </TabIcon>
           ),
         }}
@@ -178,7 +180,7 @@ export default function MainTabNavigator() {
           title: "Wellness",
           tabBarIcon: ({ color, focused }) => (
             <TabIcon focused={focused}>
-              <WellnessIcon color={color} size={22} />
+              <WellnessIcon color={color} size={26} />
             </TabIcon>
           ),
         }}
@@ -190,7 +192,7 @@ export default function MainTabNavigator() {
           title: "Community",
           tabBarIcon: ({ color, focused }) => (
             <TabIcon focused={focused}>
-              <CommunityIcon color={color} size={22} />
+              <CommunityIcon color={color} size={26} />
             </TabIcon>
           ),
         }}
@@ -202,7 +204,7 @@ export default function MainTabNavigator() {
           title: "Store",
           tabBarIcon: ({ color, focused }) => (
             <TabIcon focused={focused}>
-              <StoreIcon color={color} size={22} />
+              <StoreIcon color={color} size={26} />
             </TabIcon>
           ),
         }}
@@ -214,7 +216,7 @@ export default function MainTabNavigator() {
           title: "Journal",
           tabBarIcon: ({ color, focused }) => (
             <TabIcon focused={focused}>
-              <JournalIcon color={color} size={22} />
+              <JournalIcon color={color} size={26} />
             </TabIcon>
           ),
         }}
