@@ -548,8 +548,8 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   actionIconImage: {
-    width: 46,
-    height: 46,
+    width: 36,
+    height: 36,
   },
   actionLabel: {
     fontSize: 11,
