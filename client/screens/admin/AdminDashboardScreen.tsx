@@ -101,18 +101,14 @@ export default function AdminDashboardScreen() {
       </View>
 
       <ThemedText style={styles.sectionTitle}>Quick Actions</ThemedText>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.quickActionsRow}
-      >
+      <View style={styles.quickActionsRow}>
         {quickActions.map((action) => (
           <Pressable key={action.label} style={styles.quickActionBtn}>
             <Feather name={action.icon} size={16} color="#FFFFFF" />
             <ThemedText style={styles.quickActionText}>{action.label}</ThemedText>
           </Pressable>
         ))}
-      </ScrollView>
+      </View>
 
       <ThemedText style={styles.sectionTitle}>Upcoming Sessions</ThemedText>
       {adminSessions.slice(0, 5).map((session) => (
@@ -256,17 +252,21 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   quickActionsRow: {
-    gap: 10,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    gap: 8,
     paddingBottom: 4,
   },
   quickActionBtn: {
+    flex: 1,
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
     backgroundColor: "#4A5A2B",
-    paddingHorizontal: 18,
+    paddingHorizontal: 10,
     paddingVertical: 12,
     borderRadius: 24,
-    gap: 8,
+    gap: 6,
   },
   quickActionText: {
     fontSize: 13,
