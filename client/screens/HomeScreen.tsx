@@ -16,6 +16,11 @@ import AppHeader from "@/components/AppHeader";
 import { useBooking } from "@/context/BookingContext";
 import { getAllPractitioners, Practitioner } from "@/data/practitioners";
 import adminIcon from "../../assets/images/icons/admin-icon.png";
+import exploreWellnessIcon from "../../assets/images/icons/explore-wellness-icon.png";
+import journalIcon from "../../assets/images/icons/journal-icon.png";
+import resourcesIconImg from "../../assets/images/icons/resources-icon.png";
+import storeIconImg from "../../assets/images/icons/store-icon.png";
+import buddyIcon from "../../assets/images/icons/buddy-icon.png";
 
 type RootStackParamList = {
   Main: undefined;
@@ -297,34 +302,34 @@ export default function HomeScreen() {
         <View style={styles.actionsGrid}>
           <View style={styles.actionsRow}>
             <ActionCard
-              icon={<CompassIcon size={28} color={Colors.light.accent} />}
+              icon={<Image source={exploreWellnessIcon} style={styles.actionIconImage} resizeMode="contain" />}
               label="Explore Wellness"
               onPress={() => navigation.navigate("WellnessTab")}
             />
             <ActionCard
-              icon={<JournalIcon size={28} color={Colors.light.accent} />}
+              icon={<Image source={journalIcon} style={styles.actionIconImage} resizeMode="contain" />}
               label="Reflect & Journal"
               onPress={() => navigation.navigate("MoodTab")}
             />
             <ActionCard
-              icon={<ResourcesIcon size={28} color={Colors.light.accent} />}
+              icon={<Image source={resourcesIconImg} style={styles.actionIconImage} resizeMode="contain" />}
               label="Courses & Resources"
               onPress={() => navigation.navigate("Resources")}
             />
           </View>
           <View style={styles.actionsRow}>
             <ActionCard
-              icon={<StoreIcon size={28} color={Colors.light.accent} />}
+              icon={<Image source={storeIconImg} style={styles.actionIconImage} resizeMode="contain" />}
               label="Nature's Grace Store"
               onPress={() => navigation.navigate("StoreTab" as never)}
             />
             <ActionCard
-              icon={<AIBuddyIcon size={28} color={Colors.light.accent} />}
+              icon={<Image source={buddyIcon} style={styles.actionIconImage} resizeMode="contain" />}
               label="NG Buddy"
               onPress={() => navigateToPlaceholder("NG Buddy")}
             />
             <ActionCard
-              icon={<Image source={adminIcon} style={{ width: 28, height: 28 }} resizeMode="contain" />}
+              icon={<Image source={adminIcon} style={styles.actionIconImage} resizeMode="contain" />}
               label="Know Your Admin"
               onPress={() => navigateToPlaceholder("Know Your Admin")}
             />
@@ -541,6 +546,10 @@ const styles = StyleSheet.create({
   },
   actionIconContainer: {
     marginBottom: 8,
+  },
+  actionIconImage: {
+    width: 36,
+    height: 36,
   },
   actionLabel: {
     fontSize: 11,
