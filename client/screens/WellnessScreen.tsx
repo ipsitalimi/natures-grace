@@ -7,11 +7,16 @@ import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { CompositeNavigationProp } from "@react-navigation/native";
 import { BottomTabNavigationProp } from "@react-navigation/bottom-tabs";
 import { Feather } from "@expo/vector-icons";
-import Svg, { Path, Circle, Rect } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
+
+import healingsIcon from "../../assets/images/icons/healings-icon.png";
+import therapiesIcon from "../../assets/images/icons/therapies-icon.png";
+import spiritualIcon from "../../assets/images/icons/spiritual-icon.png";
+import counselingIcon from "../../assets/images/icons/counseling-icon.png";
+import financialIcon from "../../assets/images/icons/financial-icon.png";
 
 type WellnessStackParamList = {
   CategoryDetail: { categoryId: string };
@@ -27,76 +32,6 @@ type WellnessNavigationProp = CompositeNavigationProp<
   NativeStackNavigationProp<WellnessStackParamList>,
   BottomTabNavigationProp<MainTabParamList>
 >;
-
-function LeafIcon({ size = 24, color = Colors.light.accent }: { size?: number; color?: string }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-      <Path
-        d="M12 3C12 3 6 7 6 13C6 17 9 20 12 21C15 20 18 17 18 13C18 7 12 3 12 3Z"
-        fill={color}
-        opacity={0.7}
-      />
-      <Path
-        d="M12 21V13M12 13C10 11 8 10 6 10M12 13C14 11 16 10 18 10"
-        stroke={color}
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </Svg>
-  );
-}
-
-function HeartIcon({ size = 24, color = Colors.light.accent }: { size?: number; color?: string }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-      <Path
-        d="M12 21C12 21 4 15 4 9C4 6 6.5 4 9 4C10.5 4 11.5 4.5 12 5.5C12.5 4.5 13.5 4 15 4C17.5 4 20 6 20 9C20 15 12 21 12 21Z"
-        fill={color}
-        opacity={0.7}
-      />
-    </Svg>
-  );
-}
-
-function MindIcon({ size = 24, color = Colors.light.accent }: { size?: number; color?: string }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-      <Circle cx="12" cy="12" r="8" stroke={color} strokeWidth="1.8" fill="none" />
-      <Path
-        d="M12 8V12L15 15"
-        stroke={color}
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
-    </Svg>
-  );
-}
-
-function StarIcon({ size = 24, color = Colors.light.accent }: { size?: number; color?: string }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-      <Path
-        d="M12 2L14.5 9H22L16 14L18 21L12 17L6 21L8 14L2 9H9.5L12 2Z"
-        fill={color}
-        opacity={0.7}
-      />
-    </Svg>
-  );
-}
-
-function CoinIcon({ size = 24, color = Colors.light.accent }: { size?: number; color?: string }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-      <Circle cx="12" cy="12" r="9" stroke={color} strokeWidth="1.8" fill="none" />
-      <Path
-        d="M12 7V17M9 9.5C9 8.5 10 8 12 8C14 8 15 8.8 15 10C15 11.2 14 11.5 12 12C10 12.5 9 13 9 14C9 15.2 10 16 12 16C14 16 15 15.5 15 14.5"
-        stroke={color}
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
-    </Svg>
-  );
-}
 
 interface CategoryCardProps {
   icon: React.ReactNode;
@@ -169,7 +104,7 @@ export default function WellnessScreen() {
         <View style={styles.categoriesGrid}>
           <View style={styles.categoriesRow}>
             <CategoryCard
-              icon={<LeafIcon size={32} color={Colors.light.accent} />}
+              icon={<Image source={healingsIcon} style={styles.categoryIconImage} resizeMode="contain" />}
               title="Healings"
               description="Reiki, Chakra Healing, and energy balancing"
               buttonText="Explore"
@@ -178,14 +113,14 @@ export default function WellnessScreen() {
           </View>
           <View style={styles.categoriesRow}>
             <CategoryCard
-              icon={<StarIcon size={32} color={Colors.light.accent} />}
+              icon={<Image source={spiritualIcon} style={styles.categoryIconImage} resizeMode="contain" />}
               title="Spiritual Guidance"
               description="Tarot readings and intuitive insights"
               buttonText="Seek Now"
               onPress={() => navigateToCategory("spiritual-guidance")}
             />
             <CategoryCard
-              icon={<HeartIcon size={32} color={Colors.light.accent} />}
+              icon={<Image source={counselingIcon} style={styles.categoryIconImage} resizeMode="contain" />}
               title="Counseling"
               description="Emotional and spiritual support"
               buttonText="Find Help"
@@ -194,14 +129,14 @@ export default function WellnessScreen() {
           </View>
           <View style={styles.categoriesRow}>
             <CategoryCard
-              icon={<MindIcon size={32} color={Colors.light.accent} />}
+              icon={<Image source={therapiesIcon} style={styles.categoryIconImage} resizeMode="contain" />}
               title="Therapies"
               description="Naturopathy and holistic treatments"
               buttonText="View All"
               onPress={() => navigateToCategory("therapies")}
             />
             <CategoryCard
-              icon={<CoinIcon size={32} color={Colors.light.accent} />}
+              icon={<Image source={financialIcon} style={styles.categoryIconImage} resizeMode="contain" />}
               title="Financial Guidance"
               description="Mindful money management and planning"
               buttonText="Get Advice"
@@ -291,10 +226,14 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 12,
-    backgroundColor: Colors.light.backgroundSecondary,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 8,
+    overflow: "hidden",
+  },
+  categoryIconImage: {
+    width: 44,
+    height: 44,
   },
   categoryTitle: {
     fontSize: 14,
