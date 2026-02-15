@@ -17,6 +17,7 @@ import therapiesIcon from "../../assets/images/icons/therapies-icon.png";
 import spiritualIcon from "../../assets/images/icons/spiritual-icon.png";
 import counselingIcon from "../../assets/images/icons/counseling-icon.png";
 import financialIcon from "../../assets/images/icons/financial-icon.png";
+import nutritionIcon from "../../assets/images/icons/nutrition-icon.png";
 
 type WellnessStackParamList = {
   CategoryDetail: { categoryId: string };
@@ -110,8 +111,6 @@ export default function WellnessScreen() {
               buttonText="Explore"
               onPress={() => navigateToCategory("healings")}
             />
-          </View>
-          <View style={styles.categoriesRow}>
             <CategoryCard
               icon={<Image source={spiritualIcon} style={styles.categoryIconImage} resizeMode="contain" />}
               title="Spiritual Guidance"
@@ -119,6 +118,8 @@ export default function WellnessScreen() {
               buttonText="Seek Now"
               onPress={() => navigateToCategory("spiritual-guidance")}
             />
+          </View>
+          <View style={styles.categoriesRow}>
             <CategoryCard
               icon={<Image source={counselingIcon} style={styles.categoryIconImage} resizeMode="contain" />}
               title="Counseling"
@@ -126,8 +127,6 @@ export default function WellnessScreen() {
               buttonText="Find Help"
               onPress={() => navigateToCategory("counseling")}
             />
-          </View>
-          <View style={styles.categoriesRow}>
             <CategoryCard
               icon={<Image source={therapiesIcon} style={styles.categoryIconImage} resizeMode="contain" />}
               title="Therapies"
@@ -135,12 +134,21 @@ export default function WellnessScreen() {
               buttonText="View All"
               onPress={() => navigateToCategory("therapies")}
             />
+          </View>
+          <View style={styles.categoriesRow}>
             <CategoryCard
               icon={<Image source={financialIcon} style={styles.categoryIconImage} resizeMode="contain" />}
               title="Financial Guidance"
               description="Mindful money management and planning"
               buttonText="Get Advice"
               onPress={() => navigateToCategory("financial-guidance")}
+            />
+            <CategoryCard
+              icon={<Image source={nutritionIcon} style={styles.categoryIconImage} resizeMode="contain" />}
+              title="Nutrition & Diet"
+              description="Wholesome meal plans and dietary guidance"
+              buttonText="Learn More"
+              onPress={() => navigateToCategory("nutrition-diet")}
             />
           </View>
         </View>
