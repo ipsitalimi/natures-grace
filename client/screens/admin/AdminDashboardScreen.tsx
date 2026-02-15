@@ -82,9 +82,18 @@ export default function AdminDashboardScreen() {
     >
       <View style={styles.welcomeSection}>
         <ThemedText style={styles.welcomeTitle}>Welcome back, Admin</ThemedText>
-        <ThemedText style={styles.welcomeSubtitle}>Today's overview</ThemedText>
       </View>
 
+      <View style={styles.quickActionsRow}>
+        {quickActions.map((action) => (
+          <Pressable key={action.label} style={styles.quickActionBtn}>
+            <Feather name={action.icon} size={16} color="#FFFFFF" />
+            <ThemedText style={styles.quickActionText}>{action.label}</ThemedText>
+          </Pressable>
+        ))}
+      </View>
+
+      <ThemedText style={styles.sectionTitle}>Today's Overview</ThemedText>
       <View style={styles.statsGrid}>
         {statCards.map((card) => (
           <View key={card.label} style={styles.statCard}>
@@ -97,16 +106,6 @@ export default function AdminDashboardScreen() {
             <ThemedText style={styles.statLabel}>{card.label}</ThemedText>
             <ThemedText style={styles.statTrend}>{card.trend}</ThemedText>
           </View>
-        ))}
-      </View>
-
-      <ThemedText style={styles.sectionTitle}>Quick Actions</ThemedText>
-      <View style={styles.quickActionsRow}>
-        {quickActions.map((action) => (
-          <Pressable key={action.label} style={styles.quickActionBtn}>
-            <Feather name={action.icon} size={16} color="#FFFFFF" />
-            <ThemedText style={styles.quickActionText}>{action.label}</ThemedText>
-          </Pressable>
         ))}
       </View>
 
@@ -185,7 +184,7 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
   },
   welcomeSection: {
-    marginBottom: Spacing.xl,
+    marginBottom: Spacing.md,
   },
   welcomeTitle: {
     fontSize: 24,
@@ -255,7 +254,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     gap: 8,
-    paddingBottom: 4,
   },
   quickActionBtn: {
     flex: 1,
