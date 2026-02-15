@@ -15,6 +15,7 @@ import ProfileDrawer from "@/components/ProfileDrawer";
 import AppHeader from "@/components/AppHeader";
 import { useBooking } from "@/context/BookingContext";
 import { getAllPractitioners, Practitioner } from "@/data/practitioners";
+import adminIcon from "../../assets/images/icons/admin-icon.png";
 
 type RootStackParamList = {
   Main: undefined;
@@ -54,28 +55,6 @@ function LotusIcon({ size = 24, color = Colors.light.accent }: { size?: number; 
         d="M18 8C18 8 22 10 22 14C22 18 18 20 18 20C18 20 16 18 16 14C16 10 18 8 18 8Z"
         fill={color}
         opacity={0.6}
-      />
-    </Svg>
-  );
-}
-
-function SessionIcon({ size = 28, color = Colors.light.accent }: { size?: number; color?: string }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 28 28" fill="none">
-      <Path
-        d="M14 4C14 4 9 8 9 13C9 18 14 21 14 21C14 21 19 18 19 13C19 8 14 4 14 4Z"
-        fill={color}
-        opacity={0.8}
-      />
-      <Path
-        d="M7 9C7 9 3 11 3 15C3 19 7 22 7 22C7 22 9 19 9 15C9 11 7 9 7 9Z"
-        fill={color}
-        opacity={0.5}
-      />
-      <Path
-        d="M21 9C21 9 25 11 25 15C25 19 21 22 21 22C21 22 19 19 19 15C19 11 21 9 21 9Z"
-        fill={color}
-        opacity={0.5}
       />
     </Svg>
   );
@@ -323,22 +302,17 @@ export default function HomeScreen() {
               onPress={() => navigation.navigate("WellnessTab")}
             />
             <ActionCard
-              icon={<SessionIcon size={28} color={Colors.light.accent} />}
-              label="Book a Session"
-              onPress={() => navigation.navigate("WellnessTab")}
-            />
-            <ActionCard
               icon={<JournalIcon size={28} color={Colors.light.accent} />}
               label="Reflect & Journal"
               onPress={() => navigation.navigate("MoodTab")}
             />
-          </View>
-          <View style={styles.actionsRow}>
             <ActionCard
               icon={<ResourcesIcon size={28} color={Colors.light.accent} />}
               label="Courses & Resources"
               onPress={() => navigation.navigate("Resources")}
             />
+          </View>
+          <View style={styles.actionsRow}>
             <ActionCard
               icon={<StoreIcon size={28} color={Colors.light.accent} />}
               label="Nature's Grace Store"
@@ -348,6 +322,11 @@ export default function HomeScreen() {
               icon={<AIBuddyIcon size={28} color={Colors.light.accent} />}
               label="NG Buddy"
               onPress={() => navigateToPlaceholder("NG Buddy")}
+            />
+            <ActionCard
+              icon={<Image source={adminIcon} style={{ width: 28, height: 28 }} resizeMode="contain" />}
+              label="Know Your Admin"
+              onPress={() => navigateToPlaceholder("Know Your Admin")}
             />
           </View>
         </View>
