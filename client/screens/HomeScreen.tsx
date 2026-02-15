@@ -14,7 +14,8 @@ import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
 import AppHeader from "@/components/AppHeader";
 import { useBooking } from "@/context/BookingContext";
-import { getAllPractitioners, Practitioner } from "@/data/practitioners";
+import { Practitioner } from "@/data/practitioners";
+import { useDataContext } from "@/context/DataContext";
 import exploreWellnessIcon from "../../assets/images/icons/explore-wellness-icon.png";
 import journalIcon from "../../assets/images/icons/journal-icon.png";
 import resourcesIconImg from "../../assets/images/icons/resources-icon.png";
@@ -239,8 +240,6 @@ function getSpecialistLabel(category: string): string {
   }
 }
 
-const featuredSpecialists = getAllPractitioners().slice(0, 4);
-
 export default function HomeScreen() {
   const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation<HomeScreenNavigationProp>();
@@ -248,6 +247,8 @@ export default function HomeScreen() {
   const [activeAffirmation, setActiveAffirmation] = useState(0);
   const [activeSpecialist, setActiveSpecialist] = useState(0);
   const { upcomingBooking } = useBooking();
+  const { practitionerCategories } = useDataContext();
+  const featuredSpecialists = practitionerCategories.flatMap((c) => c.practitioners).slice(0, 4);
 
   const goToNextSpecialist = () => {
     setActiveSpecialist((prev) => (prev + 1) % featuredSpecialists.length);

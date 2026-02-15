@@ -9,7 +9,7 @@ import Svg, { Path } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-import { getPractitionerById } from "@/data/practitioners";
+import { useDataContext } from "@/context/DataContext";
 import { useBooking } from "@/context/BookingContext";
 import ProfileDrawer from "@/components/ProfileDrawer";
 
@@ -70,7 +70,8 @@ export default function SessionSummaryScreen() {
   const { setUpcomingBooking } = useBooking();
   const [drawerVisible, setDrawerVisible] = useState(false);
 
-  const practitioner = getPractitionerById(practitionerId);
+  const { practitionerCategories } = useDataContext();
+  const practitioner = practitionerCategories.flatMap((c) => c.practitioners).find((p) => p.id === practitionerId);
 
   if (!practitioner) {
     return (

@@ -8,7 +8,8 @@ import { Feather } from "@expo/vector-icons";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
-import { mockResources, ResourceItem } from "@/data/mockResources";
+import { ResourceItem } from "@/data/mockResources";
+import { useDataContext } from "@/context/DataContext";
 
 type RootStackParamList = {
   ResourceDetail: { resourceId: string };
@@ -53,15 +54,16 @@ export default function ResourcesScreen() {
   const navigation = useNavigation<NavigationProp>();
   const [drawerVisible, setDrawerVisible] = useState(false);
   const [loading, setLoading] = useState(true);
+  const { resources } = useDataContext();
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 400);
     return () => clearTimeout(timer);
   }, []);
 
-  const articles = mockResources.filter((r) => r.section === "Articles");
-  const audioSessions = mockResources.filter((r) => r.section === "Audio Sessions");
-  const practices = mockResources.filter((r) => r.section === "Practices");
+  const articles = resources.filter((r) => r.section === "Articles");
+  const audioSessions = resources.filter((r) => r.section === "Audio Sessions");
+  const practices = resources.filter((r) => r.section === "Practices");
 
   const openResource = (resourceId: string) => {
     navigation.navigate("ResourceDetail", { resourceId });
@@ -93,7 +95,7 @@ export default function ResourcesScreen() {
           <SkeletonCard />
           <SkeletonCard />
         </View>
-      ) : mockResources.length > 0 ? (
+      ) : resources.length > 0 ? (
         <ScrollView
           style={styles.scrollView}
           contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + 24 }]}

@@ -6,7 +6,8 @@ import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-import { getProductById, productImages } from "@/data/storeProducts";
+import { productImages } from "@/data/storeProducts";
+import { useDataContext } from "@/context/DataContext";
 
 export default function StoreProductDetailScreen() {
   const insets = useSafeAreaInsets();
@@ -14,7 +15,8 @@ export default function StoreProductDetailScreen() {
   const route =
     useRoute<RouteProp<{ StoreProductDetail: { productId: string } }>>();
   const { productId } = route.params;
-  const product = getProductById(productId);
+  const { storeCategories } = useDataContext();
+  const product = storeCategories.flatMap((c) => c.products).find((p) => p.id === productId);
   const [showConfirmation, setShowConfirmation] = useState(false);
 
   const handleAddToCart = () => {

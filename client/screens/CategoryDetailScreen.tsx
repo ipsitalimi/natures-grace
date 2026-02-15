@@ -10,7 +10,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing } from "@/constants/theme";
 import PractitionerCard from "@/components/PractitionerCard";
 import ProfileDrawer from "@/components/ProfileDrawer";
-import { getCategoryById } from "@/data/practitioners";
+import { useDataContext } from "@/context/DataContext";
 
 type RootStackParamList = {
   CategoryDetail: { categoryId: string };
@@ -28,7 +28,8 @@ export default function CategoryDetailScreen() {
   const { categoryId } = route.params;
   const [drawerVisible, setDrawerVisible] = useState(false);
 
-  const category = getCategoryById(categoryId);
+  const { practitionerCategories } = useDataContext();
+  const category = practitionerCategories.find((c) => c.id === categoryId);
 
   if (!category) {
     return (

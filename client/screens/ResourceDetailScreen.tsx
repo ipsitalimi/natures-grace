@@ -7,7 +7,7 @@ import { Feather } from "@expo/vector-icons";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
-import { mockResources } from "@/data/mockResources";
+import { useDataContext } from "@/context/DataContext";
 
 type ParamList = {
   ResourceDetail: { resourceId: string };
@@ -19,8 +19,9 @@ export default function ResourceDetailScreen() {
   const route = useRoute<RouteProp<ParamList, "ResourceDetail">>();
   const { resourceId } = route.params;
   const [drawerVisible, setDrawerVisible] = useState(false);
+  const { resources } = useDataContext();
 
-  const resource = mockResources.find((r) => r.id === resourceId);
+  const resource = resources.find((r) => r.id === resourceId);
 
   if (!resource) {
     return (

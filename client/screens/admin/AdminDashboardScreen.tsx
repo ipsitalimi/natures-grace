@@ -4,12 +4,12 @@ import { Feather } from "@expo/vector-icons";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import {
-  adminStats,
   adminSessions,
   adminActivities,
   type AdminSession,
   type AdminActivity,
 } from "@/data/adminMockData";
+import { useDataContext } from "@/context/DataContext";
 
 interface StatCardData {
   label: string;
@@ -18,14 +18,6 @@ interface StatCardData {
   trend: string;
   trendColor: string;
 }
-
-const statCards: StatCardData[] = [
-  { label: "Total Users", value: adminStats.totalUsers, icon: "users", trend: "+12 this week", trendColor: "#4A5A2B" },
-  { label: "Practitioners", value: adminStats.practitioners, icon: "heart", trend: "+2 this month", trendColor: "#4A5A2B" },
-  { label: "Bookings", value: adminStats.bookings, icon: "calendar", trend: "+28 this week", trendColor: "#4A5A2B" },
-  { label: "Products", value: adminStats.products, icon: "shopping-bag", trend: "3 new added", trendColor: "#4A5A2B" },
-  { label: "Community Posts", value: adminStats.communityPosts, icon: "message-circle", trend: "+8 today", trendColor: "#4A5A2B" },
-];
 
 const quickActions = [
   { label: "Add Practitioner", icon: "user-plus" as const },
@@ -71,6 +63,17 @@ function getServiceChipColor(service: string) {
 }
 
 export default function AdminDashboardScreen() {
+  const { events, practitionerCategories, storeCategories, resources } = useDataContext();
+  const practitionerCount = practitionerCategories.flatMap((c) => c.practitioners).length;
+  const productCount = storeCategories.flatMap((c) => c.products).length;
+
+  const statCards: StatCardData[] = [
+    { label: "Events", value: events.length, icon: "calendar", trend: `${events.filter((e) => e.status === "Active").length} active`, trendColor: "#4A5A2B" },
+    { label: "Practitioners", value: practitionerCount, icon: "heart", trend: `${practitionerCategories.length} categories`, trendColor: "#4A5A2B" },
+    { label: "Products", value: productCount, icon: "shopping-bag", trend: `${storeCategories.length} categories`, trendColor: "#4A5A2B" },
+    { label: "Resources", value: resources.length, icon: "book", trend: "Articles, Audio, Practices", trendColor: "#4A5A2B" },
+  ];
+
   return (
     <ScrollView
       style={styles.container}

@@ -7,7 +7,8 @@ import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-import { getCategoryById, StoreProduct, productImages } from "@/data/storeProducts";
+import { StoreProduct, productImages } from "@/data/storeProducts";
+import { useDataContext } from "@/context/DataContext";
 
 type ParamList = {
   StoreCategoryProducts: { categoryId: string };
@@ -57,6 +58,11 @@ function ProductCard({ product, onPress }: ProductCardProps) {
   );
 }
 
+function useGetCategory(categoryId: string) {
+  const { storeCategories } = useDataContext();
+  return storeCategories.find((c) => c.id === categoryId);
+}
+
 function getProductVisual(category: string): string {
   return "";
 }
@@ -84,7 +90,7 @@ export default function StoreCategoryProductsScreen() {
   const route =
     useRoute<RouteProp<{ StoreCategoryProducts: { categoryId: string } }>>();
   const { categoryId } = route.params;
-  const category = getCategoryById(categoryId);
+  const category = useGetCategory(categoryId);
 
   if (!category) {
     return (

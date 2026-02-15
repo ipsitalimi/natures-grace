@@ -12,6 +12,7 @@ import Svg, { Path, Circle, Rect } from "react-native-svg";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
+import { useDataContext } from "@/context/DataContext";
 
 type CommunityStackParamList = {
   EventDetail: { eventId: string };
@@ -99,6 +100,8 @@ export default function CommunityScreen() {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<NavigationProp>();
   const [drawerVisible, setDrawerVisible] = useState(false);
+  const { events, discussions } = useDataContext();
+  const activeEvents = events.filter((e) => e.status === "Active");
 
   const navigateToEvent = (eventId: string) => {
     navigation.navigate("EventDetail", { eventId });
@@ -148,59 +151,62 @@ export default function CommunityScreen() {
         </View>
 
         <View style={styles.sectionHeader}>
-          <ThemedText style={styles.sectionTitle}>Events</ThemedText>
-          <Pressable style={styles.viewAllButton} onPress={() => navigation.navigate("Placeholder", { title: "All Events" })}>
-            <ThemedText style={styles.viewAllText}>View All</ThemedText>
-            <Feather name="chevron-right" size={14} color={Colors.light.accent} />
-          </Pressable>
+          <ThemedText style={styles.sectionTitle}>Events ({activeEvents.length})</ThemedText>
         </View>
 
-        <EventCard
-          icon={<MeditationIcon size={28} color={Colors.light.accent} />}
-          title="Har Ghar Dhyan"
-          description="7-day monthly guided meditation experience"
-          onPress={() => navigateToEvent("har-ghar-dhyan")}
-        />
+        {activeEvents.map((event) => (
+          <EventCard
+            key={event.id}
+            icon={<MeditationIcon size={28} color={Colors.light.accent} />}
+            title={event.title}
+            description={event.description.substring(0, 60) + (event.description.length > 60 ? "..." : "")}
+            onPress={() => navigateToEvent(event.id)}
+          />
+        ))}
 
-        <EventCard
-          icon={<ChatIcon size={28} color={Colors.light.accent} />}
-          title="Listening Ear (Suno - Sunao)"
-          description="Monthly community listening circle"
-          onPress={() => navigateToEvent("listening-ear")}
-        />
+        {activeEvents.length === 0 ? (
+          <View style={styles.emptySection}>
+            <ThemedText style={styles.emptyText}>No events available right now.</ThemedText>
+          </View>
+        ) : null}
 
         <View style={[styles.sectionHeader, { marginTop: 20 }]}>
           <ThemedText style={styles.sectionTitle}>Discussions</ThemedText>
         </View>
 
-        <Pressable 
-          style={styles.discussionCard}
-          onPress={() => navigateToDiscussion("daily-wellness")}
-        >
-          <View style={styles.discussionHeader}>
-            <ThemedText style={styles.discussionTitle}>Daily Wellness Discussion</ThemedText>
-            <View style={styles.todayBadge}>
-              <ThemedText style={styles.todayBadgeText}>Today</ThemedText>
+        {discussions.map((discussion) => (
+          <Pressable
+            key={discussion.id}
+            style={styles.discussionCard}
+            onPress={() => navigateToDiscussion(discussion.id)}
+          >
+            <View style={styles.discussionHeader}>
+              <ThemedText style={styles.discussionTitle}>{discussion.title}</ThemedText>
+              <View style={styles.todayBadge}>
+                <ThemedText style={styles.todayBadgeText}>{discussion.date}</ThemedText>
+              </View>
             </View>
-          </View>
-          <ThemedText style={styles.discussionDate}>Today</ThemedText>
-          <ThemedText style={styles.discussionQuestion}>
-            How do you nurture your inner peace in daily life?
-          </ThemedText>
-          <View style={styles.discussionFooter}>
-            <ThemedText style={styles.repliesCount}>5 Replies</ThemedText>
-            <View style={styles.viewThreadButton}>
-              <ThemedText style={styles.viewThreadText}>View Thread</ThemedText>
-              <Feather name="chevron-right" size={14} color={Colors.light.accent} />
+            <ThemedText style={styles.discussionDate}>{discussion.date}</ThemedText>
+            <ThemedText style={styles.discussionQuestion}>
+              {discussion.question}
+            </ThemedText>
+            <View style={styles.discussionFooter}>
+              <ThemedText style={styles.repliesCount}>{discussion.replies.length} Replies</ThemedText>
+              <View style={styles.viewThreadButton}>
+                <ThemedText style={styles.viewThreadText}>View Thread</ThemedText>
+                <Feather name="chevron-right" size={14} color={Colors.light.accent} />
+              </View>
             </View>
-          </View>
-        </Pressable>
+          </Pressable>
+        ))}
 
-        <View style={styles.emptySection}>
-          <ThemedText style={styles.emptyText}>
-            More discussions will appear here soon.
-          </ThemedText>
-        </View>
+        {discussions.length === 0 ? (
+          <View style={styles.emptySection}>
+            <ThemedText style={styles.emptyText}>
+              More discussions will appear here soon.
+            </ThemedText>
+          </View>
+        ) : null}
       </ScrollView>
     </View>
   );

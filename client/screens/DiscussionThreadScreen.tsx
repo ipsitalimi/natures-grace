@@ -10,7 +10,7 @@ import Svg, { Circle, Path } from "react-native-svg";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
-import { mockDiscussions } from "@/data/mockEvents";
+import { useDataContext } from "@/context/DataContext";
 
 type RootStackParamList = {
   DiscussionThread: { discussionId: string };
@@ -41,7 +41,8 @@ export default function DiscussionThreadScreen() {
   const { discussionId } = route.params;
   const [drawerVisible, setDrawerVisible] = useState(false);
 
-  const discussion = mockDiscussions[discussionId];
+  const { discussions } = useDataContext();
+  const discussion = discussions.find((d) => d.id === discussionId);
 
   if (!discussion) {
     return (

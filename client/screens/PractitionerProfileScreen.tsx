@@ -9,7 +9,7 @@ import Svg, { Path } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-import { getPractitionerById } from "@/data/practitioners";
+import { useDataContext } from "@/context/DataContext";
 import ProfileDrawer from "@/components/ProfileDrawer";
 
 type RootStackParamList = {
@@ -55,7 +55,8 @@ export default function PractitionerProfileScreen() {
   const [bioExpanded, setBioExpanded] = useState(false);
   const [drawerVisible, setDrawerVisible] = useState(false);
 
-  const practitioner = getPractitionerById(practitionerId);
+  const { practitionerCategories } = useDataContext();
+  const practitioner = practitionerCategories.flatMap((c) => c.practitioners).find((p) => p.id === practitionerId);
 
   if (!practitioner) {
     return (

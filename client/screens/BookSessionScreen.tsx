@@ -9,7 +9,7 @@ import Svg, { Path } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-import { getPractitionerById } from "@/data/practitioners";
+import { useDataContext } from "@/context/DataContext";
 import ProfileDrawer from "@/components/ProfileDrawer";
 
 type RootStackParamList = {
@@ -142,7 +142,8 @@ export default function BookSessionScreen() {
   const [selectedDurationIndex, setSelectedDurationIndex] = useState<number | null>(null);
   const [drawerVisible, setDrawerVisible] = useState(false);
 
-  const practitioner = getPractitionerById(practitionerId);
+  const { practitionerCategories } = useDataContext();
+  const practitioner = practitionerCategories.flatMap((c) => c.practitioners).find((p) => p.id === practitionerId);
   const dates = getNextSevenDays();
 
   if (!practitioner) {

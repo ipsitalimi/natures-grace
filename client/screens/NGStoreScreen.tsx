@@ -10,7 +10,8 @@ import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-import { storeCategories, StoreCategory, StoreProduct } from "@/data/storeProducts";
+import { StoreCategory, StoreProduct } from "@/data/storeProducts";
+import { useDataContext } from "@/context/DataContext";
 
 type StoreStackParamList = {
   StoreProductDetail: { productId: string };
@@ -80,6 +81,7 @@ export default function NGStoreScreen() {
   const scrollRef = useRef<ScrollView>(null);
   const [menuVisible, setMenuVisible] = useState(false);
   const [sectionOffsets, setSectionOffsets] = useState<Record<string, number>>({});
+  const { storeCategories } = useDataContext();
 
   const handleSectionLayout = (categoryId: string) => (event: LayoutChangeEvent) => {
     const { y } = event.nativeEvent.layout;

@@ -6,7 +6,7 @@ import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-import { mockEvents } from "@/data/mockEvents";
+import { useDataContext } from "@/context/DataContext";
 
 type ParamList = {
   EventRegistration: { eventId: string };
@@ -17,7 +17,8 @@ export default function EventRegistrationScreen() {
   const navigation = useNavigation();
   const route = useRoute<RouteProp<ParamList, "EventRegistration">>();
   const { eventId } = route.params;
-  const event = mockEvents[eventId];
+  const { events } = useDataContext();
+  const event = events.find((e) => e.id === eventId);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");

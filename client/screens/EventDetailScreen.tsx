@@ -10,7 +10,7 @@ import Svg, { Path, Circle } from "react-native-svg";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
-import { mockEvents } from "@/data/mockEvents";
+import { useDataContext } from "@/context/DataContext";
 
 type RootStackParamList = {
   EventDetail: { eventId: string };
@@ -65,8 +65,9 @@ export default function EventDetailScreen() {
   const route = useRoute<EventDetailRouteProp>();
   const { eventId } = route.params;
   const [drawerVisible, setDrawerVisible] = useState(false);
+  const { events } = useDataContext();
 
-  const event = mockEvents[eventId];
+  const event = events.find((e) => e.id === eventId);
 
   if (!event) {
     return (
@@ -76,7 +77,7 @@ export default function EventDetailScreen() {
             <Feather name="arrow-left" size={22} color={Colors.light.accent} />
           </Pressable>
           <View style={styles.headerCenter} />
-          <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Placeholder" as never, { title: "Notifications" } as never)} testID="button-notifications">
+          <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
             <Feather name="bell" size={22} color={Colors.light.accent} />
           </Pressable>
         </View>
@@ -102,7 +103,7 @@ export default function EventDetailScreen() {
           <Feather name="arrow-left" size={22} color={Colors.light.accent} />
         </Pressable>
         <View style={styles.headerCenter} />
-        <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Placeholder" as never, { title: "Notifications" } as never)} testID="button-notifications">
+        <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
           <Feather name="bell" size={22} color={Colors.light.accent} />
         </Pressable>
       </View>
