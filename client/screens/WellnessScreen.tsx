@@ -49,7 +49,6 @@ function CategoryCard({ icon, title, description, buttonText, onPress }: Categor
         {icon}
       </View>
       <ThemedText style={styles.categoryTitle}>{title}</ThemedText>
-      <ThemedText style={styles.categoryDescription}>{description}</ThemedText>
       <Pressable style={styles.categoryButton} onPress={onPress}>
         <ThemedText style={styles.categoryButtonText}>{buttonText}</ThemedText>
         <Feather name="chevron-right" size={12} color="#FFFFFF" />
@@ -231,17 +230,17 @@ const styles = StyleSheet.create({
     elevation: 1,
   },
   categoryIconContainer: {
-    width: 48,
-    height: 48,
-    borderRadius: 12,
+    width: 64,
+    height: 64,
+    borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 8,
     overflow: "hidden",
   },
   categoryIconImage: {
-    width: 44,
-    height: 44,
+    width: 58,
+    height: 58,
   },
   categoryTitle: {
     fontSize: 14,
