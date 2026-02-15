@@ -188,7 +188,7 @@ export default function AdminStoreScreen() {
 
               {saved ? (
                 <View style={styles.confirmationBanner}>
-                  <Feather name="check-circle" size={16} color="#4A5A2B" />
+                  <Feather name="check-circle" size={16} color="#013220" />
                   <ThemedText style={styles.confirmationText}>
                     {editingProduct ? "Product updated successfully" : "Product added successfully"}
                   </ThemedText>
@@ -254,7 +254,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderStyle: "dashed",
     borderColor: Colors.light.textSecondary,
-    backgroundColor: "rgba(27, 46, 20, 0.05)",
+    backgroundColor: "rgba(1, 50, 32, 0.05)",
     alignItems: "center",
     justifyContent: "center",
     marginBottom: Spacing.sm,
@@ -365,7 +365,7 @@ const styles = StyleSheet.create({
   confirmationBanner: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "rgba(74, 90, 43, 0.15)",
+    backgroundColor: "rgba(1, 50, 32, 0.15)",
     borderRadius: BorderRadius.xs,
     padding: Spacing.md,
     marginTop: Spacing.md,
@@ -374,6 +374,6 @@ const styles = StyleSheet.create({
   confirmationText: {
     fontSize: 13,
     fontFamily: "Nunito_400Regular",
-    color: "#4A5A2B",
+    color: "#013220",
   },
 });

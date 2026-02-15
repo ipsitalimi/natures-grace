@@ -143,7 +143,7 @@ export default function AdminSettingsScreen() {
 
       {saved ? (
         <View style={styles.confirmationBanner}>
-          <Feather name="check-circle" size={16} color="#4A5A2B" />
+          <Feather name="check-circle" size={16} color="#013220" />
           <ThemedText style={styles.confirmationText}>Settings saved successfully</ThemedText>
         </View>
       ) : null}
@@ -219,7 +219,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 2,
   },
   toggleEnabled: {
-    backgroundColor: "#4A5A2B",
+    backgroundColor: "#013220",
   },
   toggleDisabled: {
     backgroundColor: "#AAB494",
@@ -271,7 +271,7 @@ const styles = StyleSheet.create({
   confirmationBanner: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "rgba(74, 90, 43, 0.15)",
+    backgroundColor: "rgba(1, 50, 32, 0.15)",
     borderRadius: BorderRadius.xs,
     padding: Spacing.md,
     marginTop: Spacing.md,
@@ -280,6 +280,6 @@ const styles = StyleSheet.create({
   confirmationText: {
     fontSize: 13,
     fontFamily: "Nunito_400Regular",
-    color: "#4A5A2B",
+    color: "#013220",
   },
 });

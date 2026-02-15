@@ -13,7 +13,7 @@ import {
 function getUserStatusStyle(status: AdminUser["status"]) {
   switch (status) {
     case "Active":
-      return { backgroundColor: "#4A5A2B" };
+      return { backgroundColor: "#013220" };
     case "Inactive":
       return { backgroundColor: Colors.light.brownLight };
     case "Suspended":
@@ -41,7 +41,7 @@ function getSessionStatusStyle(status: AdminSession["status"]) {
     case "Upcoming":
       return { backgroundColor: Colors.light.accent };
     case "Completed":
-      return { backgroundColor: "#4A5A2B" };
+      return { backgroundColor: "#013220" };
     case "Cancelled":
       return { backgroundColor: Colors.light.brownDark };
     default:
@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
     width: 52,
     height: 52,
     borderRadius: 26,
-    backgroundColor: "rgba(27, 46, 20, 0.1)",
+    backgroundColor: "rgba(1, 50, 32, 0.1)",
     alignItems: "center",
     justifyContent: "center",
     marginRight: Spacing.md,

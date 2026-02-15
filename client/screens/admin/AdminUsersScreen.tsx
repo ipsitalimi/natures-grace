@@ -8,7 +8,7 @@ import { adminUsers, type AdminUser } from "@/data/adminMockData";
 function getUserStatusStyle(status: AdminUser["status"]) {
   switch (status) {
     case "Active":
-      return { backgroundColor: "#4A5A2B" };
+      return { backgroundColor: "#013220" };
     case "Inactive":
       return { backgroundColor: Colors.light.brownLight };
     case "Suspended":

@@ -34,7 +34,7 @@ const activityIcons: Record<AdminActivity["type"], keyof typeof Feather.glyphMap
 };
 
 const activityColors: Record<AdminActivity["type"], string> = {
-  booking: "#4A5A2B",
+  booking: "#013220",
   user: "#2E86C1",
   review: "#E67E22",
   event: "#8E44AD",
@@ -44,18 +44,18 @@ const activityColors: Record<AdminActivity["type"], string> = {
 function getStatusBadgeStyle(status: AdminSession["status"]) {
   switch (status) {
     case "Upcoming":
-      return { backgroundColor: "#4A5A2B" };
+      return { backgroundColor: "#013220" };
     case "Completed":
       return { backgroundColor: "#2E86C1" };
     case "Cancelled":
       return { backgroundColor: Colors.light.brownDark };
     default:
-      return { backgroundColor: "#4A5A2B" };
+      return { backgroundColor: "#013220" };
   }
 }
 
 function getServiceChipColor(service: string) {
-  if (service.toLowerCase().includes("reiki") || service.toLowerCase().includes("healing")) return "#4A5A2B";
+  if (service.toLowerCase().includes("reiki") || service.toLowerCase().includes("healing")) return "#013220";
   if (service.toLowerCase().includes("counsel")) return "#2E86C1";
   if (service.toLowerCase().includes("meditation")) return "#8E44AD";
   if (service.toLowerCase().includes("yoga")) return "#16A085";
@@ -68,10 +68,10 @@ export default function AdminDashboardScreen() {
   const productCount = storeCategories.flatMap((c) => c.products).length;
 
   const statCards: StatCardData[] = [
-    { label: "Events", value: events.length, icon: "calendar", trend: `${events.filter((e) => e.status === "Active").length} active`, trendColor: "#4A5A2B" },
-    { label: "Practitioners", value: practitionerCount, icon: "heart", trend: `${practitionerCategories.length} categories`, trendColor: "#4A5A2B" },
-    { label: "Products", value: productCount, icon: "shopping-bag", trend: `${storeCategories.length} categories`, trendColor: "#4A5A2B" },
-    { label: "Resources", value: resources.length, icon: "book", trend: "Articles, Audio, Practices", trendColor: "#4A5A2B" },
+    { label: "Events", value: events.length, icon: "calendar", trend: `${events.filter((e) => e.status === "Active").length} active`, trendColor: "#013220" },
+    { label: "Practitioners", value: practitionerCount, icon: "heart", trend: `${practitionerCategories.length} categories`, trendColor: "#013220" },
+    { label: "Products", value: productCount, icon: "shopping-bag", trend: `${storeCategories.length} categories`, trendColor: "#013220" },
+    { label: "Resources", value: resources.length, icon: "book", trend: "Articles, Audio, Practices", trendColor: "#013220" },
   ];
 
   return (
@@ -90,7 +90,7 @@ export default function AdminDashboardScreen() {
           <View key={card.label} style={styles.statCard}>
             <View style={styles.statCardTop}>
               <View style={styles.statIconCircle}>
-                <Feather name={card.icon} size={20} color="#4A5A2B" />
+                <Feather name={card.icon} size={20} color="#013220" />
               </View>
             </View>
             <ThemedText style={styles.statValue}>{card.value.toLocaleString()}</ThemedText>
@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: "700",
     fontFamily: "Nunito_700Bold",
-    color: "#4A5A2B",
+    color: "#013220",
   },
   welcomeSubtitle: {
     fontSize: 14,
@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 12,
-    backgroundColor: "rgba(74, 90, 43, 0.1)",
+    backgroundColor: "rgba(1, 50, 32, 0.1)",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -240,14 +240,14 @@ const styles = StyleSheet.create({
   statTrend: {
     fontSize: 11,
     fontFamily: "Nunito_400Regular",
-    color: "#4A5A2B",
+    color: "#013220",
     marginTop: 6,
   },
   sectionTitle: {
     fontSize: 18,
     fontWeight: "700",
     fontFamily: "Nunito_700Bold",
-    color: "#4A5A2B",
+    color: "#013220",
     marginTop: Spacing.lg,
     marginBottom: Spacing.md,
   },
@@ -262,7 +262,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#4A5A2B",
+    backgroundColor: "#013220",
     paddingHorizontal: 10,
     paddingVertical: 12,
     borderRadius: 24,
@@ -289,7 +289,7 @@ const styles = StyleSheet.create({
     width: 42,
     height: 42,
     borderRadius: 21,
-    backgroundColor: "rgba(74, 90, 43, 0.12)",
+    backgroundColor: "rgba(1, 50, 32, 0.12)",
     justifyContent: "center",
     alignItems: "center",
     marginTop: 2,
@@ -297,7 +297,7 @@ const styles = StyleSheet.create({
   sessionAvatarText: {
     fontSize: 16,
     fontWeight: "700",
-    color: "#4A5A2B",
+    color: "#013220",
     fontFamily: "Nunito_700Bold",
   },
   sessionInfo: {

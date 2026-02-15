@@ -134,7 +134,7 @@ export default function AdminAddPractitionerScreen({
 
       {saved ? (
         <View style={styles.confirmationBanner}>
-          <Feather name="check-circle" size={18} color="#4A5A2B" />
+          <Feather name="check-circle" size={18} color="#013220" />
           <ThemedText style={styles.confirmationText}>Practitioner added successfully</ThemedText>
         </View>
       ) : null}
@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
   confirmationText: {
     fontSize: 14,
     fontFamily: "Nunito_700Bold",
-    color: "#4A5A2B",
+    color: "#013220",
   },
   saveButton: {
     backgroundColor: Colors.light.accent,
