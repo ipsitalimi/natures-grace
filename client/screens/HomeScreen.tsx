@@ -307,9 +307,9 @@ export default function HomeScreen() {
               onPress={() => navigation.navigate("WellnessTab")}
             />
             <ActionCard
-              icon={<Image source={journalIcon} style={styles.actionIconImage} resizeMode="contain" />}
-              label="Reflect & Journal"
-              onPress={() => navigation.navigate("MoodTab")}
+              icon={<Image source={storeIconImg} style={styles.actionIconImage} resizeMode="contain" />}
+              label="Nature's Grace Store"
+              onPress={() => navigation.navigate("StoreTab" as never)}
             />
             <ActionCard
               icon={<Image source={resourcesIconImg} style={styles.actionIconImage} resizeMode="contain" />}
@@ -319,9 +319,9 @@ export default function HomeScreen() {
           </View>
           <View style={styles.actionsRow}>
             <ActionCard
-              icon={<Image source={storeIconImg} style={styles.actionIconImage} resizeMode="contain" />}
-              label="Nature's Grace Store"
-              onPress={() => navigation.navigate("StoreTab" as never)}
+              icon={<Image source={journalIcon} style={styles.actionIconImage} resizeMode="contain" />}
+              label="Reflect & Journal"
+              onPress={() => navigation.navigate("MoodTab")}
             />
             <ActionCard
               icon={<Image source={buddyIcon} style={styles.actionIconImage} resizeMode="contain" />}
