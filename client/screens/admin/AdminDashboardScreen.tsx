@@ -3,6 +3,7 @@ import { View, ScrollView, StyleSheet, Pressable } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
+import type { AdminScreenName } from "./AdminLayout";
 import {
   adminSessions,
   adminActivities,
@@ -19,11 +20,6 @@ interface StatCardData {
   trendColor: string;
 }
 
-const quickActions = [
-  { label: "Add Practitioner", icon: "user-plus" as const },
-  { label: "Add Product", icon: "plus-circle" as const },
-  { label: "Create Event", icon: "calendar" as const },
-];
 
 const activityIcons: Record<AdminActivity["type"], keyof typeof Feather.glyphMap> = {
   booking: "calendar",
@@ -62,16 +58,21 @@ function getServiceChipColor(service: string) {
   return "#E67E22";
 }
 
-export default function AdminDashboardScreen() {
+interface AdminDashboardProps {
+  onNavigate?: (screen: AdminScreenName) => void;
+  onAddPractitioner?: () => void;
+}
+
+export default function AdminDashboardScreen({ onNavigate, onAddPractitioner }: AdminDashboardProps) {
   const { events, practitionerCategories, storeCategories, resources } = useDataContext();
   const practitionerCount = practitionerCategories.flatMap((c) => c.practitioners).length;
   const productCount = storeCategories.flatMap((c) => c.products).length;
 
-  const statCards: StatCardData[] = [
-    { label: "Events", value: events.length, icon: "calendar", trend: `${events.filter((e) => e.status === "Active").length} active`, trendColor: "#013220" },
-    { label: "Practitioners", value: practitionerCount, icon: "heart", trend: `${practitionerCategories.length} categories`, trendColor: "#013220" },
-    { label: "Products", value: productCount, icon: "shopping-bag", trend: `${storeCategories.length} categories`, trendColor: "#013220" },
-    { label: "Resources", value: resources.length, icon: "book", trend: "Articles, Audio, Practices", trendColor: "#013220" },
+  const statCards: (StatCardData & { screen: AdminScreenName })[] = [
+    { label: "Events", value: events.length, icon: "calendar", trend: `${events.filter((e) => e.status === "Active").length} active`, trendColor: "#013220", screen: "Community" },
+    { label: "Practitioners", value: practitionerCount, icon: "heart", trend: `${practitionerCategories.length} categories`, trendColor: "#013220", screen: "Practitioners" },
+    { label: "Products", value: productCount, icon: "shopping-bag", trend: `${storeCategories.length} categories`, trendColor: "#013220", screen: "Store" },
+    { label: "Resources", value: resources.length, icon: "book", trend: "Articles, Audio, Practices", trendColor: "#013220", screen: "Resources" },
   ];
 
   return (
@@ -85,18 +86,36 @@ export default function AdminDashboardScreen() {
       </View>
 
       <View style={styles.quickActionsRow}>
-        {quickActions.map((action) => (
-          <Pressable key={action.label} style={styles.quickActionBtn}>
-            <Feather name={action.icon} size={16} color="#FFFFFF" />
-            <ThemedText style={styles.quickActionText}>{action.label}</ThemedText>
-          </Pressable>
-        ))}
+        <Pressable
+          style={styles.quickActionBtn}
+          onPress={() => onAddPractitioner?.()}
+          testID="quick-action-add-practitioner"
+        >
+          <Feather name="user-plus" size={16} color="#FFFFFF" />
+          <ThemedText style={styles.quickActionText}>Add Practitioner</ThemedText>
+        </Pressable>
+        <Pressable
+          style={styles.quickActionBtn}
+          onPress={() => onNavigate?.("Store")}
+          testID="quick-action-add-product"
+        >
+          <Feather name="plus-circle" size={16} color="#FFFFFF" />
+          <ThemedText style={styles.quickActionText}>Add Product</ThemedText>
+        </Pressable>
+        <Pressable
+          style={styles.quickActionBtn}
+          onPress={() => onNavigate?.("Community")}
+          testID="quick-action-create-event"
+        >
+          <Feather name="calendar" size={16} color="#FFFFFF" />
+          <ThemedText style={styles.quickActionText}>Create Event</ThemedText>
+        </Pressable>
       </View>
 
       <ThemedText style={styles.sectionTitle}>Today's Overview</ThemedText>
       <View style={styles.statsGrid}>
         {statCards.map((card) => (
-          <View key={card.label} style={styles.statCard}>
+          <Pressable key={card.label} style={styles.statCard} onPress={() => onNavigate?.(card.screen)}>
             <View style={styles.statCardTop}>
               <View style={styles.statIconCircle}>
                 <Feather name={card.icon} size={20} color="#013220" />
@@ -105,7 +124,7 @@ export default function AdminDashboardScreen() {
             <ThemedText style={styles.statValue}>{card.value.toLocaleString()}</ThemedText>
             <ThemedText style={styles.statLabel}>{card.label}</ThemedText>
             <ThemedText style={styles.statTrend}>{card.trend}</ThemedText>
-          </View>
+          </Pressable>
         ))}
       </View>
 

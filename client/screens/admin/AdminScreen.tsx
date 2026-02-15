@@ -52,7 +52,12 @@ export default function AdminScreen() {
 
     switch (activeScreen) {
       case "Dashboard":
-        return <AdminDashboardScreen />;
+        return (
+          <AdminDashboardScreen
+            onNavigate={handleNavigate}
+            onAddPractitioner={() => setSubScreen({ type: "addPractitioner" })}
+          />
+        );
       case "Users":
         return (
           <AdminUsersScreen
