@@ -1,11 +1,19 @@
-import React from "react";
-import { View, StyleSheet, Pressable, ScrollView, Dimensions } from "react-native";
+import React, { useRef, useEffect } from "react";
+import {
+  View,
+  StyleSheet,
+  Pressable,
+  ScrollView,
+  Animated,
+  Dimensions,
+  TouchableWithoutFeedback,
+} from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 
-const SIDEBAR_WIDTH = 220;
+const DRAWER_WIDTH = 260;
 
 export type AdminScreenName =
   | "Dashboard"
@@ -16,19 +24,20 @@ export type AdminScreenName =
   | "Resources"
   | "Settings";
 
-interface SidebarItem {
+interface DrawerItem {
   name: AdminScreenName;
   icon: keyof typeof Feather.glyphMap;
+  label: string;
 }
 
-const sidebarItems: SidebarItem[] = [
-  { name: "Dashboard", icon: "grid" },
-  { name: "Users", icon: "users" },
-  { name: "Practitioners", icon: "heart" },
-  { name: "Store", icon: "shopping-bag" },
-  { name: "Community", icon: "message-circle" },
-  { name: "Resources", icon: "book-open" },
-  { name: "Settings", icon: "settings" },
+const drawerItems: DrawerItem[] = [
+  { name: "Dashboard", icon: "grid", label: "Dashboard" },
+  { name: "Users", icon: "users", label: "Users" },
+  { name: "Practitioners", icon: "heart", label: "Practitioners" },
+  { name: "Store", icon: "shopping-bag", label: "Store Management" },
+  { name: "Community", icon: "message-circle", label: "Community" },
+  { name: "Resources", icon: "book-open", label: "Resources" },
+  { name: "Settings", icon: "settings", label: "Settings" },
 ];
 
 interface AdminLayoutProps {
@@ -38,92 +47,157 @@ interface AdminLayoutProps {
   children: React.ReactNode;
 }
 
-export default function AdminLayout({ activeScreen, onNavigate, onBack, children }: AdminLayoutProps) {
+export default function AdminLayout({
+  activeScreen,
+  onNavigate,
+  onBack,
+  children,
+}: AdminLayoutProps) {
   const insets = useSafeAreaInsets();
-  const windowWidth = Dimensions.get("window").width;
-  const isNarrow = windowWidth < 700;
+  const [drawerOpen, setDrawerOpen] = React.useState(false);
+  const slideAnim = useRef(new Animated.Value(-DRAWER_WIDTH)).current;
+  const overlayAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (drawerOpen) {
+      Animated.parallel([
+        Animated.timing(slideAnim, {
+          toValue: 0,
+          duration: 250,
+          useNativeDriver: false,
+        }),
+        Animated.timing(overlayAnim, {
+          toValue: 1,
+          duration: 250,
+          useNativeDriver: false,
+        }),
+      ]).start();
+    } else {
+      Animated.parallel([
+        Animated.timing(slideAnim, {
+          toValue: -DRAWER_WIDTH,
+          duration: 200,
+          useNativeDriver: false,
+        }),
+        Animated.timing(overlayAnim, {
+          toValue: 0,
+          duration: 200,
+          useNativeDriver: false,
+        }),
+      ]).start();
+    }
+  }, [drawerOpen]);
+
+  const handleDrawerNavigate = (screen: AdminScreenName) => {
+    setDrawerOpen(false);
+    onNavigate(screen);
+  };
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
       <View style={styles.header}>
         <View style={styles.headerLeft}>
-          <Pressable style={styles.backButton} onPress={onBack} testID="button-admin-back">
-            <Feather name="arrow-left" size={20} color={Colors.light.cardBackground} />
+          <Pressable
+            style={styles.hamburgerBtn}
+            onPress={() => setDrawerOpen(true)}
+            testID="button-admin-hamburger"
+          >
+            <Feather name="menu" size={22} color={Colors.light.cardBackground} />
           </Pressable>
           <ThemedText style={styles.headerTitle}>Admin Panel</ThemedText>
         </View>
         <View style={styles.headerRight}>
           <Pressable style={styles.headerIconBtn} testID="button-admin-notifications">
-            <Feather name="bell" size={20} color={Colors.light.cardBackground} />
+            <View style={styles.bellContainer}>
+              <Feather name="bell" size={20} color={Colors.light.cardBackground} />
+              <View style={styles.notificationDot} />
+            </View>
           </Pressable>
           <View style={styles.avatarCircle}>
-            <Feather name="user" size={16} color={Colors.light.accent} />
+            <ThemedText style={styles.avatarText}>A</ThemedText>
           </View>
         </View>
       </View>
 
-      <View style={styles.body}>
-        {!isNarrow ? (
-          <View style={styles.sidebar}>
-            <ScrollView showsVerticalScrollIndicator={false}>
-              {sidebarItems.map((item) => {
-                const isActive = activeScreen === item.name;
-                return (
-                  <Pressable
-                    key={item.name}
-                    style={[styles.sidebarItem, isActive && styles.sidebarItemActive]}
-                    onPress={() => onNavigate(item.name)}
-                    testID={`sidebar-${item.name.toLowerCase()}`}
-                  >
-                    <Feather
-                      name={item.icon}
-                      size={18}
-                      color={isActive ? Colors.light.cardBackground : Colors.light.textSecondary}
-                    />
-                    <ThemedText
-                      style={[styles.sidebarLabel, isActive && styles.sidebarLabelActive]}
-                    >
-                      {item.name}
-                    </ThemedText>
-                  </Pressable>
-                );
-              })}
-            </ScrollView>
-          </View>
-        ) : null}
+      <View style={styles.body}>{children}</View>
 
-        <View style={styles.content}>
-          {isNarrow ? (
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              style={styles.tabBar}
-              contentContainerStyle={styles.tabBarContent}
-            >
-              {sidebarItems.map((item) => {
-                const isActive = activeScreen === item.name;
-                return (
-                  <Pressable
-                    key={item.name}
-                    style={[styles.tabItem, isActive && styles.tabItemActive]}
-                    onPress={() => onNavigate(item.name)}
-                  >
-                    <Feather
-                      name={item.icon}
-                      size={16}
-                      color={isActive ? Colors.light.cardBackground : Colors.light.textSecondary}
-                    />
-                    <ThemedText style={[styles.tabLabel, isActive && styles.tabLabelActive]}>
-                      {item.name}
-                    </ThemedText>
-                  </Pressable>
-                );
-              })}
-            </ScrollView>
-          ) : null}
-          {children}
+      {drawerOpen ? (
+        <TouchableWithoutFeedback onPress={() => setDrawerOpen(false)}>
+          <Animated.View
+            style={[
+              styles.overlay,
+              {
+                opacity: overlayAnim.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [0, 0.4],
+                }),
+                top: insets.top + 56,
+              },
+            ]}
+          />
+        </TouchableWithoutFeedback>
+      ) : null}
+
+      <Animated.View
+        style={[
+          styles.drawer,
+          {
+            left: slideAnim,
+            top: insets.top + 56,
+          },
+        ]}
+      >
+        <View style={styles.drawerHeader}>
+          <View style={styles.drawerAvatarLarge}>
+            <ThemedText style={styles.drawerAvatarText}>NG</ThemedText>
+          </View>
+          <View style={styles.drawerHeaderInfo}>
+            <ThemedText style={styles.drawerName}>Nature's Grace</ThemedText>
+            <ThemedText style={styles.drawerEmail}>Admin Panel</ThemedText>
+          </View>
         </View>
-      </View>
+
+        <View style={styles.drawerDivider} />
+
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.drawerItemsContainer}
+        >
+          {drawerItems.map((item) => {
+            const isActive = activeScreen === item.name;
+            return (
+              <Pressable
+                key={item.name}
+                style={[styles.drawerItem, isActive ? styles.drawerItemActive : null]}
+                onPress={() => handleDrawerNavigate(item.name)}
+                testID={`drawer-${item.name.toLowerCase()}`}
+              >
+                <Feather
+                  name={item.icon}
+                  size={18}
+                  color={isActive ? "#FFFFFF" : "rgba(255,255,255,0.7)"}
+                />
+                <ThemedText
+                  style={[styles.drawerLabel, isActive ? styles.drawerLabelActive : null]}
+                >
+                  {item.label}
+                </ThemedText>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
+
+        <View style={styles.drawerDivider} />
+
+        <Pressable
+          style={styles.drawerLogout}
+          onPress={onBack}
+          testID="button-admin-logout"
+        >
+          <Feather name="log-out" size={18} color="rgba(255,255,255,0.7)" />
+          <ThemedText style={styles.drawerLogoutText}>Logout</ThemedText>
+        </Pressable>
+      </Animated.View>
     </View>
   );
 }
@@ -137,17 +211,16 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: Colors.light.accent,
+    backgroundColor: "#4A5A2B",
     paddingHorizontal: Spacing.lg,
-    paddingVertical: Spacing.md,
     height: 56,
   },
   headerLeft: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
+    gap: 14,
   },
-  backButton: {
+  hamburgerBtn: {
     padding: 6,
   },
   headerTitle: {
@@ -159,85 +232,137 @@ const styles = StyleSheet.create({
   headerRight: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 14,
+    gap: 16,
   },
   headerIconBtn: {
     padding: 6,
   },
+  bellContainer: {
+    position: "relative",
+  },
+  notificationDot: {
+    position: "absolute",
+    top: -2,
+    right: -2,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: "#E67E22",
+  },
   avatarCircle: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: Colors.light.cardBackground,
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: "rgba(255,255,255,0.2)",
     justifyContent: "center",
     alignItems: "center",
   },
-  body: {
-    flex: 1,
-    flexDirection: "row",
-  },
-  sidebar: {
-    width: SIDEBAR_WIDTH,
-    backgroundColor: Colors.light.cardBackground,
-    paddingVertical: Spacing.lg,
-    borderRightWidth: 1,
-    borderRightColor: Colors.light.divider,
-  },
-  sidebarItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: Spacing.lg,
-    paddingVertical: 14,
-    gap: 12,
-    marginHorizontal: Spacing.sm,
-    borderRadius: BorderRadius.xs,
-  },
-  sidebarItemActive: {
-    backgroundColor: Colors.light.accent,
-  },
-  sidebarLabel: {
+  avatarText: {
     fontSize: 14,
-    fontWeight: "500",
-    color: Colors.light.text,
-    fontFamily: "Nunito_400Regular",
-  },
-  sidebarLabelActive: {
-    color: Colors.light.cardBackground,
-    fontWeight: "600",
+    fontWeight: "700",
+    color: "#FFFFFF",
     fontFamily: "Nunito_700Bold",
   },
-  content: {
+  body: {
     flex: 1,
   },
-  tabBar: {
-    backgroundColor: Colors.light.cardBackground,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.light.divider,
-    maxHeight: 48,
+  overlay: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: "#000000",
+    zIndex: 10,
   },
-  tabBarContent: {
-    paddingHorizontal: Spacing.sm,
-    gap: 4,
-    alignItems: "center",
+  drawer: {
+    position: "absolute",
+    bottom: 0,
+    width: DRAWER_WIDTH,
+    backgroundColor: "#4A5A2B",
+    zIndex: 20,
+    paddingBottom: 20,
   },
-  tabItem: {
+  drawerHeader: {
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    gap: 6,
-    borderRadius: BorderRadius.xs,
+    paddingHorizontal: 20,
+    paddingTop: 24,
+    paddingBottom: 16,
+    gap: 14,
   },
-  tabItemActive: {
-    backgroundColor: Colors.light.accent,
+  drawerAvatarLarge: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: "rgba(255,255,255,0.2)",
+    justifyContent: "center",
+    alignItems: "center",
   },
-  tabLabel: {
+  drawerAvatarText: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: "#FFFFFF",
+    fontFamily: "Nunito_700Bold",
+  },
+  drawerHeaderInfo: {
+    flex: 1,
+  },
+  drawerName: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: "#FFFFFF",
+    fontFamily: "Nunito_700Bold",
+  },
+  drawerEmail: {
     fontSize: 12,
-    fontWeight: "500",
-    color: Colors.light.text,
+    color: "rgba(255,255,255,0.6)",
+    fontFamily: "Nunito_400Regular",
+    marginTop: 2,
   },
-  tabLabelActive: {
-    color: Colors.light.cardBackground,
-    fontWeight: "600",
+  drawerDivider: {
+    height: 1,
+    backgroundColor: "rgba(255,255,255,0.12)",
+    marginHorizontal: 16,
+    marginVertical: 8,
+  },
+  drawerItemsContainer: {
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+  },
+  drawerItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 16,
+    paddingVertical: 13,
+    gap: 14,
+    borderRadius: 10,
+    marginBottom: 2,
+  },
+  drawerItemActive: {
+    backgroundColor: "rgba(255,255,255,0.15)",
+  },
+  drawerLabel: {
+    fontSize: 15,
+    fontWeight: "500",
+    color: "rgba(255,255,255,0.7)",
+    fontFamily: "Nunito_400Regular",
+  },
+  drawerLabelActive: {
+    color: "#FFFFFF",
+    fontWeight: "700",
+    fontFamily: "Nunito_700Bold",
+  },
+  drawerLogout: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 28,
+    paddingVertical: 14,
+    gap: 14,
+  },
+  drawerLogoutText: {
+    fontSize: 15,
+    fontWeight: "500",
+    color: "rgba(255,255,255,0.7)",
+    fontFamily: "Nunito_400Regular",
   },
 });
