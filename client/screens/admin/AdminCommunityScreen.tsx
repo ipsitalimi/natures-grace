@@ -1,14 +1,9 @@
-import React from "react";
-import { View, ScrollView, StyleSheet, Pressable } from "react-native";
+import React, { useState } from "react";
+import { View, ScrollView, StyleSheet, Pressable, TextInput, Modal } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-import {
-  adminEvents,
-  adminDiscussions,
-  type AdminEvent,
-  type AdminDiscussion,
-} from "@/data/adminMockData";
+import { useDataContext, CommunityEvent } from "@/context/DataContext";
 
 function getModeBadgeStyle(mode: string) {
   if (mode === "Online") {
@@ -17,7 +12,7 @@ function getModeBadgeStyle(mode: string) {
   return { backgroundColor: Colors.light.brownDark };
 }
 
-function getStatusBadgeStyle(status: AdminEvent["status"]) {
+function getStatusBadgeStyle(status: CommunityEvent["status"]) {
   switch (status) {
     case "Active":
       return { backgroundColor: "#4A5A2B" };
@@ -30,7 +25,7 @@ function getStatusBadgeStyle(status: AdminEvent["status"]) {
   }
 }
 
-function EventCard({ event }: { event: AdminEvent }) {
+function EventCard({ event, onDelete }: { event: CommunityEvent; onDelete: () => void }) {
   return (
     <View style={styles.card}>
       <View style={styles.cardHeader}>
@@ -45,41 +40,57 @@ function EventCard({ event }: { event: AdminEvent }) {
           <ThemedText style={styles.badgeText}>{event.mode}</ThemedText>
         </View>
         <ThemedText style={styles.cardPrice}>{event.price}</ThemedText>
+        <Pressable style={styles.deleteIconBtn} onPress={onDelete} testID={`button-delete-event-${event.id}`}>
+          <Feather name="trash-2" size={14} color="#8B3A3A" />
+        </Pressable>
       </View>
-    </View>
-  );
-}
-
-function DiscussionCard({ discussion }: { discussion: AdminDiscussion }) {
-  return (
-    <View style={styles.card}>
-      <View style={styles.cardHeader}>
-        <ThemedText style={styles.cardTitle} numberOfLines={1}>{discussion.title}</ThemedText>
-        {discussion.flagged ? (
-          <View style={styles.flaggedBadge}>
-            <ThemedText style={styles.flaggedBadgeText}>Flagged</ThemedText>
-          </View>
-        ) : null}
-      </View>
-      <ThemedText style={styles.cardMeta}>By {discussion.author}</ThemedText>
-      <View style={styles.cardRow}>
-        <ThemedText style={styles.cardMeta}>
-          {discussion.repliesCount} {discussion.repliesCount === 1 ? "reply" : "replies"}
-        </ThemedText>
-        <ThemedText style={styles.cardDate}>{discussion.date}</ThemedText>
-      </View>
-      <Pressable
-        style={styles.reviewButton}
-        testID={`button-review-discussion-${discussion.id}`}
-      >
-        <Feather name="eye" size={14} color={Colors.light.textSecondary} />
-        <ThemedText style={styles.reviewButtonText}>Review</ThemedText>
-      </Pressable>
     </View>
   );
 }
 
 export default function AdminCommunityScreen() {
+  const { events, addEvent, deleteEvent, discussions } = useDataContext();
+  const [showForm, setShowForm] = useState(false);
+  const [title, setTitle] = useState("");
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
+  const [mode, setMode] = useState("Online");
+  const [price, setPrice] = useState("");
+  const [description, setDescription] = useState("");
+  const [saved, setSaved] = useState(false);
+
+  const resetForm = () => {
+    setTitle("");
+    setDate("");
+    setTime("");
+    setMode("Online");
+    setPrice("");
+    setDescription("");
+  };
+
+  const handleCreateEvent = () => {
+    if (!title.trim()) return;
+    addEvent({
+      title: title.trim(),
+      description: description.trim() || `${title.trim()} - a community wellness event.`,
+      date: date.trim() || "TBD",
+      time: time.trim() || "TBD",
+      mode,
+      pricing: price.trim() ? [{ label: "Per Session", amount: price.trim() }] : [],
+      whatToExpect: ["A nurturing and supportive environment", "Expert guidance and facilitation"],
+      ctaText: "Join Event",
+      bottomNote: "",
+      status: "Active",
+      price: price.trim() ? `Rs. ${price.trim()}` : "Free",
+    });
+    setSaved(true);
+    setTimeout(() => {
+      setSaved(false);
+      setShowForm(false);
+      resetForm();
+    }, 1500);
+  };
+
   return (
     <ScrollView
       style={styles.container}
@@ -89,22 +100,129 @@ export default function AdminCommunityScreen() {
       <ThemedText style={styles.sectionTitle}>Community Management</ThemedText>
 
       <View style={styles.subHeaderRow}>
-        <ThemedText style={styles.subSectionTitle}>Events</ThemedText>
-        <Pressable style={styles.addButton} testID="button-create-event">
+        <ThemedText style={styles.subSectionTitle}>Events ({events.length})</ThemedText>
+        <Pressable style={styles.addButton} onPress={() => setShowForm(true)} testID="button-create-event">
           <Feather name="plus" size={16} color="#FFFFFF" />
           <ThemedText style={styles.addButtonText}>Create Event</ThemedText>
         </Pressable>
       </View>
 
-      {adminEvents.map((event) => (
-        <EventCard key={event.id} event={event} />
+      {events.map((event) => (
+        <EventCard key={event.id} event={event} onDelete={() => deleteEvent(event.id)} />
       ))}
 
       <ThemedText style={styles.subSectionTitle}>Discussion Moderation</ThemedText>
 
-      {adminDiscussions.map((discussion) => (
-        <DiscussionCard key={discussion.id} discussion={discussion} />
+      {discussions.map((discussion) => (
+        <View key={discussion.id} style={styles.card}>
+          <View style={styles.cardHeader}>
+            <ThemedText style={styles.cardTitle} numberOfLines={1}>{discussion.title}</ThemedText>
+          </View>
+          <ThemedText style={styles.cardMeta}>{discussion.date}</ThemedText>
+          <View style={styles.cardRow}>
+            <ThemedText style={styles.cardMeta}>
+              {discussion.replies.length} {discussion.replies.length === 1 ? "reply" : "replies"}
+            </ThemedText>
+          </View>
+        </View>
       ))}
+
+      <Modal visible={showForm} animationType="slide" transparent>
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <View style={styles.modalHeader}>
+              <ThemedText style={styles.modalTitle}>Create Event</ThemedText>
+              <Pressable onPress={() => { setShowForm(false); resetForm(); }} testID="button-close-event-form">
+                <Feather name="x" size={22} color={Colors.light.text} />
+              </Pressable>
+            </View>
+
+            <ScrollView showsVerticalScrollIndicator={false}>
+              <ThemedText style={styles.inputLabel}>Title *</ThemedText>
+              <TextInput
+                style={styles.input}
+                value={title}
+                onChangeText={setTitle}
+                placeholder="Event title"
+                placeholderTextColor={Colors.light.textSecondary}
+                testID="input-event-title"
+              />
+
+              <ThemedText style={styles.inputLabel}>Description</ThemedText>
+              <TextInput
+                style={[styles.input, styles.textArea]}
+                value={description}
+                onChangeText={setDescription}
+                placeholder="Event description"
+                placeholderTextColor={Colors.light.textSecondary}
+                multiline
+                numberOfLines={3}
+                testID="input-event-description"
+              />
+
+              <ThemedText style={styles.inputLabel}>Date</ThemedText>
+              <TextInput
+                style={styles.input}
+                value={date}
+                onChangeText={setDate}
+                placeholder="e.g., Every Saturday"
+                placeholderTextColor={Colors.light.textSecondary}
+                testID="input-event-date"
+              />
+
+              <ThemedText style={styles.inputLabel}>Time</ThemedText>
+              <TextInput
+                style={styles.input}
+                value={time}
+                onChangeText={setTime}
+                placeholder="e.g., 6:00 PM - 7:00 PM"
+                placeholderTextColor={Colors.light.textSecondary}
+                testID="input-event-time"
+              />
+
+              <ThemedText style={styles.inputLabel}>Mode</ThemedText>
+              <View style={styles.modeRow}>
+                <Pressable
+                  style={[styles.modeButton, mode === "Online" ? styles.modeButtonActive : null]}
+                  onPress={() => setMode("Online")}
+                  testID="button-mode-online"
+                >
+                  <ThemedText style={[styles.modeButtonText, mode === "Online" ? styles.modeButtonTextActive : null]}>Online</ThemedText>
+                </Pressable>
+                <Pressable
+                  style={[styles.modeButton, mode === "In Person" ? styles.modeButtonActive : null]}
+                  onPress={() => setMode("In Person")}
+                  testID="button-mode-inperson"
+                >
+                  <ThemedText style={[styles.modeButtonText, mode === "In Person" ? styles.modeButtonTextActive : null]}>In Person</ThemedText>
+                </Pressable>
+              </View>
+
+              <ThemedText style={styles.inputLabel}>Price (leave empty for Free)</ThemedText>
+              <TextInput
+                style={styles.input}
+                value={price}
+                onChangeText={setPrice}
+                placeholder="e.g., 199"
+                placeholderTextColor={Colors.light.textSecondary}
+                keyboardType="numeric"
+                testID="input-event-price"
+              />
+
+              <Pressable style={styles.saveButton} onPress={handleCreateEvent} testID="button-save-event">
+                <ThemedText style={styles.saveButtonText}>Create Event</ThemedText>
+              </Pressable>
+
+              {saved ? (
+                <View style={styles.confirmationBanner}>
+                  <Feather name="check-circle" size={16} color="#4A5A2B" />
+                  <ThemedText style={styles.confirmationText}>Event created successfully</ThemedText>
+                </View>
+              ) : null}
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
     </ScrollView>
   );
 }
@@ -192,6 +310,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontFamily: "Nunito_700Bold",
     color: Colors.light.text,
+    flex: 1,
   },
   badge: {
     paddingHorizontal: Spacing.sm,
@@ -204,33 +323,101 @@ const styles = StyleSheet.create({
     fontFamily: "Nunito_700Bold",
     color: "#FFFFFF",
   },
-  flaggedBadge: {
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: Spacing.xs,
-    borderRadius: BorderRadius.xs,
-    backgroundColor: "#D4850F",
+  deleteIconBtn: {
+    padding: Spacing.xs,
   },
-  flaggedBadgeText: {
-    fontSize: 11,
-    fontWeight: "700",
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.5)",
+    justifyContent: "flex-end",
+  },
+  modalContent: {
+    backgroundColor: Colors.light.backgroundRoot,
+    borderTopLeftRadius: BorderRadius.lg,
+    borderTopRightRadius: BorderRadius.lg,
+    padding: Spacing.lg,
+    maxHeight: "85%",
+  },
+  modalHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: Spacing.lg,
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.text,
+  },
+  inputLabel: {
+    fontSize: 13,
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.text,
+    marginBottom: Spacing.xs,
+  },
+  input: {
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: BorderRadius.xs,
+    padding: Spacing.md,
+    fontSize: 14,
+    fontFamily: "Nunito_400Regular",
+    color: Colors.light.text,
+    marginBottom: Spacing.md,
+    borderWidth: 1,
+    borderColor: Colors.light.divider,
+  },
+  textArea: {
+    minHeight: 80,
+    textAlignVertical: "top",
+  },
+  modeRow: {
+    flexDirection: "row",
+    gap: Spacing.sm,
+    marginBottom: Spacing.md,
+  },
+  modeButton: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: Colors.light.accent,
+    borderRadius: BorderRadius.sm,
+    paddingVertical: Spacing.sm,
+    alignItems: "center",
+  },
+  modeButtonActive: {
+    backgroundColor: Colors.light.accent,
+  },
+  modeButtonText: {
+    fontSize: 14,
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.accent,
+  },
+  modeButtonTextActive: {
+    color: "#FFFFFF",
+  },
+  saveButton: {
+    backgroundColor: Colors.light.button,
+    borderRadius: BorderRadius.sm,
+    paddingVertical: Spacing.md,
+    alignItems: "center",
+    marginTop: Spacing.sm,
+  },
+  saveButtonText: {
+    fontSize: 15,
     fontFamily: "Nunito_700Bold",
     color: "#FFFFFF",
   },
-  reviewButton: {
+  confirmationBanner: {
     flexDirection: "row",
     alignItems: "center",
-    borderWidth: 1,
-    borderColor: Colors.light.textSecondary,
+    backgroundColor: "rgba(74, 90, 43, 0.15)",
     borderRadius: BorderRadius.xs,
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: Spacing.xs,
-    alignSelf: "flex-start",
-    gap: Spacing.xs,
-    marginTop: Spacing.sm,
+    padding: Spacing.md,
+    marginTop: Spacing.md,
+    gap: Spacing.sm,
   },
-  reviewButtonText: {
-    fontSize: 12,
+  confirmationText: {
+    fontSize: 13,
     fontFamily: "Nunito_400Regular",
-    color: Colors.light.textSecondary,
+    color: "#4A5A2B",
   },
 });

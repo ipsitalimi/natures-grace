@@ -3,24 +3,41 @@ import { View, ScrollView, StyleSheet, TextInput, Pressable } from "react-native
 import { Feather } from "@expo/vector-icons";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
+import { useDataContext } from "@/context/DataContext";
 
 export default function AdminAddPractitionerScreen({
   onBack,
 }: {
   onBack: () => void;
 }) {
+  const { addPractitioner } = useDataContext();
   const [name, setName] = useState("");
   const [category, setCategory] = useState("");
   const [experience, setExperience] = useState("");
   const [certifications, setCertifications] = useState("");
   const [price, setPrice] = useState("");
+  const [bio, setBio] = useState("");
   const [saved, setSaved] = useState(false);
 
   const handleSave = () => {
+    if (!name.trim() || !category.trim()) return;
+    addPractitioner({
+      name: name.trim(),
+      category: category.trim(),
+      bio: bio.trim() || `${name.trim()} is a dedicated wellness practitioner specializing in ${category.trim()}.`,
+      experience: experience.trim() || "1+ years",
+      certifications: certifications
+        .split(",")
+        .map((c) => c.trim())
+        .filter(Boolean),
+      rating: 5.0,
+      pricePerSession: parseInt(price, 10) || 1000,
+    });
     setSaved(true);
     setTimeout(() => {
       setSaved(false);
-    }, 2000);
+      onBack();
+    }, 1500);
   };
 
   return (
@@ -41,7 +58,7 @@ export default function AdminAddPractitionerScreen({
       </View>
 
       <View style={styles.formGroup}>
-        <ThemedText style={styles.label}>Name</ThemedText>
+        <ThemedText style={styles.label}>Name *</ThemedText>
         <TextInput
           style={styles.input}
           value={name}
@@ -53,7 +70,7 @@ export default function AdminAddPractitionerScreen({
       </View>
 
       <View style={styles.formGroup}>
-        <ThemedText style={styles.label}>Category</ThemedText>
+        <ThemedText style={styles.label}>Category *</ThemedText>
         <TextInput
           style={styles.input}
           value={category}
@@ -61,6 +78,20 @@ export default function AdminAddPractitionerScreen({
           placeholder="e.g., Healings, Counseling..."
           placeholderTextColor={Colors.light.textSecondary}
           testID="input-category"
+        />
+      </View>
+
+      <View style={styles.formGroup}>
+        <ThemedText style={styles.label}>Bio</ThemedText>
+        <TextInput
+          style={[styles.input, styles.textArea]}
+          value={bio}
+          onChangeText={setBio}
+          placeholder="Short bio about the practitioner"
+          placeholderTextColor={Colors.light.textSecondary}
+          multiline
+          numberOfLines={3}
+          testID="input-bio"
         />
       </View>
 
@@ -89,7 +120,7 @@ export default function AdminAddPractitionerScreen({
       </View>
 
       <View style={styles.formGroup}>
-        <ThemedText style={styles.label}>Price</ThemedText>
+        <ThemedText style={styles.label}>Price per session</ThemedText>
         <TextInput
           style={styles.input}
           value={price}
@@ -101,18 +132,10 @@ export default function AdminAddPractitionerScreen({
         />
       </View>
 
-      <View style={styles.formGroup}>
-        <ThemedText style={styles.label}>Profile Photo</ThemedText>
-        <Pressable style={styles.photoUpload} testID="button-upload-photo">
-          <Feather name="camera" size={28} color={Colors.light.textSecondary} />
-          <ThemedText style={styles.photoUploadText}>Upload Photo</ThemedText>
-        </Pressable>
-      </View>
-
       {saved ? (
         <View style={styles.confirmationBanner}>
           <Feather name="check-circle" size={18} color="#4A5A2B" />
-          <ThemedText style={styles.confirmationText}>Practitioner saved</ThemedText>
+          <ThemedText style={styles.confirmationText}>Practitioner added successfully</ThemedText>
         </View>
       ) : null}
 
@@ -169,21 +192,9 @@ const styles = StyleSheet.create({
     fontFamily: "Nunito_400Regular",
     color: Colors.light.text,
   },
-  photoUpload: {
-    backgroundColor: Colors.light.cardBackground,
-    borderRadius: BorderRadius.xs,
-    borderWidth: 1,
-    borderColor: Colors.light.divider,
-    borderStyle: "dashed",
-    padding: Spacing.xl,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: Spacing.sm,
-  },
-  photoUploadText: {
-    fontSize: 14,
-    fontFamily: "Nunito_400Regular",
-    color: Colors.light.textSecondary,
+  textArea: {
+    minHeight: 80,
+    textAlignVertical: "top",
   },
   confirmationBanner: {
     flexDirection: "row",

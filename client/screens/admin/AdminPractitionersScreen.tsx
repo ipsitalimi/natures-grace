@@ -3,11 +3,16 @@ import { View, ScrollView, StyleSheet, Pressable } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-import { adminPractitioners, type AdminPractitioner } from "@/data/adminMockData";
+import { useDataContext } from "@/context/DataContext";
+import { Practitioner } from "@/data/practitioners";
 
-function PractitionerCard({ practitioner }: { practitioner: AdminPractitioner }) {
-  const [enabled, setEnabled] = useState(practitioner.enabled);
-
+function PractitionerCard({
+  practitioner,
+  onDelete,
+}: {
+  practitioner: Practitioner;
+  onDelete: () => void;
+}) {
   return (
     <View style={styles.card}>
       <View style={styles.cardLeft}>
@@ -18,7 +23,7 @@ function PractitionerCard({ practitioner }: { practitioner: AdminPractitioner })
           <ThemedText style={styles.practitionerName}>{practitioner.name}</ThemedText>
           <ThemedText style={styles.practitionerCategory}>{practitioner.category}</ThemedText>
           <ThemedText style={styles.practitionerExperience}>{practitioner.experience}</ThemedText>
-          <ThemedText style={styles.practitionerPrice}>Rs. {practitioner.price}/-</ThemedText>
+          <ThemedText style={styles.practitionerPrice}>Rs. {practitioner.pricePerSession}/-</ThemedText>
         </View>
       </View>
       <View style={styles.cardRight}>
@@ -27,25 +32,11 @@ function PractitionerCard({ practitioner }: { practitioner: AdminPractitioner })
           <ThemedText style={styles.ratingText}>{practitioner.rating}</ThemedText>
         </View>
         <Pressable
-          style={styles.editButton}
-          testID={`button-edit-practitioner-${practitioner.id}`}
+          style={styles.deleteButton}
+          onPress={onDelete}
+          testID={`button-delete-practitioner-${practitioner.id}`}
         >
-          <Feather name="edit-2" size={16} color={Colors.light.textSecondary} />
-        </Pressable>
-        <Pressable
-          style={[
-            styles.toggle,
-            enabled ? styles.toggleEnabled : styles.toggleDisabled,
-          ]}
-          onPress={() => setEnabled(!enabled)}
-          testID={`button-toggle-practitioner-${practitioner.id}`}
-        >
-          <View
-            style={[
-              styles.toggleThumb,
-              enabled ? styles.toggleThumbEnabled : styles.toggleThumbDisabled,
-            ]}
-          />
+          <Feather name="trash-2" size={16} color="#8B3A3A" />
         </Pressable>
       </View>
     </View>
@@ -57,6 +48,9 @@ export default function AdminPractitionersScreen({
 }: {
   onAddPractitioner: () => void;
 }) {
+  const { practitionerCategories, deletePractitioner } = useDataContext();
+  const allPractitioners = practitionerCategories.flatMap((c) => c.practitioners);
+
   return (
     <ScrollView
       style={styles.container}
@@ -64,7 +58,7 @@ export default function AdminPractitionersScreen({
       showsVerticalScrollIndicator={false}
     >
       <View style={styles.headerRow}>
-        <ThemedText style={styles.sectionTitle}>Practitioners</ThemedText>
+        <ThemedText style={styles.sectionTitle}>Practitioners ({allPractitioners.length})</ThemedText>
         <Pressable
           style={styles.addButton}
           onPress={onAddPractitioner}
@@ -75,8 +69,12 @@ export default function AdminPractitionersScreen({
         </Pressable>
       </View>
 
-      {adminPractitioners.map((practitioner) => (
-        <PractitionerCard key={practitioner.id} practitioner={practitioner} />
+      {allPractitioners.map((practitioner) => (
+        <PractitionerCard
+          key={practitioner.id}
+          practitioner={practitioner}
+          onDelete={() => deletePractitioner(practitioner.id)}
+        />
       ))}
     </ScrollView>
   );
@@ -178,32 +176,7 @@ const styles = StyleSheet.create({
     fontFamily: "Nunito_700Bold",
     color: Colors.light.text,
   },
-  editButton: {
+  deleteButton: {
     padding: Spacing.xs,
-  },
-  toggle: {
-    width: 44,
-    height: 24,
-    borderRadius: 12,
-    justifyContent: "center",
-    paddingHorizontal: 2,
-  },
-  toggleEnabled: {
-    backgroundColor: "#4A5A2B",
-  },
-  toggleDisabled: {
-    backgroundColor: "#AAB494",
-  },
-  toggleThumb: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: "#FFFFFF",
-  },
-  toggleThumbEnabled: {
-    alignSelf: "flex-end",
-  },
-  toggleThumbDisabled: {
-    alignSelf: "flex-start",
   },
 });

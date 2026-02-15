@@ -3,7 +3,8 @@ import { View, ScrollView, StyleSheet, Pressable, TextInput } from "react-native
 import { Feather } from "@expo/vector-icons";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-import { adminResources, type AdminResource } from "@/data/adminMockData";
+import { useDataContext } from "@/context/DataContext";
+import { ResourceItem } from "@/data/mockResources";
 
 type ResourceType = "Article" | "Practice" | "Audio Session";
 
@@ -13,12 +14,31 @@ const typeIcons: Record<ResourceType, keyof typeof Feather.glyphMap> = {
   "Audio Session": "headphones",
 };
 
-function getTypeBadgeColor(type: ResourceType) {
+function sectionFromType(type: ResourceType): string {
   switch (type) {
+    case "Article": return "Articles";
+    case "Audio Session": return "Audio Sessions";
+    case "Practice": return "Practices";
+  }
+}
+
+function actionFromType(type: ResourceType): string {
+  switch (type) {
+    case "Article": return "Open";
+    case "Audio Session": return "Play";
+    case "Practice": return "Start";
+  }
+}
+
+function getTypeBadgeColor(type: string) {
+  switch (type) {
+    case "Articles":
     case "Article":
       return Colors.light.accent;
+    case "Audio Sessions":
     case "Audio Session":
       return Colors.light.brownDark;
+    case "Practices":
     case "Practice":
       return "#4A5A2B";
     default:
@@ -26,38 +46,39 @@ function getTypeBadgeColor(type: ResourceType) {
   }
 }
 
-function ResourceRow({ resource }: { resource: AdminResource }) {
+function ResourceRow({ resource, onDelete }: { resource: ResourceItem; onDelete: () => void }) {
+  const displayType = resource.section;
   return (
     <View style={styles.resourceCard}>
       <View style={styles.resourceInfo}>
         <ThemedText style={styles.resourceTitle} numberOfLines={1}>{resource.title}</ThemedText>
         <View style={styles.resourceMeta}>
-          <View style={[styles.typeBadge, { backgroundColor: getTypeBadgeColor(resource.type) }]}>
-            <ThemedText style={styles.typeBadgeText}>{resource.type}</ThemedText>
+          <View style={[styles.typeBadge, { backgroundColor: getTypeBadgeColor(displayType) }]}>
+            <ThemedText style={styles.typeBadgeText}>{displayType}</ThemedText>
           </View>
           {resource.duration ? (
             <ThemedText style={styles.resourceDuration}>{resource.duration}</ThemedText>
           ) : null}
-          <ThemedText style={styles.resourceDate}>{resource.date}</ThemedText>
         </View>
       </View>
-      <Pressable style={styles.editIconButton} testID={`button-edit-resource-${resource.id}`}>
-        <Feather name="edit-2" size={16} color={Colors.light.textSecondary} />
+      <Pressable style={styles.deleteIconButton} onPress={onDelete} testID={`button-delete-resource-${resource.id}`}>
+        <Feather name="trash-2" size={16} color="#8B3A3A" />
       </Pressable>
     </View>
   );
 }
 
 export default function AdminResourcesScreen() {
+  const { resources, addResource, deleteResource } = useDataContext();
   const [selectedType, setSelectedType] = useState<ResourceType | null>(null);
   const [formTitle, setFormTitle] = useState("");
   const [formDuration, setFormDuration] = useState("");
   const [formContent, setFormContent] = useState("");
   const [saved, setSaved] = useState(false);
 
-  const articles = adminResources.filter((r) => r.type === "Article");
-  const audioSessions = adminResources.filter((r) => r.type === "Audio Session");
-  const practices = adminResources.filter((r) => r.type === "Practice");
+  const articles = resources.filter((r) => r.section === "Articles");
+  const audioSessions = resources.filter((r) => r.section === "Audio Sessions");
+  const practices = resources.filter((r) => r.section === "Practices");
 
   const handleTypeSelect = (type: ResourceType) => {
     setSelectedType(type);
@@ -68,8 +89,23 @@ export default function AdminResourcesScreen() {
   };
 
   const handleSave = () => {
+    if (!formTitle.trim() || !selectedType) return;
+    addResource({
+      title: formTitle.trim(),
+      description: formContent.trim().substring(0, 100) || `${formTitle.trim()} - a wellness resource.`,
+      section: sectionFromType(selectedType),
+      actionLabel: actionFromType(selectedType),
+      duration: selectedType === "Audio Session" ? (formDuration.trim() || "5 min") : undefined,
+      body: formContent.trim() || `${formTitle.trim()} content will be available soon.`,
+    });
     setSaved(true);
-    setTimeout(() => setSaved(false), 2000);
+    setTimeout(() => {
+      setSaved(false);
+      setSelectedType(null);
+      setFormTitle("");
+      setFormDuration("");
+      setFormContent("");
+    }, 1500);
   };
 
   return (
@@ -78,7 +114,7 @@ export default function AdminResourcesScreen() {
       contentContainerStyle={styles.contentContainer}
       showsVerticalScrollIndicator={false}
     >
-      <ThemedText style={styles.sectionTitle}>Resources Management</ThemedText>
+      <ThemedText style={styles.sectionTitle}>Resources ({resources.length})</ThemedText>
 
       <View style={styles.actionButtonsRow}>
         <Pressable
@@ -108,31 +144,16 @@ export default function AdminResourcesScreen() {
         >
           <Feather name="headphones" size={16} color={selectedType === "Audio Session" ? "#FFFFFF" : Colors.light.accent} />
           <ThemedText style={[styles.actionButtonText, selectedType === "Audio Session" ? styles.actionButtonTextActive : null]}>
-            Add Audio Session
+            Add Audio
           </ThemedText>
         </Pressable>
       </View>
 
-      <ThemedText style={styles.subSectionTitle}>Articles</ThemedText>
-      {articles.map((resource) => (
-        <ResourceRow key={resource.id} resource={resource} />
-      ))}
-
-      <ThemedText style={styles.subSectionTitle}>Audio Sessions</ThemedText>
-      {audioSessions.map((resource) => (
-        <ResourceRow key={resource.id} resource={resource} />
-      ))}
-
-      <ThemedText style={styles.subSectionTitle}>Practices</ThemedText>
-      {practices.map((resource) => (
-        <ResourceRow key={resource.id} resource={resource} />
-      ))}
-
       {selectedType ? (
         <>
-          <ThemedText style={styles.subSectionTitle}>Add Resource</ThemedText>
+          <ThemedText style={styles.subSectionTitle}>New {selectedType}</ThemedText>
           <View style={styles.formCard}>
-            <ThemedText style={styles.inputLabel}>Title</ThemedText>
+            <ThemedText style={styles.inputLabel}>Title *</ThemedText>
             <TextInput
               style={styles.input}
               value={formTitle}
@@ -187,6 +208,21 @@ export default function AdminResourcesScreen() {
           </View>
         </>
       ) : null}
+
+      <ThemedText style={styles.subSectionTitle}>Articles ({articles.length})</ThemedText>
+      {articles.map((resource) => (
+        <ResourceRow key={resource.id} resource={resource} onDelete={() => deleteResource(resource.id)} />
+      ))}
+
+      <ThemedText style={styles.subSectionTitle}>Audio Sessions ({audioSessions.length})</ThemedText>
+      {audioSessions.map((resource) => (
+        <ResourceRow key={resource.id} resource={resource} onDelete={() => deleteResource(resource.id)} />
+      ))}
+
+      <ThemedText style={styles.subSectionTitle}>Practices ({practices.length})</ThemedText>
+      {practices.map((resource) => (
+        <ResourceRow key={resource.id} resource={resource} onDelete={() => deleteResource(resource.id)} />
+      ))}
     </ScrollView>
   );
 }
@@ -278,12 +314,7 @@ const styles = StyleSheet.create({
     fontFamily: "Nunito_400Regular",
     color: Colors.light.textSecondary,
   },
-  resourceDate: {
-    fontSize: 12,
-    fontFamily: "Nunito_400Regular",
-    color: Colors.light.textSecondary,
-  },
-  editIconButton: {
+  deleteIconButton: {
     padding: Spacing.sm,
   },
   formCard: {

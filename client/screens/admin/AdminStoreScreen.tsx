@@ -1,11 +1,12 @@
 import React, { useState } from "react";
-import { View, ScrollView, StyleSheet, Pressable, TextInput } from "react-native";
+import { View, ScrollView, StyleSheet, Pressable, TextInput, Modal } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-import { adminProducts, type AdminProduct } from "@/data/adminMockData";
+import { useDataContext } from "@/context/DataContext";
+import { StoreProduct } from "@/data/storeProducts";
 
-function ProductCard({ product, onEdit }: { product: AdminProduct; onEdit: () => void }) {
+function ProductCard({ product, onEdit, onDelete }: { product: StoreProduct; onEdit: () => void; onDelete: () => void }) {
   return (
     <View style={styles.productCard}>
       <View style={styles.imagePlaceholder}>
@@ -15,35 +16,87 @@ function ProductCard({ product, onEdit }: { product: AdminProduct; onEdit: () =>
       <ThemedText style={styles.productCategory}>{product.category}</ThemedText>
       <ThemedText style={styles.productPrice}>${product.price.toFixed(2)}</ThemedText>
       <ThemedText style={styles.productDescription} numberOfLines={2}>{product.description}</ThemedText>
-      <Pressable
-        style={styles.editCardButton}
-        onPress={onEdit}
-        testID={`button-edit-product-${product.id}`}
-      >
-        <Feather name="edit-2" size={14} color={Colors.light.textSecondary} />
-        <ThemedText style={styles.editCardButtonText}>Edit</ThemedText>
-      </Pressable>
+      <View style={styles.cardActions}>
+        <Pressable
+          style={styles.editCardButton}
+          onPress={onEdit}
+          testID={`button-edit-product-${product.id}`}
+        >
+          <Feather name="edit-2" size={14} color={Colors.light.textSecondary} />
+          <ThemedText style={styles.editCardButtonText}>Edit</ThemedText>
+        </Pressable>
+        <Pressable
+          style={styles.deleteCardButton}
+          onPress={onDelete}
+          testID={`button-delete-product-${product.id}`}
+        >
+          <Feather name="trash-2" size={14} color="#8B3A3A" />
+        </Pressable>
+      </View>
     </View>
   );
 }
 
 export default function AdminStoreScreen() {
+  const { storeCategories, addProduct, updateProduct, deleteProduct } = useDataContext();
+  const allProducts = storeCategories.flatMap((c) => c.products);
+
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [editingProduct, setEditingProduct] = useState<StoreProduct | null>(null);
+
   const [editName, setEditName] = useState("");
   const [editDescription, setEditDescription] = useState("");
   const [editPrice, setEditPrice] = useState("");
   const [editCategory, setEditCategory] = useState("");
   const [saved, setSaved] = useState(false);
 
-  const handleSave = () => {
-    setSaved(true);
-    setTimeout(() => setSaved(false), 2000);
+  const resetForm = () => {
+    setEditName("");
+    setEditDescription("");
+    setEditPrice("");
+    setEditCategory("");
+    setEditingProduct(null);
   };
 
-  const handleEditProduct = (product: AdminProduct) => {
+  const handleEditProduct = (product: StoreProduct) => {
+    setEditingProduct(product);
     setEditName(product.name);
     setEditDescription(product.description);
     setEditPrice(product.price.toString());
     setEditCategory(product.category);
+    setShowAddForm(true);
+  };
+
+  const handleAddNew = () => {
+    resetForm();
+    setShowAddForm(true);
+  };
+
+  const handleSave = () => {
+    if (!editName.trim()) return;
+
+    if (editingProduct) {
+      updateProduct(editingProduct.id, {
+        name: editName.trim(),
+        description: editDescription.trim(),
+        price: parseFloat(editPrice) || 0,
+        category: editCategory.trim() || editingProduct.category,
+      });
+    } else {
+      addProduct({
+        name: editName.trim(),
+        description: editDescription.trim() || "A wellness product from Nature's Grace.",
+        price: parseFloat(editPrice) || 0,
+        category: editCategory.trim() || "General",
+      });
+    }
+
+    setSaved(true);
+    setTimeout(() => {
+      setSaved(false);
+      setShowAddForm(false);
+      resetForm();
+    }, 1500);
   };
 
   return (
@@ -53,84 +106,98 @@ export default function AdminStoreScreen() {
       showsVerticalScrollIndicator={false}
     >
       <View style={styles.headerRow}>
-        <ThemedText style={styles.sectionTitle}>Store Management</ThemedText>
-        <Pressable style={styles.addButton} testID="button-add-product">
+        <ThemedText style={styles.sectionTitle}>Store ({allProducts.length})</ThemedText>
+        <Pressable style={styles.addButton} onPress={handleAddNew} testID="button-add-product">
           <Feather name="plus" size={16} color="#FFFFFF" />
           <ThemedText style={styles.addButtonText}>Add Product</ThemedText>
         </Pressable>
       </View>
 
       <View style={styles.productGrid}>
-        {adminProducts.map((product) => (
+        {allProducts.map((product) => (
           <ProductCard
             key={product.id}
             product={product}
             onEdit={() => handleEditProduct(product)}
+            onDelete={() => deleteProduct(product.id)}
           />
         ))}
       </View>
 
-      <ThemedText style={styles.subSectionTitle}>Edit Product</ThemedText>
-      <View style={styles.formCard}>
-        <View style={styles.formImagePlaceholder}>
-          <Feather name="image" size={32} color={Colors.light.textSecondary} />
-          <ThemedText style={styles.formImageText}>Product Image</ThemedText>
-        </View>
+      <Modal visible={showAddForm} animationType="slide" transparent>
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <View style={styles.modalHeader}>
+              <ThemedText style={styles.modalTitle}>
+                {editingProduct ? "Edit Product" : "Add Product"}
+              </ThemedText>
+              <Pressable onPress={() => { setShowAddForm(false); resetForm(); }} testID="button-close-product-form">
+                <Feather name="x" size={22} color={Colors.light.text} />
+              </Pressable>
+            </View>
 
-        <ThemedText style={styles.inputLabel}>Name</ThemedText>
-        <TextInput
-          style={styles.input}
-          value={editName}
-          onChangeText={setEditName}
-          placeholder="Product name"
-          placeholderTextColor={Colors.light.textSecondary}
-          testID="input-product-name"
-        />
+            <ScrollView showsVerticalScrollIndicator={false}>
+              <ThemedText style={styles.inputLabel}>Name *</ThemedText>
+              <TextInput
+                style={styles.input}
+                value={editName}
+                onChangeText={setEditName}
+                placeholder="Product name"
+                placeholderTextColor={Colors.light.textSecondary}
+                testID="input-product-name"
+              />
 
-        <ThemedText style={styles.inputLabel}>Description</ThemedText>
-        <TextInput
-          style={[styles.input, styles.textArea]}
-          value={editDescription}
-          onChangeText={setEditDescription}
-          placeholder="Product description"
-          placeholderTextColor={Colors.light.textSecondary}
-          multiline
-          numberOfLines={3}
-          testID="input-product-description"
-        />
+              <ThemedText style={styles.inputLabel}>Description</ThemedText>
+              <TextInput
+                style={[styles.input, styles.textArea]}
+                value={editDescription}
+                onChangeText={setEditDescription}
+                placeholder="Product description"
+                placeholderTextColor={Colors.light.textSecondary}
+                multiline
+                numberOfLines={3}
+                testID="input-product-description"
+              />
 
-        <ThemedText style={styles.inputLabel}>Price</ThemedText>
-        <TextInput
-          style={styles.input}
-          value={editPrice}
-          onChangeText={setEditPrice}
-          placeholder="0.00"
-          placeholderTextColor={Colors.light.textSecondary}
-          keyboardType="numeric"
-          testID="input-product-price"
-        />
+              <ThemedText style={styles.inputLabel}>Price</ThemedText>
+              <TextInput
+                style={styles.input}
+                value={editPrice}
+                onChangeText={setEditPrice}
+                placeholder="0.00"
+                placeholderTextColor={Colors.light.textSecondary}
+                keyboardType="numeric"
+                testID="input-product-price"
+              />
 
-        <ThemedText style={styles.inputLabel}>Category</ThemedText>
-        <TextInput
-          style={styles.input}
-          value={editCategory}
-          onChangeText={setEditCategory}
-          placeholder="Select category"
-          placeholderTextColor={Colors.light.textSecondary}
-          testID="input-product-category"
-        />
+              <ThemedText style={styles.inputLabel}>Category</ThemedText>
+              <TextInput
+                style={styles.input}
+                value={editCategory}
+                onChangeText={setEditCategory}
+                placeholder="e.g., Mindful Radiance"
+                placeholderTextColor={Colors.light.textSecondary}
+                testID="input-product-category"
+              />
 
-        <Pressable style={styles.saveButton} onPress={handleSave} testID="button-save-product">
-          <ThemedText style={styles.saveButtonText}>Save Changes</ThemedText>
-        </Pressable>
+              <Pressable style={styles.saveButton} onPress={handleSave} testID="button-save-product">
+                <ThemedText style={styles.saveButtonText}>
+                  {editingProduct ? "Save Changes" : "Add Product"}
+                </ThemedText>
+              </Pressable>
 
-        {saved ? (
-          <View style={styles.confirmationBanner}>
-            <Feather name="check-circle" size={16} color="#4A5A2B" />
-            <ThemedText style={styles.confirmationText}>Changes saved successfully</ThemedText>
+              {saved ? (
+                <View style={styles.confirmationBanner}>
+                  <Feather name="check-circle" size={16} color="#4A5A2B" />
+                  <ThemedText style={styles.confirmationText}>
+                    {editingProduct ? "Product updated successfully" : "Product added successfully"}
+                  </ThemedText>
+                </View>
+              ) : null}
+            </ScrollView>
           </View>
-        ) : null}
-      </View>
+        </View>
+      </Modal>
     </ScrollView>
   );
 }
@@ -154,14 +221,6 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontFamily: "Nunito_700Bold",
     color: Colors.light.text,
-  },
-  subSectionTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    fontFamily: "Nunito_700Bold",
-    color: Colors.light.accent,
-    marginTop: Spacing.xl,
-    marginBottom: Spacing.md,
   },
   addButton: {
     flexDirection: "row",
@@ -224,6 +283,11 @@ const styles = StyleSheet.create({
     color: Colors.light.textSecondary,
     marginBottom: Spacing.sm,
   },
+  cardActions: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
   editCardButton: {
     flexDirection: "row",
     alignItems: "center",
@@ -232,7 +296,6 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.xs,
     paddingHorizontal: Spacing.sm,
     paddingVertical: Spacing.xs,
-    alignSelf: "flex-start",
     gap: Spacing.xs,
   },
   editCardButtonText: {
@@ -240,26 +303,31 @@ const styles = StyleSheet.create({
     fontFamily: "Nunito_400Regular",
     color: Colors.light.textSecondary,
   },
-  formCard: {
-    backgroundColor: Colors.light.cardBackground,
-    borderRadius: BorderRadius.sm,
-    padding: Spacing.lg,
+  deleteCardButton: {
+    padding: Spacing.xs,
   },
-  formImagePlaceholder: {
-    height: 120,
-    borderRadius: BorderRadius.xs,
-    borderWidth: 1,
-    borderStyle: "dashed",
-    borderColor: Colors.light.textSecondary,
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.5)",
+    justifyContent: "flex-end",
+  },
+  modalContent: {
+    backgroundColor: Colors.light.backgroundRoot,
+    borderTopLeftRadius: BorderRadius.lg,
+    borderTopRightRadius: BorderRadius.lg,
+    padding: Spacing.lg,
+    maxHeight: "85%",
+  },
+  modalHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
     alignItems: "center",
-    justifyContent: "center",
     marginBottom: Spacing.lg,
   },
-  formImageText: {
-    fontSize: 12,
-    fontFamily: "Nunito_400Regular",
-    color: Colors.light.textSecondary,
-    marginTop: Spacing.xs,
+  modalTitle: {
+    fontSize: 20,
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.text,
   },
   inputLabel: {
     fontSize: 13,
@@ -268,7 +336,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.xs,
   },
   input: {
-    backgroundColor: Colors.light.backgroundRoot,
+    backgroundColor: Colors.light.cardBackground,
     borderRadius: BorderRadius.xs,
     padding: Spacing.md,
     fontSize: 14,
