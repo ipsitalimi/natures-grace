@@ -23,6 +23,7 @@ import HelpScreen from "@/screens/HelpScreen";
 import ContactScreen from "@/screens/ContactScreen";
 import AboutScreen from "@/screens/AboutScreen";
 import SupportScreen from "@/screens/SupportScreen";
+import AdminScreen from "@/screens/admin/AdminScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type RootStackParamList = {
@@ -47,6 +48,7 @@ export type RootStackParamList = {
   Contact: undefined;
   About: undefined;
   Support: undefined;
+  AdminDashboard: undefined;
   Modal: undefined;
   Placeholder: { title: string };
 };
@@ -170,6 +172,11 @@ export default function RootStackNavigator() {
           presentation: "modal",
           headerTitle: "Modal",
         }}
+      />
+      <Stack.Screen
+        name="AdminDashboard"
+        component={AdminScreen}
+        options={{ headerShown: false }}
       />
       <Stack.Screen
         name="Placeholder"

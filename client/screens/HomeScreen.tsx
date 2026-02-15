@@ -331,7 +331,7 @@ export default function HomeScreen() {
             <ActionCard
               icon={<Image source={adminIcon} style={styles.actionIconImage} resizeMode="contain" />}
               label="Know Your Admin"
-              onPress={() => navigateToPlaceholder("Know Your Admin")}
+              onPress={() => navigation.navigate("AdminDashboard" as never)}
             />
           </View>
         </View>
