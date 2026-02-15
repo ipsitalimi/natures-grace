@@ -110,7 +110,6 @@ const durationOptions = [
   { minutes: 15, label: "15 mins" },
   { minutes: 30, label: "30 mins" },
   { minutes: 45, label: "45 mins" },
-  { minutes: 60, label: "1 hr" },
 ];
 
 function DurationIcon({ size = 20, color = Colors.light.accent }: { size?: number; color?: string }) {
