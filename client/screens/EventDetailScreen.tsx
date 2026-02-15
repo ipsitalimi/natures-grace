@@ -131,6 +131,24 @@ export default function EventDetailScreen() {
               <ThemedText style={styles.infoValue}>{event.time}</ThemedText>
             </View>
           </View>
+          <View style={styles.infoDivider} />
+          <View style={styles.infoRow}>
+            <Feather name={event.mode === "Online" ? "wifi" : "map-pin"} size={20} color={Colors.light.accent} />
+            <View style={styles.infoContent}>
+              <ThemedText style={styles.infoLabel}>Mode</ThemedText>
+              <ThemedText style={styles.infoValue}>{event.mode}</ThemedText>
+            </View>
+          </View>
+        </View>
+
+        <View style={styles.pricingCard}>
+          <ThemedText style={styles.pricingSectionTitle}>Charges</ThemedText>
+          {event.pricing.map((item, index) => (
+            <View key={index} style={styles.pricingRow}>
+              <ThemedText style={styles.pricingLabel}>{item.label}</ThemedText>
+              <ThemedText style={styles.pricingAmount}>Rs. {item.amount}/-</ThemedText>
+            </View>
+          ))}
         </View>
 
         <View style={styles.section}>
@@ -150,9 +168,11 @@ export default function EventDetailScreen() {
         <Pressable style={styles.ctaButton} onPress={handleJoin}>
           <ThemedText style={styles.ctaButtonText}>{event.ctaText}</ThemedText>
         </Pressable>
-        <ThemedText style={styles.bottomNote}>
-          {event.bottomNote}
-        </ThemedText>
+        {event.bottomNote ? (
+          <ThemedText style={styles.bottomNote}>
+            {event.bottomNote}
+          </ThemedText>
+        ) : null}
       </View>
     </View>
   );
@@ -303,5 +323,32 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: Colors.light.textSecondary,
     textAlign: "center",
+  },
+  pricingCard: {
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: BorderRadius.sm,
+    padding: Spacing.lg,
+    marginBottom: Spacing.xl,
+  },
+  pricingSectionTitle: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: Colors.light.text,
+    marginBottom: Spacing.md,
+  },
+  pricingRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingVertical: 8,
+  },
+  pricingLabel: {
+    fontSize: 14,
+    color: Colors.light.text,
+  },
+  pricingAmount: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: Colors.light.accent,
   },
 });

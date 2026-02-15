@@ -4,6 +4,8 @@ export interface EventData {
   description: string;
   date: string;
   time: string;
+  mode: string;
+  pricing: { label: string; amount: string }[];
   whatToExpect: string[];
   ctaText: string;
   bottomNote: string;
@@ -15,7 +17,11 @@ export const mockEvents: Record<string, EventData> = {
     title: "Har Ghar Dhyan",
     description: "A 7-day monthly guided meditation experience by Dr. Neelam Parwani, designed to help you build a consistent meditation practice at home through breathwork, mudras, and awareness techniques.",
     date: "7 Days Every Month",
-    time: "Morning Sessions",
+    time: "12:00 PM - 1:00 PM",
+    mode: "Online",
+    pricing: [
+      { label: "Per Month", amount: "199" },
+    ],
     whatToExpect: [
       "Guided meditation using Mudra + Breath framework",
       "Relaxation and awareness practices",
@@ -23,7 +29,7 @@ export const mockEvents: Record<string, EventData> = {
       "Suitable for beginners to advanced participants",
     ],
     ctaText: "Join Event",
-    bottomNote: "Nominal community registration fee applies.",
+    bottomNote: "",
   },
   "listening-ear": {
     id: "listening-ear",
@@ -31,6 +37,11 @@ export const mockEvents: Record<string, EventData> = {
     description: "A monthly community listening circle where you can share your thoughts, emotions, and experiences in a safe, confidential space. Created to celebrate 11 years of Nature's Grace, this gathering focuses on connection, trust, and the simple power of being heard.",
     date: "Once a Month",
     time: "6:00 PM - 7:30 PM",
+    mode: "In Person",
+    pricing: [
+      { label: "Per Month (excluding eatables)", amount: "199" },
+      { label: "3 Months", amount: "599" },
+    ],
     whatToExpect: [
       "Confidential, non-judgmental sharing circle",
       "Option to speak or simply listen",
@@ -38,7 +49,7 @@ export const mockEvents: Record<string, EventData> = {
       "Small group setting for meaningful connection",
     ],
     ctaText: "Register Interest",
-    bottomNote: "Minimal registration charges apply.",
+    bottomNote: "",
   },
 };
 
