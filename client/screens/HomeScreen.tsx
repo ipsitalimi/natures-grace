@@ -15,7 +15,6 @@ import ProfileDrawer from "@/components/ProfileDrawer";
 import AppHeader from "@/components/AppHeader";
 import { useBooking } from "@/context/BookingContext";
 import { getAllPractitioners, Practitioner } from "@/data/practitioners";
-import adminIcon from "../../assets/images/icons/admin-icon.png";
 import exploreWellnessIcon from "../../assets/images/icons/explore-wellness-icon.png";
 import journalIcon from "../../assets/images/icons/journal-icon.png";
 import resourcesIconImg from "../../assets/images/icons/resources-icon.png";
@@ -327,11 +326,6 @@ export default function HomeScreen() {
               icon={<Image source={buddyIcon} style={styles.actionIconImage} resizeMode="contain" />}
               label="NG Buddy"
               onPress={() => navigateToPlaceholder("NG Buddy")}
-            />
-            <ActionCard
-              icon={<Image source={adminIcon} style={styles.actionIconImage} resizeMode="contain" />}
-              label="Know Your Admin"
-              onPress={() => navigation.navigate("AdminDashboard" as never)}
             />
           </View>
         </View>

@@ -13,6 +13,7 @@ type AuthStackParamList = {
   Signup: undefined;
   ForgotPassword: undefined;
   Main: undefined;
+  AdminDashboard: undefined;
 };
 
 type NavigationProp = NativeStackNavigationProp<AuthStackParamList>;
@@ -49,11 +50,15 @@ function LeafIcon({ size = 48, color = Colors.light.accent }: { size?: number; c
   );
 }
 
+const ADMIN_EMAIL = "naturesgrace.reiki@gmail.com";
+const ADMIN_PASS = "admins@123";
+
 export default function LoginScreen() {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<NavigationProp>();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
   return (
     <View style={[styles.container, { paddingTop: insets.top + 40, paddingBottom: insets.bottom + 20 }]}>
@@ -100,9 +105,21 @@ export default function LoginScreen() {
             <ThemedText style={styles.forgotText}>Forgot password?</ThemedText>
           </Pressable>
 
+          {error ? (
+            <ThemedText style={styles.errorText}>{error}</ThemedText>
+          ) : null}
+
           <Pressable
             style={styles.primaryButton}
-            onPress={() => navigation.reset({ index: 0, routes: [{ name: "Main" }] })}
+            onPress={() => {
+              setError("");
+              const trimmedEmail = email.trim().toLowerCase();
+              if (trimmedEmail === ADMIN_EMAIL && password === ADMIN_PASS) {
+                navigation.reset({ index: 0, routes: [{ name: "AdminDashboard" }] });
+              } else {
+                navigation.reset({ index: 0, routes: [{ name: "Main" }] });
+              }
+            }}
             testID="button-login"
           >
             <ThemedText style={styles.primaryButtonText}>Login</ThemedText>
@@ -179,6 +196,11 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: Colors.light.accent,
     fontWeight: "500",
+  },
+  errorText: {
+    fontSize: 14,
+    color: "#C0392B",
+    textAlign: "center",
   },
   primaryButton: {
     backgroundColor: Colors.light.button,
