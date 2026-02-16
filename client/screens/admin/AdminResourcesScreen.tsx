@@ -116,7 +116,7 @@ export default function AdminResourcesScreen({ onBackToDashboard }: { onBackToDa
     >
       <View style={styles.titleRow}>
         <Pressable style={styles.backButton} onPress={onBackToDashboard} testID="button-back-dashboard">
-          <Feather name="arrow-left" size={20} color={Colors.light.accent} />
+          <Feather name="arrow-left" size={16} color={Colors.light.accent} />
         </Pressable>
         <ThemedText style={styles.sectionTitle}>Resources ({resources.length})</ThemedText>
       </View>
@@ -248,9 +248,9 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
   },
   backButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
     backgroundColor: Colors.light.cardBackground,
     alignItems: "center",
     justifyContent: "center",

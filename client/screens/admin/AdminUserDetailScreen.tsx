@@ -74,7 +74,7 @@ export default function AdminUserDetailScreen({
     >
       <View style={styles.headerRow}>
         <Pressable onPress={onBack} style={styles.backButton} testID="button-back">
-          <Feather name="arrow-left" size={20} color={Colors.light.accent} />
+          <Feather name="arrow-left" size={16} color={Colors.light.accent} />
         </Pressable>
         <ThemedText style={styles.sectionTitle}>User Details</ThemedText>
       </View>
@@ -160,9 +160,9 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
   },
   backButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
     backgroundColor: Colors.light.cardBackground,
     alignItems: "center",
     justifyContent: "center",
