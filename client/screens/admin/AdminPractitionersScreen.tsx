@@ -45,8 +45,10 @@ function PractitionerCard({
 
 export default function AdminPractitionersScreen({
   onAddPractitioner,
+  onBackToDashboard,
 }: {
   onAddPractitioner: () => void;
+  onBackToDashboard: () => void;
 }) {
   const { practitionerCategories, deletePractitioner } = useDataContext();
   const allPractitioners = practitionerCategories.flatMap((c) => c.practitioners);
@@ -58,6 +60,9 @@ export default function AdminPractitionersScreen({
       showsVerticalScrollIndicator={false}
     >
       <View style={styles.headerRow}>
+        <Pressable style={styles.backButton} onPress={onBackToDashboard} testID="button-back-dashboard">
+          <Feather name="arrow-left" size={20} color={Colors.light.accent} />
+        </Pressable>
         <ThemedText style={styles.sectionTitle}>Practitioners ({allPractitioners.length})</ThemedText>
         <Pressable
           style={styles.addButton}
@@ -94,10 +99,20 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: Spacing.lg,
   },
+  backButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: Colors.light.cardBackground,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   sectionTitle: {
     fontSize: 22,
+    fontWeight: "700",
     fontFamily: "Nunito_700Bold",
-    color: Colors.light.text,
+    color: Colors.light.accent,
+    flex: 1,
   },
   addButton: {
     flexDirection: "row",

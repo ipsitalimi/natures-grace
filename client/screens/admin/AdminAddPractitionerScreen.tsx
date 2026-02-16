@@ -169,8 +169,9 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 22,
+    fontWeight: "700",
     fontFamily: "Nunito_700Bold",
-    color: Colors.light.text,
+    color: Colors.light.accent,
   },
   formGroup: {
     marginBottom: Spacing.lg,

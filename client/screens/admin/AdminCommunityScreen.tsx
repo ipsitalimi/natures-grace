@@ -48,7 +48,7 @@ function EventCard({ event, onDelete }: { event: CommunityEvent; onDelete: () =>
   );
 }
 
-export default function AdminCommunityScreen() {
+export default function AdminCommunityScreen({ onBackToDashboard }: { onBackToDashboard: () => void }) {
   const { events, addEvent, deleteEvent, discussions } = useDataContext();
   const [showForm, setShowForm] = useState(false);
   const [title, setTitle] = useState("");
@@ -97,7 +97,12 @@ export default function AdminCommunityScreen() {
       contentContainerStyle={styles.contentContainer}
       showsVerticalScrollIndicator={false}
     >
-      <ThemedText style={styles.sectionTitle}>Community Management</ThemedText>
+      <View style={styles.titleRow}>
+        <Pressable style={styles.backButton} onPress={onBackToDashboard} testID="button-back-dashboard">
+          <Feather name="arrow-left" size={20} color={Colors.light.accent} />
+        </Pressable>
+        <ThemedText style={styles.sectionTitle}>Community Management</ThemedText>
+      </View>
 
       <View style={styles.subHeaderRow}>
         <ThemedText style={styles.subSectionTitle}>Events ({events.length})</ThemedText>
@@ -236,11 +241,25 @@ const styles = StyleSheet.create({
     padding: Spacing.lg,
     paddingBottom: Spacing["3xl"],
   },
+  titleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: Spacing.lg,
+    gap: Spacing.md,
+  },
+  backButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: Colors.light.cardBackground,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   sectionTitle: {
     fontSize: 22,
+    fontWeight: "700",
     fontFamily: "Nunito_700Bold",
-    color: Colors.light.text,
-    marginBottom: Spacing.lg,
+    color: Colors.light.accent,
   },
   subHeaderRow: {
     flexDirection: "row",

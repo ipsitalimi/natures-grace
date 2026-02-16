@@ -33,8 +33,10 @@ function getStatusTextColor(status: AdminUser["status"]) {
 
 export default function AdminUsersScreen({
   onViewUser,
+  onBackToDashboard,
 }: {
   onViewUser: (userId: string) => void;
+  onBackToDashboard: () => void;
 }) {
   return (
     <ScrollView
@@ -42,7 +44,12 @@ export default function AdminUsersScreen({
       contentContainerStyle={styles.contentContainer}
       showsVerticalScrollIndicator={false}
     >
-      <ThemedText style={styles.sectionTitle}>Users</ThemedText>
+      <View style={styles.headerRow}>
+        <Pressable style={styles.backButton} onPress={onBackToDashboard} testID="button-back-dashboard">
+          <Feather name="arrow-left" size={20} color={Colors.light.accent} />
+        </Pressable>
+        <ThemedText style={styles.sectionTitle}>Users</ThemedText>
+      </View>
 
       <View style={styles.searchBar}>
         <Feather name="search" size={18} color={Colors.light.textSecondary} />
@@ -97,12 +104,25 @@ const styles = StyleSheet.create({
     padding: Spacing.lg,
     paddingBottom: Spacing["3xl"],
   },
+  headerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: Spacing.lg,
+    gap: Spacing.md,
+  },
+  backButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: Colors.light.cardBackground,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   sectionTitle: {
     fontSize: 22,
     fontWeight: "700",
     fontFamily: "Nunito_700Bold",
     color: Colors.light.accent,
-    marginBottom: Spacing.lg,
   },
   searchBar: {
     flexDirection: "row",

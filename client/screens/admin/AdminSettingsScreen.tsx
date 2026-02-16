@@ -34,7 +34,7 @@ function ToggleRow({
   );
 }
 
-export default function AdminSettingsScreen() {
+export default function AdminSettingsScreen({ onBackToDashboard }: { onBackToDashboard: () => void }) {
   const [maintenanceMode, setMaintenanceMode] = useState(false);
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [pushNotifications, setPushNotifications] = useState(true);
@@ -54,7 +54,12 @@ export default function AdminSettingsScreen() {
       contentContainerStyle={styles.contentContainer}
       showsVerticalScrollIndicator={false}
     >
-      <ThemedText style={styles.sectionTitle}>Settings</ThemedText>
+      <View style={styles.titleRow}>
+        <Pressable style={styles.backButton} onPress={onBackToDashboard} testID="button-back-dashboard">
+          <Feather name="arrow-left" size={20} color={Colors.light.accent} />
+        </Pressable>
+        <ThemedText style={styles.sectionTitle}>Settings</ThemedText>
+      </View>
 
       <ThemedText style={styles.subSectionTitle}>General</ThemedText>
       <View style={styles.settingsCard}>
@@ -160,11 +165,25 @@ const styles = StyleSheet.create({
     padding: Spacing.lg,
     paddingBottom: Spacing["3xl"],
   },
+  titleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: Spacing.lg,
+    gap: Spacing.md,
+  },
+  backButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: Colors.light.cardBackground,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   sectionTitle: {
     fontSize: 22,
+    fontWeight: "700",
     fontFamily: "Nunito_700Bold",
-    color: Colors.light.text,
-    marginBottom: Spacing.lg,
+    color: Colors.light.accent,
   },
   subSectionTitle: {
     fontSize: 18,

@@ -32,12 +32,17 @@ export default function AdminScreen() {
     navigation.reset({ index: 0, routes: [{ name: "Login" }] });
   };
 
+  const handleBackToDashboard = () => {
+    setActiveScreen("Dashboard");
+    setSubScreen({ type: "main" });
+  };
+
   const renderContent = () => {
     if (subScreen.type === "userDetail") {
       return (
         <AdminUserDetailScreen
           userId={subScreen.userId}
-          onBack={() => setSubScreen({ type: "main" })}
+          onBack={handleBackToDashboard}
         />
       );
     }
@@ -45,7 +50,7 @@ export default function AdminScreen() {
     if (subScreen.type === "addPractitioner") {
       return (
         <AdminAddPractitionerScreen
-          onBack={() => setSubScreen({ type: "main" })}
+          onBack={handleBackToDashboard}
         />
       );
     }
@@ -62,22 +67,24 @@ export default function AdminScreen() {
         return (
           <AdminUsersScreen
             onViewUser={(userId) => setSubScreen({ type: "userDetail", userId })}
+            onBackToDashboard={handleBackToDashboard}
           />
         );
       case "Practitioners":
         return (
           <AdminPractitionersScreen
             onAddPractitioner={() => setSubScreen({ type: "addPractitioner" })}
+            onBackToDashboard={handleBackToDashboard}
           />
         );
       case "Store":
-        return <AdminStoreScreen />;
+        return <AdminStoreScreen onBackToDashboard={handleBackToDashboard} />;
       case "Community":
-        return <AdminCommunityScreen />;
+        return <AdminCommunityScreen onBackToDashboard={handleBackToDashboard} />;
       case "Resources":
-        return <AdminResourcesScreen />;
+        return <AdminResourcesScreen onBackToDashboard={handleBackToDashboard} />;
       case "Settings":
-        return <AdminSettingsScreen />;
+        return <AdminSettingsScreen onBackToDashboard={handleBackToDashboard} />;
       default:
         return <AdminDashboardScreen />;
     }

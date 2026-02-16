@@ -68,7 +68,7 @@ function ResourceRow({ resource, onDelete }: { resource: ResourceItem; onDelete:
   );
 }
 
-export default function AdminResourcesScreen() {
+export default function AdminResourcesScreen({ onBackToDashboard }: { onBackToDashboard: () => void }) {
   const { resources, addResource, deleteResource } = useDataContext();
   const [selectedType, setSelectedType] = useState<ResourceType | null>(null);
   const [formTitle, setFormTitle] = useState("");
@@ -114,7 +114,12 @@ export default function AdminResourcesScreen() {
       contentContainerStyle={styles.contentContainer}
       showsVerticalScrollIndicator={false}
     >
-      <ThemedText style={styles.sectionTitle}>Resources ({resources.length})</ThemedText>
+      <View style={styles.titleRow}>
+        <Pressable style={styles.backButton} onPress={onBackToDashboard} testID="button-back-dashboard">
+          <Feather name="arrow-left" size={20} color={Colors.light.accent} />
+        </Pressable>
+        <ThemedText style={styles.sectionTitle}>Resources ({resources.length})</ThemedText>
+      </View>
 
       <View style={styles.actionButtonsRow}>
         <Pressable
@@ -236,11 +241,25 @@ const styles = StyleSheet.create({
     padding: Spacing.lg,
     paddingBottom: Spacing["3xl"],
   },
+  titleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: Spacing.lg,
+    gap: Spacing.md,
+  },
+  backButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: Colors.light.cardBackground,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   sectionTitle: {
     fontSize: 22,
+    fontWeight: "700",
     fontFamily: "Nunito_700Bold",
-    color: Colors.light.text,
-    marginBottom: Spacing.lg,
+    color: Colors.light.accent,
   },
   subSectionTitle: {
     fontSize: 18,

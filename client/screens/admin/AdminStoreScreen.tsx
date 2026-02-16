@@ -37,7 +37,7 @@ function ProductCard({ product, onEdit, onDelete }: { product: StoreProduct; onE
   );
 }
 
-export default function AdminStoreScreen() {
+export default function AdminStoreScreen({ onBackToDashboard }: { onBackToDashboard: () => void }) {
   const { storeCategories, addProduct, updateProduct, deleteProduct } = useDataContext();
   const allProducts = storeCategories.flatMap((c) => c.products);
 
@@ -106,6 +106,9 @@ export default function AdminStoreScreen() {
       showsVerticalScrollIndicator={false}
     >
       <View style={styles.headerRow}>
+        <Pressable style={styles.backButton} onPress={onBackToDashboard} testID="button-back-dashboard">
+          <Feather name="arrow-left" size={20} color={Colors.light.accent} />
+        </Pressable>
         <ThemedText style={styles.sectionTitle}>Store ({allProducts.length})</ThemedText>
         <Pressable style={styles.addButton} onPress={handleAddNew} testID="button-add-product">
           <Feather name="plus" size={16} color="#FFFFFF" />
@@ -217,10 +220,20 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: Spacing.lg,
   },
+  backButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: Colors.light.cardBackground,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   sectionTitle: {
     fontSize: 22,
+    fontWeight: "700",
     fontFamily: "Nunito_700Bold",
-    color: Colors.light.text,
+    color: Colors.light.accent,
+    flex: 1,
   },
   addButton: {
     flexDirection: "row",
