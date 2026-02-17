@@ -127,6 +127,21 @@ shared/           # Shared code between client/server
 - **Navigation**: Home "Nature's Grace Store" card → NGStore → StoreCategoryProducts → StoreProductDetail, all in RootStackNavigator
 - **Design**: Matches wellness card style with rounded corners, muted palette, no banners/badges/ratings
 
+### Practitioner Interface
+- **Login Credentials**: practitioner@naturesgrace.com / pract@123
+- **UI-Only Implementation**: All mock data, no backend, no persistence
+- **Navigation**: PractitionerTabNavigator with 5 tabs (Home, Sessions, Community, Resources, Journal)
+- **Mock Data**: `client/data/practitionerMockData.ts` - 7 sessions, earnings, 4 reviews
+- **Screens**:
+  - `PractitionerHomeScreen`: Nature's Grace branding with "Practitioner" label, greeting, Today's Sessions carousel, 4 action cards (View Schedule, My Profile, Earnings, Reviews)
+  - `PractitionerSessionsScreen`: Full session list with user name, service, date/time/duration, status badges (Upcoming/Completed/Cancelled)
+  - `PractitionerSessionDetailScreen`: Client info, session details, notes. Upcoming sessions show Join Session, Mark Completed, Cancel Session buttons with confirmation banners
+  - `PractitionerProfileScreen`: Editable fields (bio, experience, certifications, pricing), availability toggle, Save button with confirmation
+- **Reused Screens**: Community (CommunityStackNavigator), Resources (ResourcesScreen), Journal (MoodStackNavigator)
+- **PractitionerDrawer**: Same animation/layout as user ProfileDrawer. Sections: Session History (Session History, My Reviews), Settings (My Profile, Settings, Support), Sign Out
+- **Drawer Sign Out**: Resets navigation back to Login screen
+- **Navigation Registration**: PractitionerMain, PractitionerSessionDetail, PractitionerProfile in RootStackNavigator
+
 ## External Dependencies
 
 ### Core Services
