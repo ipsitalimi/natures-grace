@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, StyleSheet, ScrollView, Pressable } from "react-native";
+import { View, StyleSheet, ScrollView, Pressable, Linking } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
@@ -19,6 +19,7 @@ export default function ResourceDetailScreen() {
   const route = useRoute<RouteProp<ParamList, "ResourceDetail">>();
   const { resourceId } = route.params;
   const [drawerVisible, setDrawerVisible] = useState(false);
+  const [enrolled, setEnrolled] = useState(false);
   const { resources } = useDataContext();
 
   const resource = resources.find((r) => r.id === resourceId);
@@ -27,7 +28,7 @@ export default function ResourceDetailScreen() {
     return (
       <View style={styles.container}>
         <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
-          <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()}>
+          <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()} testID="button-back">
             <Feather name="arrow-left" size={22} color={Colors.light.accent} />
           </Pressable>
           <View style={styles.headerCenter} />
@@ -45,11 +46,13 @@ export default function ResourceDetailScreen() {
     );
   }
 
+  const isCourse = resource.section === "Courses";
+
   return (
     <View style={styles.container}>
       <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
       <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
-        <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()}>
+        <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()} testID="button-back">
           <Feather name="arrow-left" size={22} color={Colors.light.accent} />
         </Pressable>
         <View style={styles.headerCenter} />
@@ -64,23 +67,96 @@ export default function ResourceDetailScreen() {
 
       <ScrollView
         style={styles.scrollView}
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + 24 }]}
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + 32 }]}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.headerSection}>
-          <ThemedText style={styles.title}>{resource.title}</ThemedText>
-          {resource.duration ? (
-            <ThemedText style={styles.duration}>{resource.duration}</ThemedText>
-          ) : null}
-          <ThemedText style={styles.sectionLabel}>{resource.section}</ThemedText>
-        </View>
+        {isCourse ? (
+          <>
+            <View style={styles.courseHeader}>
+              <View style={styles.courseIconLarge}>
+                <Feather name={getCourseIcon(resource.id)} size={28} color={Colors.light.accent} />
+              </View>
+              <ThemedText style={styles.title}>{resource.title}</ThemedText>
+              {resource.price ? (
+                <View style={styles.priceBadge}>
+                  <ThemedText style={styles.priceText}>{resource.price}</ThemedText>
+                </View>
+              ) : null}
+              <ThemedText style={styles.description}>{resource.description}</ThemedText>
+            </View>
 
-        <View style={styles.bodyCard}>
-          <ThemedText style={styles.bodyText}>{resource.body}</ThemedText>
-        </View>
+            <View style={styles.bodyCard}>
+              <ThemedText style={styles.bodyTitle}>Course Details</ThemedText>
+              <ThemedText style={styles.bodyText}>{resource.body}</ThemedText>
+            </View>
+
+            <View style={styles.infoCard}>
+              <View style={styles.infoRow}>
+                <Feather name="user" size={16} color={Colors.light.accent} />
+                <ThemedText style={styles.infoText}>Instructor: Dr. Neelam Parwani</ThemedText>
+              </View>
+              <View style={styles.infoRow}>
+                <Feather name="map-pin" size={16} color={Colors.light.accent} />
+                <ThemedText style={styles.infoText}>Locations: Jaipur & Gurgaon</ThemedText>
+              </View>
+              <View style={styles.infoRow}>
+                <Feather name="check-circle" size={16} color={Colors.light.accent} />
+                <ThemedText style={styles.infoText}>Certificate provided upon completion</ThemedText>
+              </View>
+            </View>
+
+            <Pressable
+              style={[styles.enrollBtn, enrolled ? styles.enrolledBtn : null]}
+              onPress={() => setEnrolled(!enrolled)}
+              testID="button-enroll"
+            >
+              <Feather name={enrolled ? "check" : "book-open"} size={18} color="#FFFFFF" />
+              <ThemedText style={styles.enrollBtnText}>
+                {enrolled ? "Enrolled" : `Enroll Now - ${resource.price}`}
+              </ThemedText>
+            </Pressable>
+
+            {enrolled ? (
+              <View style={styles.enrolledMessage}>
+                <Feather name="check-circle" size={16} color={Colors.light.accent} />
+                <ThemedText style={styles.enrolledText}>
+                  Thank you for your interest! We will contact you shortly with course details.
+                </ThemedText>
+              </View>
+            ) : null}
+          </>
+        ) : (
+          <>
+            <View style={styles.headerSection}>
+              <ThemedText style={styles.title}>{resource.title}</ThemedText>
+              <ThemedText style={styles.sectionLabel}>{resource.section}</ThemedText>
+            </View>
+            <View style={styles.bodyCard}>
+              <ThemedText style={styles.bodyText}>{resource.body}</ThemedText>
+            </View>
+            {resource.url ? (
+              <Pressable
+                style={styles.watchBtn}
+                onPress={() => Linking.openURL(resource.url!)}
+                testID="button-watch"
+              >
+                <Feather name="play" size={18} color="#FFFFFF" />
+                <ThemedText style={styles.enrollBtnText}>Watch on YouTube</ThemedText>
+              </Pressable>
+            ) : null}
+          </>
+        )}
       </ScrollView>
     </View>
   );
+}
+
+function getCourseIcon(id: string): any {
+  if (id.includes("reiki")) return "sun";
+  if (id.includes("switchword")) return "zap";
+  if (id.includes("tarot")) return "star";
+  if (id.includes("sujok")) return "target";
+  return "book";
 }
 
 const styles = StyleSheet.create({
@@ -104,21 +180,21 @@ const styles = StyleSheet.create({
   },
   titleSection: {
     alignItems: "center",
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.md,
     paddingHorizontal: Spacing.lg,
   },
   pageTitle: {
-    fontSize: 34,
-    fontWeight: "600",
+    fontSize: 22,
+    fontFamily: "Nunito_700Bold",
     color: Colors.light.accent,
-    fontFamily: "ui-serif",
-    letterSpacing: 0.5,
+    letterSpacing: 0.3,
   },
   scrollView: {
     flex: 1,
   },
   scrollContent: {
     paddingHorizontal: Spacing.lg,
+    gap: 16,
   },
   emptyState: {
     flex: 1,
@@ -129,34 +205,131 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: Colors.light.textSecondary,
   },
-  headerSection: {
-    marginBottom: Spacing.xl,
+  courseHeader: {
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: BorderRadius.lg,
+    padding: 24,
+    alignItems: "center",
+  },
+  courseIconLarge: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    backgroundColor: Colors.light.backgroundRoot,
+    justifyContent: "center",
+    alignItems: "center",
+    marginBottom: 16,
   },
   title: {
     fontSize: 22,
-    fontWeight: "600",
+    fontFamily: "Nunito_700Bold",
     color: Colors.light.text,
-    marginBottom: 6,
+    marginBottom: 8,
+    textAlign: "center",
     lineHeight: 28,
   },
-  duration: {
+  priceBadge: {
+    backgroundColor: Colors.light.accent,
+    paddingHorizontal: 16,
+    paddingVertical: 6,
+    borderRadius: 20,
+    marginBottom: 12,
+  },
+  priceText: {
+    fontSize: 16,
+    fontFamily: "Nunito_700Bold",
+    color: "#FFFFFF",
+  },
+  description: {
     fontSize: 14,
-    color: Colors.light.accent,
-    fontWeight: "500",
-    marginBottom: 4,
+    fontFamily: "Nunito_400Regular",
+    color: Colors.light.textSecondary,
+    textAlign: "center",
+    lineHeight: 20,
+  },
+  headerSection: {
+    marginBottom: Spacing.sm,
   },
   sectionLabel: {
     fontSize: 13,
+    fontFamily: "Nunito_400Regular",
     color: Colors.light.textSecondary,
   },
   bodyCard: {
     backgroundColor: Colors.light.cardBackground,
-    borderRadius: BorderRadius.sm,
-    padding: Spacing.xl,
+    borderRadius: BorderRadius.md,
+    padding: 20,
+  },
+  bodyTitle: {
+    fontSize: 16,
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.text,
+    marginBottom: 12,
   },
   bodyText: {
     fontSize: 15,
+    fontFamily: "Nunito_400Regular",
     color: Colors.light.text,
     lineHeight: 24,
+  },
+  infoCard: {
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: BorderRadius.md,
+    padding: 18,
+    gap: 14,
+  },
+  infoRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+  },
+  infoText: {
+    fontSize: 14,
+    fontFamily: "Nunito_400Regular",
+    color: Colors.light.text,
+    flex: 1,
+  },
+  enrollBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: Colors.light.button,
+    borderRadius: 12,
+    paddingVertical: 14,
+    gap: 8,
+  },
+  enrolledBtn: {
+    backgroundColor: Colors.light.accent,
+  },
+  enrollBtnText: {
+    fontSize: 16,
+    fontFamily: "Nunito_700Bold",
+    color: "#FFFFFF",
+  },
+  enrolledMessage: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 8,
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: BorderRadius.md,
+    padding: 16,
+    borderLeftWidth: 3,
+    borderLeftColor: Colors.light.accent,
+  },
+  enrolledText: {
+    flex: 1,
+    fontSize: 14,
+    fontFamily: "Nunito_400Regular",
+    color: Colors.light.text,
+    lineHeight: 20,
+  },
+  watchBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: Colors.light.accent,
+    borderRadius: 12,
+    paddingVertical: 14,
+    gap: 8,
   },
 });
