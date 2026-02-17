@@ -151,6 +151,15 @@ export default function WellnessScreen() {
             />
           </View>
         </View>
+
+        <Pressable
+          style={styles.becomePractitionerButton}
+          onPress={() => navigation.navigate("PractitionerApplication" as never)}
+          testID="button-become-practitioner"
+        >
+          <Feather name="briefcase" size={16} color={Colors.light.accent} />
+          <ThemedText style={styles.becomePractitionerText}>Become a Practitioner</ThemedText>
+        </Pressable>
       </ScrollView>
     </View>
   );
@@ -270,5 +279,23 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: "#FFFFFF",
     fontWeight: "500",
+  },
+  becomePractitionerButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    alignSelf: "center",
+    borderWidth: 1,
+    borderColor: Colors.light.accent,
+    borderRadius: BorderRadius.sm,
+    paddingVertical: Spacing.md,
+    paddingHorizontal: Spacing.xl,
+    gap: Spacing.sm,
+    marginTop: Spacing.md,
+  },
+  becomePractitionerText: {
+    fontSize: 14,
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.accent,
   },
 });
