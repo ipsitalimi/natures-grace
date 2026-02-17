@@ -136,7 +136,13 @@ shared/           # Shared code between client/server
   - `PractitionerHomeScreen`: Nature's Grace branding with "Practitioner" label, greeting, Today's Sessions carousel, 4 action cards (View Schedule, My Profile, Earnings, Reviews)
   - `PractitionerSessionsScreen`: Full session list with user name, service, date/time/duration, status badges (Upcoming/Completed/Cancelled)
   - `PractitionerSessionDetailScreen`: Client info, session details, notes. Upcoming sessions show Join Session, Mark Completed, Cancel Session buttons with confirmation banners
-  - `PractitionerProfileScreen`: Editable fields (bio, experience, certifications, pricing), availability toggle, Save button with confirmation
+  - `PractitionerProfileScreen`: Editable fields (bio, experience, certifications, pricing), availability toggle, Session Setup section with navigation to Session Offerings, Save button with confirmation
+- **Session Configuration** (Session Offerings):
+  - **Store**: `client/data/sessionOfferingsStore.ts` - module-level store with subscribe/notify pattern for offerings CRUD
+  - `SessionOfferingsScreen`: List of configured offerings with color-coded type badges, duration, price, edit/delete buttons, and "Add Session Offering" button
+  - `AddEditOfferingScreen`: Form matching Book Session styling with session type chips (Healing, Counseling, Spiritual Guidance, Therapy, Nutrition, Financial Guidance), duration selector (15/30/45/60 mins), price stepper (Rs.500-Rs.2500 in Rs.100 steps), optional notes, live preview card, and "Save Offering" button with confirmation
+  - **Default Offerings**: Healing 15min Rs.500, Counseling 30min Rs.1200, Therapy 45min Rs.1800
+  - **Navigation**: PractitionerProfile → SessionOfferings → AddEditOffering, registered in RootStackNavigator
 - **Reused Screens**: Community (CommunityStackNavigator), Resources (ResourcesScreen), Journal (MoodStackNavigator)
 - **PractitionerDrawer**: Same animation/layout as user ProfileDrawer. Sections: Session History (Session History, My Reviews), Settings (My Profile, Settings, Support), Sign Out
 - **Drawer Sign Out**: Resets navigation back to Login screen
