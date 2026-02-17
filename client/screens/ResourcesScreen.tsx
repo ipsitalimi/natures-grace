@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { View, StyleSheet, ScrollView, Pressable } from "react-native";
+import { View, StyleSheet, ScrollView, Pressable, Linking } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -17,34 +17,77 @@ type RootStackParamList = {
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
-function ResourceCard({ resource, onPress }: { resource: ResourceItem; onPress: () => void }) {
+const YOUTUBE_CHANNEL = "https://youtube.com/@drneelamparwani?si=27GqPeIr6pvvMEoc";
+
+function CourseCard({ resource, onPress }: { resource: ResourceItem; onPress: () => void }) {
   return (
-    <Pressable style={styles.card} onPress={onPress} testID={`resource-card-${resource.id}`}>
-      <View style={styles.cardContent}>
-        <View style={styles.cardText}>
-          <ThemedText style={styles.cardTitle}>{resource.title}</ThemedText>
-          {resource.duration ? (
-            <ThemedText style={styles.cardDuration}>{resource.duration}</ThemedText>
-          ) : null}
-          <ThemedText style={styles.cardDescription} numberOfLines={2}>{resource.description}</ThemedText>
+    <Pressable style={styles.courseCard} onPress={onPress} testID={`resource-card-${resource.id}`}>
+      <View style={styles.courseTop}>
+        <View style={styles.courseIconWrap}>
+          <Feather
+            name={getCourseIcon(resource.id)}
+            size={18}
+            color={Colors.light.accent}
+          />
         </View>
-        <Pressable style={styles.actionButton} onPress={onPress}>
-          <ThemedText style={styles.actionButtonText}>{resource.actionLabel}</ThemedText>
-        </Pressable>
+        <View style={styles.courseTitleWrap}>
+          <ThemedText style={styles.courseTitle}>{resource.title}</ThemedText>
+          {resource.price ? (
+            <ThemedText style={styles.coursePrice}>{resource.price}</ThemedText>
+          ) : null}
+        </View>
       </View>
+      <ThemedText style={styles.courseDesc} numberOfLines={2}>{resource.description}</ThemedText>
+      <Pressable style={styles.enrollButton} onPress={onPress}>
+        <ThemedText style={styles.enrollText}>{resource.actionLabel}</ThemedText>
+        <Feather name="chevron-right" size={14} color="#FFFFFF" />
+      </Pressable>
     </Pressable>
   );
 }
 
-function SkeletonCard() {
+function VideoCard({ resource }: { resource: ResourceItem }) {
+  const openVideo = () => {
+    if (resource.url) {
+      Linking.openURL(resource.url);
+    }
+  };
+
   return (
-    <View style={styles.card}>
-      <View style={styles.cardContent}>
-        <View style={styles.cardText}>
-          <View style={styles.skeletonLine} />
-          <View style={[styles.skeletonLine, { width: "60%", marginTop: 6 }]} />
+    <Pressable style={styles.videoCard} onPress={openVideo} testID={`resource-card-${resource.id}`}>
+      <View style={styles.videoLeft}>
+        <View style={styles.videoPlayIcon}>
+          <Feather name="play" size={14} color="#FFFFFF" />
         </View>
       </View>
+      <View style={styles.videoContent}>
+        <ThemedText style={styles.videoTitle} numberOfLines={1}>{resource.title}</ThemedText>
+        <ThemedText style={styles.videoDesc} numberOfLines={2}>{resource.description}</ThemedText>
+      </View>
+      <Feather name="external-link" size={16} color={Colors.light.accent} />
+    </Pressable>
+  );
+}
+
+function getCourseIcon(id: string): any {
+  if (id.includes("reiki")) return "sun";
+  if (id.includes("switchword")) return "zap";
+  if (id.includes("tarot")) return "star";
+  if (id.includes("sujok")) return "target";
+  return "book";
+}
+
+function SkeletonCard() {
+  return (
+    <View style={styles.courseCard}>
+      <View style={styles.courseTop}>
+        <View style={[styles.courseIconWrap, { opacity: 0.3 }]} />
+        <View style={styles.courseTitleWrap}>
+          <View style={styles.skeletonLine} />
+          <View style={[styles.skeletonLine, { width: "40%", marginTop: 4 }]} />
+        </View>
+      </View>
+      <View style={[styles.skeletonLine, { width: "90%", marginTop: 8 }]} />
     </View>
   );
 }
@@ -61,12 +104,15 @@ export default function ResourcesScreen() {
     return () => clearTimeout(timer);
   }, []);
 
-  const articles = resources.filter((r) => r.section === "Articles");
-  const audioSessions = resources.filter((r) => r.section === "Audio Sessions");
-  const practices = resources.filter((r) => r.section === "Practices");
+  const courses = resources.filter((r) => r.section === "Courses");
+  const videos = resources.filter((r) => r.section === "Video Resources");
 
   const openResource = (resourceId: string) => {
     navigation.navigate("ResourceDetail", { resourceId });
+  };
+
+  const openYouTubeChannel = () => {
+    Linking.openURL(YOUTUBE_CHANNEL);
   };
 
   return (
@@ -88,23 +134,26 @@ export default function ResourcesScreen() {
 
       {loading ? (
         <View style={styles.loadingContainer}>
-          <ThemedText style={styles.sectionTitle}>Articles</ThemedText>
-          <SkeletonCard />
-          <SkeletonCard />
-          <ThemedText style={[styles.sectionTitle, { marginTop: Spacing.lg }]}>Audio Sessions</ThemedText>
+          <ThemedText style={styles.sectionTitle}>Courses</ThemedText>
           <SkeletonCard />
           <SkeletonCard />
         </View>
-      ) : resources.length > 0 ? (
+      ) : (
         <ScrollView
           style={styles.scrollView}
-          contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + 24 }]}
+          contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + 32 }]}
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.section}>
-            <ThemedText style={styles.sectionTitle}>Articles</ThemedText>
-            {articles.map((resource) => (
-              <ResourceCard
+            <View style={styles.sectionHeader}>
+              <Feather name="book-open" size={18} color={Colors.light.accent} />
+              <ThemedText style={styles.sectionTitle}>Courses</ThemedText>
+            </View>
+            <ThemedText style={styles.sectionSubtitle}>
+              Learn from Dr. Neelam Parwani with over 11 years of expertise
+            </ThemedText>
+            {courses.map((resource) => (
+              <CourseCard
                 key={resource.id}
                 resource={resource}
                 onPress={() => openResource(resource.id)}
@@ -112,33 +161,38 @@ export default function ResourcesScreen() {
             ))}
           </View>
 
-          <View style={styles.section}>
-            <ThemedText style={styles.sectionTitle}>Audio Sessions</ThemedText>
-            {audioSessions.map((resource) => (
-              <ResourceCard
-                key={resource.id}
-                resource={resource}
-                onPress={() => openResource(resource.id)}
-              />
-            ))}
+          <View style={styles.dividerRow}>
+            <View style={styles.dividerLine} />
+            <Feather name="play-circle" size={18} color={Colors.light.brownLight} />
+            <View style={styles.dividerLine} />
           </View>
 
           <View style={styles.section}>
-            <ThemedText style={styles.sectionTitle}>Practices</ThemedText>
-            {practices.map((resource) => (
-              <ResourceCard
-                key={resource.id}
-                resource={resource}
-                onPress={() => openResource(resource.id)}
-              />
+            <View style={styles.sectionHeader}>
+              <Feather name="video" size={18} color={Colors.light.accent} />
+              <ThemedText style={styles.sectionTitle}>Video Resources</ThemedText>
+            </View>
+            <ThemedText style={styles.sectionSubtitle}>
+              Free healing videos from our YouTube channel
+            </ThemedText>
+            {videos.map((resource) => (
+              <VideoCard key={resource.id} resource={resource} />
             ))}
           </View>
+
+          <Pressable style={styles.channelCard} onPress={openYouTubeChannel} testID="button-youtube-channel">
+            <View style={styles.channelLeft}>
+              <View style={styles.channelIconWrap}>
+                <Feather name="youtube" size={22} color="#FFFFFF" />
+              </View>
+              <View>
+                <ThemedText style={styles.channelTitle}>Dr. Neelam Parwani</ThemedText>
+                <ThemedText style={styles.channelSubtitle}>Visit our YouTube Channel</ThemedText>
+              </View>
+            </View>
+            <Feather name="external-link" size={18} color="#FFFFFF" />
+          </Pressable>
         </ScrollView>
-      ) : (
-        <View style={styles.emptyState}>
-          <Feather name="book" size={36} color={Colors.light.textSecondary} />
-          <ThemedText style={styles.emptyText}>Nothing here yet.</ThemedText>
-        </View>
       )}
     </View>
   );
@@ -165,15 +219,14 @@ const styles = StyleSheet.create({
   },
   titleSection: {
     alignItems: "center",
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.md,
     paddingHorizontal: Spacing.lg,
   },
   pageTitle: {
-    fontSize: 34,
-    fontWeight: "600",
+    fontSize: 24,
+    fontFamily: "Nunito_700Bold",
     color: Colors.light.accent,
-    fontFamily: "ui-serif",
-    letterSpacing: 0.5,
+    letterSpacing: 0.3,
   },
   scrollView: {
     flex: 1,
@@ -187,55 +240,171 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.sm,
   },
   section: {
-    marginBottom: Spacing.xl,
+    marginBottom: Spacing.lg,
+  },
+  sectionHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    marginBottom: 4,
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: "600",
+    fontFamily: "Nunito_700Bold",
     color: Colors.light.text,
+  },
+  sectionSubtitle: {
+    fontSize: 13,
+    fontFamily: "Nunito_400Regular",
+    color: Colors.light.textMuted,
     marginBottom: Spacing.md,
   },
-  card: {
+  courseCard: {
     backgroundColor: Colors.light.cardBackground,
-    borderRadius: BorderRadius.sm,
-    padding: Spacing.lg,
+    borderRadius: BorderRadius.md,
+    padding: 16,
     marginBottom: 10,
   },
-  cardContent: {
+  courseTop: {
     flexDirection: "row",
     alignItems: "center",
+    marginBottom: 8,
   },
-  cardText: {
+  courseIconWrap: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: Colors.light.backgroundRoot,
+    justifyContent: "center",
+    alignItems: "center",
+    marginRight: 12,
+  },
+  courseTitleWrap: {
     flex: 1,
-    marginRight: Spacing.md,
   },
-  cardTitle: {
+  courseTitle: {
     fontSize: 15,
-    fontWeight: "600",
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.text,
+  },
+  coursePrice: {
+    fontSize: 14,
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.accent,
+    marginTop: 2,
+  },
+  courseDesc: {
+    fontSize: 13,
+    fontFamily: "Nunito_400Regular",
+    color: Colors.light.textSecondary,
+    lineHeight: 18,
+    marginBottom: 12,
+  },
+  enrollButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: Colors.light.button,
+    borderRadius: 10,
+    paddingVertical: 10,
+    gap: 4,
+  },
+  enrollText: {
+    fontSize: 13,
+    fontFamily: "Nunito_700Bold",
+    color: "#FFFFFF",
+  },
+  dividerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 12,
+    marginBottom: Spacing.lg,
+  },
+  dividerLine: {
+    flex: 1,
+    height: 1,
+    backgroundColor: Colors.light.brownLight,
+  },
+  videoCard: {
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: BorderRadius.md,
+    padding: 14,
+    marginBottom: 8,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+  },
+  videoLeft: {
+    width: 40,
+    height: 40,
+    borderRadius: 10,
+    backgroundColor: Colors.light.accent,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  videoPlayIcon: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: "rgba(255,255,255,0.3)",
+    justifyContent: "center",
+    alignItems: "center",
+    paddingLeft: 2,
+  },
+  videoContent: {
+    flex: 1,
+  },
+  videoTitle: {
+    fontSize: 14,
+    fontFamily: "Nunito_700Bold",
     color: Colors.light.text,
     marginBottom: 2,
   },
-  cardDuration: {
+  videoDesc: {
     fontSize: 12,
-    color: Colors.light.accent,
-    fontWeight: "500",
-    marginBottom: 2,
-  },
-  cardDescription: {
-    fontSize: 13,
+    fontFamily: "Nunito_400Regular",
     color: Colors.light.textSecondary,
-    lineHeight: 18,
+    lineHeight: 16,
   },
-  actionButton: {
-    backgroundColor: Colors.light.button,
-    borderRadius: 8,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
+  channelCard: {
+    backgroundColor: Colors.light.accent,
+    borderRadius: BorderRadius.md,
+    padding: 18,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginTop: Spacing.sm,
   },
-  actionButtonText: {
-    fontSize: 13,
-    fontWeight: "600",
+  channelLeft: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 14,
+  },
+  channelIconWrap: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: "rgba(255,255,255,0.2)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  channelTitle: {
+    fontSize: 15,
+    fontFamily: "Nunito_700Bold",
     color: "#FFFFFF",
+  },
+  channelSubtitle: {
+    fontSize: 12,
+    fontFamily: "Nunito_400Regular",
+    color: "rgba(255,255,255,0.8)",
+    marginTop: 2,
+  },
+  skeletonLine: {
+    height: 14,
+    width: "80%",
+    borderRadius: 6,
+    backgroundColor: Colors.light.backgroundSecondary,
   },
   emptyState: {
     flex: 1,
@@ -246,11 +415,5 @@ const styles = StyleSheet.create({
   emptyText: {
     fontSize: 16,
     color: Colors.light.textSecondary,
-  },
-  skeletonLine: {
-    height: 14,
-    width: "80%",
-    borderRadius: 6,
-    backgroundColor: Colors.light.backgroundSecondary,
   },
 });
