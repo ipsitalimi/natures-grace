@@ -15,6 +15,7 @@ type AuthStackParamList = {
   Main: undefined;
   AdminDashboard: undefined;
   PractitionerMain: undefined;
+  SellerMain: undefined;
 };
 
 type NavigationProp = NativeStackNavigationProp<AuthStackParamList>;
@@ -55,6 +56,8 @@ const ADMIN_EMAIL = "naturesgrace.reiki@gmail.com";
 const ADMIN_PASS = "admins@123";
 const PRACTITIONER_EMAIL = "practitioner@naturesgrace.com";
 const PRACTITIONER_PASS = "pract@123";
+const SELLER_EMAIL = "seller@naturesgrace.com";
+const SELLER_PASS = "seller@123";
 
 export default function LoginScreen() {
   const insets = useSafeAreaInsets();
@@ -121,6 +124,8 @@ export default function LoginScreen() {
                 navigation.reset({ index: 0, routes: [{ name: "AdminDashboard" }] });
               } else if (trimmedEmail === PRACTITIONER_EMAIL && password === PRACTITIONER_PASS) {
                 navigation.reset({ index: 0, routes: [{ name: "PractitionerMain" }] });
+              } else if (trimmedEmail === SELLER_EMAIL && password === SELLER_PASS) {
+                navigation.reset({ index: 0, routes: [{ name: "SellerMain" }] });
               } else {
                 navigation.reset({ index: 0, routes: [{ name: "Main" }] });
               }

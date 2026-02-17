@@ -29,6 +29,10 @@ import PractitionerSessionDetailScreen from "@/screens/practitioner/Practitioner
 import PractitionerProfileScreen from "@/screens/practitioner/PractitionerProfileScreen";
 import SessionOfferingsScreen from "@/screens/practitioner/SessionOfferingsScreen";
 import AddEditOfferingScreen from "@/screens/practitioner/AddEditOfferingScreen";
+import SellerTabNavigator from "@/navigation/SellerTabNavigator";
+import SellerProductDetailScreen from "@/screens/seller/SellerProductDetailScreen";
+import ProductListingsScreen from "@/screens/seller/ProductListingsScreen";
+import AddEditProductListingScreen from "@/screens/seller/AddEditProductListingScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type RootStackParamList = {
@@ -59,6 +63,10 @@ export type RootStackParamList = {
   PractitionerProfile: undefined;
   SessionOfferings: undefined;
   AddEditOffering: { offeringId: string | null };
+  SellerMain: undefined;
+  SellerProductDetail: { productId: string };
+  ProductListings: undefined;
+  AddEditProductListing: { listingId?: string | null; prefill?: any };
   Modal: undefined;
   Placeholder: { title: string };
 };
@@ -211,6 +219,26 @@ export default function RootStackNavigator() {
       <Stack.Screen
         name="AddEditOffering"
         component={AddEditOfferingScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="SellerMain"
+        component={SellerTabNavigator}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="SellerProductDetail"
+        component={SellerProductDetailScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="ProductListings"
+        component={ProductListingsScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="AddEditProductListing"
+        component={AddEditProductListingScreen}
         options={{ headerShown: false }}
       />
       <Stack.Screen
