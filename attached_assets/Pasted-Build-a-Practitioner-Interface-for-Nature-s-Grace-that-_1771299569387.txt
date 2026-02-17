@@ -1,0 +1,168 @@
+Build a Practitioner Interface for Nature’s Grace that uses the SAME UI system, theme, navigation style, and components as the existing user app.
+
+This should feel like the same application, not a separate dashboard.
+
+Use:
+
+Background: #DBE9C8
+
+Cards: #F5F3EE
+
+Primary olive: #4A5A2B
+
+Nunito font
+
+Rounded cards
+
+Soft animations
+
+Same header layout
+
+Same profile drawer behavior
+
+The practitioner interface should use the bottom navigation bar, just like the user app.
+
+Bottom Navigation Tabs (Practitioner Version)
+
+Home
+Sessions
+Community
+Resources
+Journal
+
+Profile is accessed from the header drawer (same as user app).
+
+Practitioner Home Screen
+
+Header:
+Nature’s Grace branding
+Notification bell
+Profile icon (opens drawer)
+
+Below header:
+“Today’s Sessions” carousel (same style as user session cards)
+
+Then 4 action cards (2x2 grid):
+
+View Schedule
+
+My Profile
+
+Earnings (mock)
+
+Reviews
+
+Use pastel icon cards consistent with Home screen style.
+
+Sessions Screen
+
+List of session cards:
+User name
+Service type
+Date
+Time
+Duration
+Status badge
+
+Tapping opens Session Detail Screen.
+
+Session Detail Screen
+
+Show:
+User name
+Service
+Notes placeholder
+Date/time
+Duration
+
+Buttons:
+Mark Completed
+Cancel Session
+Join Session (visual only)
+
+Use same card styling as booking summary screens.
+
+Community Screen
+
+Reuse existing Community UI from user app:
+
+Events list
+
+Discussion thread
+
+Reply screen
+
+Practitioners can:
+
+view events
+
+join discussions
+
+post replies
+
+No admin moderation tools here.
+
+Resources Screen
+
+Reuse existing Resources UI:
+Articles
+Audio sessions
+Practices
+Resource detail screens
+
+No editing capability.
+
+Journal Screen
+
+Reuse the same Journal UI from the user app:
+Mood selection
+Write entry
+Recent entries
+Gratitude log
+Monthly overview
+
+Practitioner Profile (Drawer → My Profile)
+
+Editable fields:
+Profile photo
+Bio
+Experience
+Certifications
+Pricing
+Availability toggle
+
+Save button shows confirmation message.
+
+Drawer Menu (same structure as user app)
+
+Sections:
+
+Session History
+My Reviews
+Settings
+Support
+
+Use the same drawer animation and layout.
+
+Behavior rules
+
+Everything uses mock data.
+No backend calls.
+No authentication logic.
+No persistence.
+
+This interface should feel like the practitioner is using the same Nature’s Grace app ecosystem with a different role.
+
+Reuse components wherever possible.
+
+That structure keeps your app architecture clean:
+
+User app → receives healing
+
+Practitioner app → delivers healing
+
+Admin → controls ecosystem
+
+Seller → manages store
+
+Same world, different doors.

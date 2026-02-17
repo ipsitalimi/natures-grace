@@ -14,6 +14,7 @@ type AuthStackParamList = {
   ForgotPassword: undefined;
   Main: undefined;
   AdminDashboard: undefined;
+  PractitionerMain: undefined;
 };
 
 type NavigationProp = NativeStackNavigationProp<AuthStackParamList>;
@@ -52,6 +53,8 @@ function LeafIcon({ size = 48, color = Colors.light.accent }: { size?: number; c
 
 const ADMIN_EMAIL = "naturesgrace.reiki@gmail.com";
 const ADMIN_PASS = "admins@123";
+const PRACTITIONER_EMAIL = "practitioner@naturesgrace.com";
+const PRACTITIONER_PASS = "pract@123";
 
 export default function LoginScreen() {
   const insets = useSafeAreaInsets();
@@ -116,6 +119,8 @@ export default function LoginScreen() {
               const trimmedEmail = email.trim().toLowerCase();
               if (trimmedEmail === ADMIN_EMAIL && password === ADMIN_PASS) {
                 navigation.reset({ index: 0, routes: [{ name: "AdminDashboard" }] });
+              } else if (trimmedEmail === PRACTITIONER_EMAIL && password === PRACTITIONER_PASS) {
+                navigation.reset({ index: 0, routes: [{ name: "PractitionerMain" }] });
               } else {
                 navigation.reset({ index: 0, routes: [{ name: "Main" }] });
               }

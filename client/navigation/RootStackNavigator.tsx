@@ -24,6 +24,9 @@ import ContactScreen from "@/screens/ContactScreen";
 import AboutScreen from "@/screens/AboutScreen";
 import SupportScreen from "@/screens/SupportScreen";
 import AdminScreen from "@/screens/admin/AdminScreen";
+import PractitionerTabNavigator from "@/navigation/PractitionerTabNavigator";
+import PractitionerSessionDetailScreen from "@/screens/practitioner/PractitionerSessionDetailScreen";
+import PractitionerProfileScreen from "@/screens/practitioner/PractitionerProfileScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type RootStackParamList = {
@@ -49,6 +52,9 @@ export type RootStackParamList = {
   About: undefined;
   Support: undefined;
   AdminDashboard: undefined;
+  PractitionerMain: undefined;
+  PractitionerSessionDetail: { sessionId: string };
+  PractitionerProfile: undefined;
   Modal: undefined;
   Placeholder: { title: string };
 };
@@ -176,6 +182,21 @@ export default function RootStackNavigator() {
       <Stack.Screen
         name="AdminDashboard"
         component={AdminScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="PractitionerMain"
+        component={PractitionerTabNavigator}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="PractitionerSessionDetail"
+        component={PractitionerSessionDetailScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="PractitionerProfile"
+        component={PractitionerProfileScreen}
         options={{ headerShown: false }}
       />
       <Stack.Screen
