@@ -20,7 +20,8 @@ import financialIcon from "../../assets/images/icons/financial-icon.png";
 import nutritionIcon from "../../assets/images/icons/nutrition-icon.png";
 
 type WellnessStackParamList = {
-  CategoryDetail: { categoryId: string };
+  Subcategory: { categoryId: string };
+  CategoryDetail: { categoryId: string; subcategoryName: string };
   Placeholder: { title: string };
 };
 
@@ -37,18 +38,20 @@ type WellnessNavigationProp = CompositeNavigationProp<
 interface CategoryCardProps {
   icon: React.ReactNode;
   title: string;
+  subtitle: string;
   description: string;
   buttonText: string;
   onPress: () => void;
 }
 
-function CategoryCard({ icon, title, description, buttonText, onPress }: CategoryCardProps) {
+function CategoryCard({ icon, title, subtitle, description, buttonText, onPress }: CategoryCardProps) {
   return (
     <View style={styles.categoryCard}>
       <View style={styles.categoryIconContainer}>
         {icon}
       </View>
       <ThemedText style={styles.categoryTitle}>{title}</ThemedText>
+      <ThemedText style={styles.categorySubtitleText}>{subtitle}</ThemedText>
       <Pressable style={styles.categoryButton} onPress={onPress}>
         <ThemedText style={styles.categoryButtonText}>{buttonText}</ThemedText>
         <Feather name="chevron-right" size={12} color="#FFFFFF" />
@@ -64,7 +67,7 @@ export default function WellnessScreen() {
   const [drawerVisible, setDrawerVisible] = useState(false);
 
   const navigateToCategory = (categoryId: string) => {
-    navigation.navigate("CategoryDetail", { categoryId });
+    navigation.navigate("Subcategory", { categoryId });
   };
 
   const goBackToHome = () => {
@@ -106,6 +109,7 @@ export default function WellnessScreen() {
             <CategoryCard
               icon={<Image source={healingsIcon} style={styles.categoryIconImage} resizeMode="contain" />}
               title="Healings"
+              subtitle="Healing & Energy Balancing"
               description="Reiki, Chakra Healing, and energy balancing"
               buttonText="Explore"
               onPress={() => navigateToCategory("healings")}
@@ -113,6 +117,7 @@ export default function WellnessScreen() {
             <CategoryCard
               icon={<Image source={spiritualIcon} style={styles.categoryIconImage} resizeMode="contain" />}
               title="Spiritual Guidance"
+              subtitle="Intuitive Insights"
               description="Tarot readings and intuitive insights"
               buttonText="Seek Now"
               onPress={() => navigateToCategory("spiritual-guidance")}
@@ -122,6 +127,7 @@ export default function WellnessScreen() {
             <CategoryCard
               icon={<Image source={counselingIcon} style={styles.categoryIconImage} resizeMode="contain" />}
               title="Counseling"
+              subtitle="Emotional & Mental Support"
               description="Emotional and spiritual support"
               buttonText="Find Help"
               onPress={() => navigateToCategory("counseling")}
@@ -129,6 +135,7 @@ export default function WellnessScreen() {
             <CategoryCard
               icon={<Image source={therapiesIcon} style={styles.categoryIconImage} resizeMode="contain" />}
               title="Therapies"
+              subtitle="Holistic Treatments"
               description="Naturopathy and holistic treatments"
               buttonText="View All"
               onPress={() => navigateToCategory("therapies")}
@@ -138,13 +145,15 @@ export default function WellnessScreen() {
             <CategoryCard
               icon={<Image source={financialIcon} style={styles.categoryIconImage} resizeMode="contain" />}
               title="Financial Guidance"
+              subtitle="Mindful Money Management"
               description="Mindful money management and planning"
               buttonText="Get Advice"
               onPress={() => navigateToCategory("financial-guidance")}
             />
             <CategoryCard
               icon={<Image source={nutritionIcon} style={styles.categoryIconImage} resizeMode="contain" />}
-              title="Nutrition & Diet"
+              title="Diet & Nutrition"
+              subtitle="Balanced Wholesome Meals"
               description="Wholesome meal plans and dietary guidance"
               buttonText="Learn More"
               onPress={() => navigateToCategory("nutrition-diet")}
@@ -255,8 +264,16 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "700",
     color: Colors.light.text,
-    marginBottom: 4,
+    marginBottom: 2,
     textAlign: "center",
+  },
+  categorySubtitleText: {
+    fontSize: 10,
+    color: Colors.light.textMuted,
+    textAlign: "center",
+    marginBottom: 6,
+    fontFamily: "Nunito_400Regular",
+    lineHeight: 13,
   },
   categoryDescription: {
     fontSize: 11,

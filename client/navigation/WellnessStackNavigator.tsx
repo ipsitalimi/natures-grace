@@ -2,6 +2,7 @@ import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import WellnessScreen from "@/screens/WellnessScreen";
+import SubcategoryScreen from "@/screens/SubcategoryScreen";
 import CategoryDetailScreen from "@/screens/CategoryDetailScreen";
 import PractitionerProfileScreen from "@/screens/PractitionerProfileScreen";
 import BookSessionScreen from "@/screens/BookSessionScreen";
@@ -10,7 +11,8 @@ import PractitionerApplicationScreen from "@/screens/PractitionerApplicationScre
 
 export type WellnessStackParamList = {
   WellnessMain: undefined;
-  CategoryDetail: { categoryId: string };
+  Subcategory: { categoryId: string };
+  CategoryDetail: { categoryId: string; subcategoryName?: string };
   PractitionerProfile: { practitionerId: string };
   BookSession: { practitionerId: string };
   SessionSummary: {
@@ -28,6 +30,7 @@ export default function WellnessStackNavigator() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="WellnessMain" component={WellnessScreen} />
+      <Stack.Screen name="Subcategory" component={SubcategoryScreen} />
       <Stack.Screen name="CategoryDetail" component={CategoryDetailScreen} />
       <Stack.Screen name="PractitionerProfile" component={PractitionerProfileScreen} />
       <Stack.Screen name="BookSession" component={BookSessionScreen} />

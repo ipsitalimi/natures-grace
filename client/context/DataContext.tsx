@@ -36,7 +36,7 @@ interface DataContextType {
   deleteProduct: (id: string) => void;
 
   practitionerCategories: Category[];
-  addPractitioner: (practitioner: Omit<Practitioner, "id" | "photo" | "localPhoto" | "reviewCount" | "availability"> & { id?: string }) => void;
+  addPractitioner: (practitioner: Omit<Practitioner, "id" | "photo" | "localPhoto" | "reviewCount" | "availability"> & { id?: string; subcategory?: string }) => void;
   togglePractitioner: (id: string, enabled: boolean) => void;
   deletePractitioner: (id: string) => void;
 }
@@ -167,11 +167,12 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const addPractitioner = useCallback(
-    (practitioner: Omit<Practitioner, "id" | "photo" | "localPhoto" | "reviewCount" | "availability"> & { id?: string }) => {
+    (practitioner: Omit<Practitioner, "id" | "photo" | "localPhoto" | "reviewCount" | "availability"> & { id?: string; subcategory?: string }) => {
       const newPrac: Practitioner = {
         id: practitioner.id || generateId("prac"),
         name: practitioner.name,
         category: practitioner.category,
+        subcategory: practitioner.subcategory || "",
         photo: "",
         bio: practitioner.bio || "",
         experience: practitioner.experience,
@@ -199,7 +200,9 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
           {
             id: catId,
             name: practitioner.category,
+            subtitle: "",
             description: `${practitioner.category} services`,
+            subcategories: [],
             practitioners: [newPrac],
           },
         ];

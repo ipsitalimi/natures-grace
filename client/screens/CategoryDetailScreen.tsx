@@ -13,7 +13,7 @@ import ProfileDrawer from "@/components/ProfileDrawer";
 import { useDataContext } from "@/context/DataContext";
 
 type RootStackParamList = {
-  CategoryDetail: { categoryId: string };
+  CategoryDetail: { categoryId: string; subcategoryName?: string };
   PractitionerProfile: { practitionerId: string };
 };
 
@@ -25,7 +25,7 @@ export default function CategoryDetailScreen() {
   const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation<NavigationProp>();
   const route = useRoute<CategoryDetailRouteProp>();
-  const { categoryId } = route.params;
+  const { categoryId, subcategoryName } = route.params;
   const [drawerVisible, setDrawerVisible] = useState(false);
 
   const { practitionerCategories } = useDataContext();
@@ -66,11 +66,17 @@ export default function CategoryDetailScreen() {
         contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarHeight + 20 }]}
         showsVerticalScrollIndicator={false}
       >
+        {subcategoryName ? (
+          <ThemedText style={styles.subcategoryTitle}>{subcategoryName}</ThemedText>
+        ) : null}
         <ThemedText style={styles.description}>{category.description}</ThemedText>
 
         <ThemedText style={styles.sectionTitle}>Our Practitioners</ThemedText>
 
-        {category.practitioners.map((practitioner) => (
+        {(subcategoryName
+          ? category.practitioners.filter((p) => p.subcategory === subcategoryName)
+          : category.practitioners
+        ).map((practitioner) => (
           <PractitionerCard
             key={practitioner.id}
             practitioner={practitioner}
@@ -120,6 +126,14 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: Spacing.lg,
+  },
+  subcategoryTitle: {
+    fontSize: 22,
+    fontWeight: "600",
+    color: Colors.light.accent,
+    textAlign: "center",
+    marginBottom: 8,
+    fontFamily: "Nunito_700Bold",
   },
   description: {
     fontSize: 15,
