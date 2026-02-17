@@ -1,0 +1,217 @@
+Build a Seller Interface for Nature’s Grace using the SAME design system, layout patterns, navigation behavior, cards, and theme used in the user app and practitioner interface.
+
+This must feel like the same application ecosystem.
+
+Use:
+
+Background: #DBE9C8
+
+Cards: #F5F3EE
+
+Primary olive: #4A5A2B
+
+Nunito font
+
+Rounded cards
+
+Soft shadows
+
+Same header and drawer behavior
+
+Same bottom navigation style
+
+Everything should use mock data only.
+
+Bottom Navigation (Seller Version)
+
+Home
+Products
+Community
+Resources
+Journal
+
+Profile is accessed from the header drawer (same behavior as user app).
+
+Seller Home Screen
+
+Header:
+Nature’s Grace branding
+Notification bell
+Profile icon
+
+Below header:
+“Store Overview” stat cards:
+
+Total Products
+Active Categories
+Low Stock Items
+Revenue (mock)
+
+Below stats:
+4 action cards (2x2 grid):
+
+Manage Products
+Inventory
+Store Preview
+Analytics (mock)
+
+Use the same pastel card style as the user Home screen.
+
+Products Screen
+
+This is the seller’s main workspace.
+
+Show a list/grid of product cards.
+
+Each product card shows:
+Product image
+Name
+Category
+Price
+Stock badge
+Edit button
+
+Top button:
+Add Product
+
+Product Detail Screen
+
+Show:
+Product image
+Category label
+Product name
+Price
+Description
+Stock count
+
+Buttons:
+Edit Product
+Remove Product
+
+Use the same visual style as the user Product Detail screen, but with management actions.
+
+PRODUCT CONFIGURATION SYSTEM (Seller equivalent of Session Offerings)
+
+Add a new section inside Products:
+
+Product Listings
+
+This is where sellers define what appears in the user’s NG Store.
+
+Product Listings Screen
+
+Show configured product cards.
+
+Each card displays:
+Image
+Name
+Category
+Price
+Stock count
+Edit button
+Delete icon
+
+Add button at top:
+Add Product Listing
+
+Add / Edit Product Listing Screen
+
+Use the same layout style used in:
+
+practitioner session setup
+
+booking flow cards
+
+store product cards
+
+Form fields:
+
+Product Name (input)
+Category (dropdown)
+
+Options:
+
+Spiritual Manifestation & Protection
+
+Mindful Radiance
+
+Conscious Nutrition
+
+Spirit & Space
+
+Sacred Rituals
+
+Daily Vitality
+
+Price selector:
+₹200 – ₹5000
+
+Stock count input
+
+Description field
+
+Image placeholder uploader
+
+Save button:
+“Save Product”
+
+Show confirmation message.
+
+Community Screen
+
+Reuse the Community interface from the user app.
+Sellers can:
+
+view events
+
+participate in discussions
+
+reply to threads
+
+No moderation tools.
+
+Resources Screen
+
+Reuse Resources UI from user app:
+Articles
+Audio sessions
+Practices
+
+No editing capability.
+
+Journal Screen
+
+Reuse Journal UI exactly from the user app.
+
+Drawer Menu (Seller Version)
+
+Store History (mock)
+My Listings
+Settings
+Support
+
+Use the same slide-out drawer behavior.
+
+Logic rules
+
+Admin approves seller
+Seller creates product listings
+User sees those listings in the NG Store
+
+This mirrors the practitioner booking system logic.
+
+Everything must use mock data.
+No backend calls.
+No cart or payment system.
+No authentication logic.
+
+Reuse existing UI components wherever possible.
+
+This keeps Nature’s Grace consistent:
+
+User app → consumes products
+Seller interface → creates products
+Practitioner interface → creates sessions
+Admin → manages ecosystem
+
+Same visual language everywhere.
