@@ -93,6 +93,15 @@ export default function SellerProductsScreen() {
         contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarHeight + 20 }]}
         showsVerticalScrollIndicator={false}
       >
+        <Pressable
+          style={styles.backToHomeBtn}
+          onPress={() => (navigation as any).navigate("SellerHomeTab")}
+          testID="button-back-home"
+        >
+          <Feather name="arrow-left" size={16} color={Colors.light.accent} />
+          <ThemedText style={styles.backToHomeText}>Home</ThemedText>
+        </Pressable>
+
         <View style={styles.headerRow}>
           <ThemedText style={styles.pageTitle}>Products</ThemedText>
           <Pressable
@@ -138,6 +147,19 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: Spacing.lg,
+  },
+  backToHomeBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    alignSelf: "flex-start",
+    marginBottom: Spacing.md,
+    paddingVertical: 4,
+  },
+  backToHomeText: {
+    fontSize: 14,
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.accent,
   },
   headerRow: {
     flexDirection: "row",
