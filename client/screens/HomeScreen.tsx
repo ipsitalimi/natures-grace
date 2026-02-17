@@ -21,12 +21,14 @@ import journalIcon from "../../assets/images/icons/journal-icon.png";
 import resourcesIconImg from "../../assets/images/icons/resources-icon.png";
 import storeIconImg from "../../assets/images/icons/store-icon.png";
 import buddyIcon from "../../assets/images/icons/buddy-icon.png";
+import knowAdminIcon from "../../assets/images/icons/know-admin-icon.png";
 
 type RootStackParamList = {
   Main: undefined;
   Placeholder: { title: string };
   Resources: undefined;
   NGStore: undefined;
+  KnowYourAdmin: undefined;
 };
 
 type MainTabParamList = {
@@ -327,6 +329,11 @@ export default function HomeScreen() {
               icon={<Image source={buddyIcon} style={styles.actionIconImage} resizeMode="contain" />}
               label="NG Buddy"
               onPress={() => navigateToPlaceholder("NG Buddy")}
+            />
+            <ActionCard
+              icon={<Image source={knowAdminIcon} style={styles.actionIconImage} resizeMode="contain" />}
+              label="Know Your Admin"
+              onPress={() => navigation.navigate("KnowYourAdmin")}
             />
           </View>
         </View>

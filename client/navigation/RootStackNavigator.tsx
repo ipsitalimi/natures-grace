@@ -33,6 +33,7 @@ import SellerTabNavigator from "@/navigation/SellerTabNavigator";
 import SellerProductDetailScreen from "@/screens/seller/SellerProductDetailScreen";
 import ProductListingsScreen from "@/screens/seller/ProductListingsScreen";
 import AddEditProductListingScreen from "@/screens/seller/AddEditProductListingScreen";
+import KnowYourAdminScreen from "@/screens/KnowYourAdminScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type RootStackParamList = {
@@ -67,6 +68,7 @@ export type RootStackParamList = {
   SellerProductDetail: { productId: string };
   ProductListings: undefined;
   AddEditProductListing: { listingId?: string | null; prefill?: any };
+  KnowYourAdmin: undefined;
   Modal: undefined;
   Placeholder: { title: string };
 };
@@ -239,6 +241,11 @@ export default function RootStackNavigator() {
       <Stack.Screen
         name="AddEditProductListing"
         component={AddEditProductListingScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="KnowYourAdmin"
+        component={KnowYourAdminScreen}
         options={{ headerShown: false }}
       />
       <Stack.Screen
