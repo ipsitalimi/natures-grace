@@ -16,7 +16,7 @@ Preferred communication style: Simple, everyday language.
 - **Path Aliases**: `@/` for `client`, `@shared/` for `shared`.
 - **UI/UX Design**: Earthy olive-green color palette, rounded corners, minimal animations, no background images or scrolling on the Home screen. Specific color codes and button styles are defined.
 - **Features**:
-    - **Wellness Flow**: Categories (Healings, Counseling, Therapies, Spiritual Guidance) leading to practitioner profiles and a placeholder booking system. Uses mock data for practitioners.
+    - **Wellness Flow**: 6 categories (Healings, Spiritual Guidance, Counseling, Therapies, Financial Guidance, Diet & Nutrition) each with subtitles. Navigation: WellnessScreen → SubcategoryScreen (subcategory list) → CategoryDetailScreen (filtered practitioners) → PractitionerProfileScreen → BookSessionScreen. Practitioners have a `subcategory` field for filtering. Categories have `subtitle` and `subcategories` arrays. Uses mock data.
     - **Journal Feature**: UI-only Mood tracking, journal entry, gratitude log, and monthly overview. No data persistence.
     - **Settings & Session History**: UI-only screens for account settings, session history, reviews, favorites, payment methods, and support information. No data persistence.
     - **Resources**: UI-only sections for articles, audio sessions, and practices. No media playback or data persistence.
