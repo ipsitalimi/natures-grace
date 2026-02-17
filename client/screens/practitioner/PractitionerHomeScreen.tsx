@@ -3,6 +3,7 @@ import { View, StyleSheet, ScrollView, Pressable } from "react-native";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useNavigation } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
+import Svg, { Path, Circle, Rect, Line } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
@@ -13,6 +14,87 @@ import {
   practitionerEarnings,
   type PractitionerSession,
 } from "@/data/practitionerMockData";
+
+function ScheduleIcon({ size = 36 }: { size?: number }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 36 36" fill="none">
+      <Rect x="5" y="7" width="26" height="22" rx="4" fill="#A8D8EA" />
+      <Rect x="5" y="7" width="26" height="8" rx="4" fill="#6CB4D9" />
+      <Circle cx="13" cy="22" r="2.5" fill="#FFFFFF" />
+      <Circle cx="23" cy="22" r="2.5" fill="#FFFFFF" />
+      <Circle cx="13" cy="28" r="2.5" fill="#FFFFFF" opacity={0.6} />
+      <Rect x="11" y="4" width="3" height="6" rx="1.5" fill="#4A90A4" />
+      <Rect x="22" y="4" width="3" height="6" rx="1.5" fill="#4A90A4" />
+    </Svg>
+  );
+}
+
+function ProfileIcon({ size = 36 }: { size?: number }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 36 36" fill="none">
+      <Circle cx="18" cy="18" r="14" fill="#C3E6CB" />
+      <Circle cx="18" cy="14" r="5" fill="#FFFFFF" />
+      <Path
+        d="M8 28C8 23 12 20 18 20C24 20 28 23 28 28"
+        fill="#FFFFFF"
+      />
+      <Circle cx="18" cy="14" r="5" fill="#7BC47F" opacity={0.6} />
+      <Path
+        d="M10 28C10 24 13.5 21 18 21C22.5 21 26 24 26 28"
+        fill="#7BC47F"
+        opacity={0.5}
+      />
+    </Svg>
+  );
+}
+
+function EarningsIcon({ size = 36 }: { size?: number }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 36 36" fill="none">
+      <Circle cx="18" cy="18" r="14" fill="#FDEBD0" />
+      <Circle cx="18" cy="18" r="10" fill="#F5C77E" opacity={0.5} />
+      <Path
+        d="M18 10V26"
+        stroke="#D4943A"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <Path
+        d="M14 14C14 14 15 12 18 12C21 12 22 14 22 15C22 17 18 17 18 18C18 19 18 18 18 18"
+        stroke="#D4943A"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+      <Path
+        d="M14 22C14 22 15 24 18 24C21 24 22 22 22 21C22 19 18 19 18 18"
+        stroke="#D4943A"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+    </Svg>
+  );
+}
+
+function ReviewsIcon({ size = 36 }: { size?: number }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 36 36" fill="none">
+      <Circle cx="18" cy="18" r="14" fill="#F3D1DC" />
+      <Path
+        d="M18 8L20.5 14L27 14.5L22 19L23.5 26L18 22.5L12.5 26L14 19L9 14.5L15.5 14L18 8Z"
+        fill="#E8A0B5"
+      />
+      <Path
+        d="M18 10L20 15L25.5 15.3L21.5 18.8L22.7 24.5L18 21.5L13.3 24.5L14.5 18.8L10.5 15.3L16 15L18 10Z"
+        fill="#D4728B"
+        opacity={0.6}
+      />
+    </Svg>
+  );
+}
 
 function getStatusColor(status: PractitionerSession["status"]) {
   switch (status) {
@@ -52,19 +134,17 @@ function ActionCard({
   value,
   onPress,
 }: {
-  icon: keyof typeof Feather.glyphMap;
+  icon: React.ReactNode;
   label: string;
   value?: string;
   onPress?: () => void;
 }) {
   return (
     <Pressable
-      style={({ pressed }) => [styles.actionCard, pressed && { opacity: 0.85 }]}
+      style={({ pressed }) => [styles.actionCard, pressed && { opacity: 0.85, transform: [{ scale: 0.97 }] }]}
       onPress={onPress}
     >
-      <View style={styles.actionIconCircle}>
-        <Feather name={icon} size={20} color={Colors.light.accent} />
-      </View>
+      <View style={styles.actionIconWrap}>{icon}</View>
       <ThemedText style={styles.actionLabel}>{label}</ThemedText>
       {value ? <ThemedText style={styles.actionValue}>{value}</ThemedText> : null}
     </Pressable>
@@ -128,24 +208,24 @@ export default function PractitionerHomeScreen() {
         <View style={styles.actionsGrid}>
           <View style={styles.actionsRow}>
             <ActionCard
-              icon="calendar"
+              icon={<ScheduleIcon />}
               label="View Schedule"
               onPress={() => (navigation as any).navigate("SessionsTab")}
             />
             <ActionCard
-              icon="user"
+              icon={<ProfileIcon />}
               label="My Profile"
               onPress={() => (navigation as any).navigate("PractitionerProfile" as never)}
             />
           </View>
           <View style={styles.actionsRow}>
             <ActionCard
-              icon="dollar-sign"
+              icon={<EarningsIcon />}
               label="Earnings"
               value={`Rs. ${practitionerEarnings.thisMonth.toLocaleString()}`}
             />
             <ActionCard
-              icon="star"
+              icon={<ReviewsIcon />}
               label="Reviews"
               value={`${practitionerEarnings.avgRating} avg`}
             />
@@ -297,18 +377,12 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.light.cardBackground,
     borderRadius: 14,
-    paddingVertical: 18,
+    paddingVertical: 16,
     paddingHorizontal: Spacing.md,
     alignItems: "center",
   },
-  actionIconCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: "rgba(1, 50, 32, 0.08)",
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: Spacing.sm,
+  actionIconWrap: {
+    marginBottom: 6,
   },
   actionLabel: {
     fontSize: 13,
