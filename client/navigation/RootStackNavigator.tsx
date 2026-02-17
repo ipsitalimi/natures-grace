@@ -58,7 +58,7 @@ export type RootStackParamList = {
   PractitionerSessionDetail: { sessionId: string };
   PractitionerProfile: undefined;
   SessionOfferings: undefined;
-  AddEditOffering: { offering: any; onSave: (o: any) => void };
+  AddEditOffering: { offeringId: string | null };
   Modal: undefined;
   Placeholder: { title: string };
 };

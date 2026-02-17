@@ -7,7 +7,7 @@ import Svg, { Path, Circle } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-import { type SessionOffering } from "./SessionOfferingsScreen";
+import { offeringsStore, type SessionOffering } from "@/data/sessionOfferingsStore";
 
 const SESSION_TYPES = [
   "Healing",
@@ -66,8 +66,10 @@ export default function AddEditOfferingScreen() {
   const navigation = useNavigation();
   const route = useRoute<any>();
 
-  const existingOffering: SessionOffering | null = route.params?.offering ?? null;
-  const onSave = route.params?.onSave;
+  const offeringId: string | null = route.params?.offeringId ?? null;
+  const existingOffering = offeringId
+    ? offeringsStore.getOfferings().find((o) => o.id === offeringId) ?? null
+    : null;
   const isEdit = !!existingOffering;
 
   const [selectedType, setSelectedType] = useState<string>(existingOffering?.sessionType ?? "");
@@ -87,8 +89,10 @@ export default function AddEditOfferingScreen() {
       price,
       notes,
     };
-    if (onSave) {
-      onSave(offering);
+    if (isEdit) {
+      offeringsStore.updateOffering(offering);
+    } else {
+      offeringsStore.addOffering(offering);
     }
     setSaved(true);
     setTimeout(() => {

@@ -1,44 +1,12 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { View, ScrollView, StyleSheet, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useNavigation, useRoute } from "@react-navigation/native";
+import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
-import Svg, { Path, Circle, Rect } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-
-export interface SessionOffering {
-  id: string;
-  sessionType: string;
-  duration: number;
-  price: number;
-  notes: string;
-}
-
-const defaultOfferings: SessionOffering[] = [
-  {
-    id: "off-1",
-    sessionType: "Healing",
-    duration: 15,
-    price: 500,
-    notes: "Quick energy reset and chakra check",
-  },
-  {
-    id: "off-2",
-    sessionType: "Counseling",
-    duration: 30,
-    price: 1200,
-    notes: "Guided conversation for emotional clarity",
-  },
-  {
-    id: "off-3",
-    sessionType: "Therapy",
-    duration: 45,
-    price: 1800,
-    notes: "",
-  },
-];
+import { offeringsStore, type SessionOffering } from "@/data/sessionOfferingsStore";
 
 function getDurationLabel(minutes: number): string {
   if (minutes === 60) return "1 hour";
@@ -64,36 +32,31 @@ function getTypeColor(type: string): { bg: string; text: string } {
   }
 }
 
-function OfferingIcon({ size = 20 }: { size?: number }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-      <Rect x="3" y="3" width="18" height="18" rx="3" stroke={Colors.light.accent} strokeWidth="1.5" fill="none" />
-      <Path d="M8 12H16" stroke={Colors.light.accent} strokeWidth="1.5" strokeLinecap="round" />
-      <Path d="M12 8V16" stroke={Colors.light.accent} strokeWidth="1.5" strokeLinecap="round" />
-    </Svg>
-  );
-}
-
 export default function SessionOfferingsScreen() {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
-  const route = useRoute<any>();
+  const isFocused = useIsFocused();
 
-  const [offerings, setOfferings] = useState<SessionOffering[]>(defaultOfferings);
+  const [offerings, setOfferings] = useState<SessionOffering[]>(offeringsStore.getOfferings());
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (isFocused) {
+      setOfferings(offeringsStore.getOfferings());
+    }
+  }, [isFocused]);
+
+  useEffect(() => {
+    const unsub = offeringsStore.subscribe(() => {
+      setOfferings(offeringsStore.getOfferings());
+    });
+    return unsub;
+  }, []);
+
   const handleDelete = (id: string) => {
-    setOfferings((prev) => prev.filter((o) => o.id !== id));
+    offeringsStore.deleteOffering(id);
     setDeleteConfirm(id);
     setTimeout(() => setDeleteConfirm(null), 2000);
-  };
-
-  const handleAddOrUpdate = (offering: SessionOffering, isEdit: boolean) => {
-    if (isEdit) {
-      setOfferings((prev) => prev.map((o) => (o.id === offering.id ? offering : o)));
-    } else {
-      setOfferings((prev) => [...prev, offering]);
-    }
   };
 
   return (
@@ -112,12 +75,7 @@ export default function SessionOfferingsScreen() {
       >
         <Pressable
           style={styles.addButton}
-          onPress={() =>
-            (navigation as any).navigate("AddEditOffering", {
-              offering: null,
-              onSave: (o: SessionOffering) => handleAddOrUpdate(o, false),
-            })
-          }
+          onPress={() => (navigation as any).navigate("AddEditOffering", { offeringId: null })}
           testID="button-add-offering"
         >
           <View style={styles.addIconCircle}>
@@ -154,10 +112,7 @@ export default function SessionOfferingsScreen() {
                   <Pressable
                     style={styles.editIconBtn}
                     onPress={() =>
-                      (navigation as any).navigate("AddEditOffering", {
-                        offering,
-                        onSave: (o: SessionOffering) => handleAddOrUpdate(o, true),
-                      })
+                      (navigation as any).navigate("AddEditOffering", { offeringId: offering.id })
                     }
                     testID={`button-edit-${offering.id}`}
                   >
