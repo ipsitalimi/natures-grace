@@ -107,6 +107,22 @@ export default function PractitionerProfileScreen() {
           {available ? "You are currently accepting new clients" : "You are not accepting new clients"}
         </ThemedText>
 
+        <View style={styles.sessionSetupSection}>
+          <ThemedText style={styles.sessionSetupTitle}>Session Setup</ThemedText>
+          <ThemedText style={styles.sessionSetupHint}>
+            Configure the sessions users can book with you.
+          </ThemedText>
+          <Pressable
+            style={styles.sessionSetupButton}
+            onPress={() => (navigation as any).navigate("SessionOfferings")}
+            testID="button-session-offerings"
+          >
+            <Feather name="settings" size={18} color={Colors.light.accent} />
+            <ThemedText style={styles.sessionSetupButtonText}>Session Offerings</ThemedText>
+            <Feather name="chevron-right" size={18} color={Colors.light.accent} />
+          </Pressable>
+        </View>
+
         <Pressable style={styles.saveButton} onPress={handleSave} testID="button-save-profile">
           <ThemedText style={styles.saveButtonText}>Save Profile</ThemedText>
         </Pressable>
@@ -249,6 +265,41 @@ const styles = StyleSheet.create({
     fontFamily: "Nunito_400Regular",
     color: Colors.light.textMuted,
     marginTop: Spacing.xs,
+  },
+  sessionSetupSection: {
+    marginTop: Spacing.xl,
+    paddingTop: Spacing.lg,
+    borderTopWidth: 1,
+    borderTopColor: Colors.light.divider,
+  },
+  sessionSetupTitle: {
+    fontSize: 16,
+    fontWeight: "700",
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.text,
+    marginBottom: 4,
+  },
+  sessionSetupHint: {
+    fontSize: 13,
+    fontFamily: "Nunito_400Regular",
+    color: Colors.light.textMuted,
+    marginBottom: Spacing.md,
+  },
+  sessionSetupButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: BorderRadius.sm,
+    padding: Spacing.lg,
+    gap: Spacing.md,
+    borderWidth: 1,
+    borderColor: Colors.light.divider,
+  },
+  sessionSetupButtonText: {
+    flex: 1,
+    fontSize: 15,
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.text,
   },
   saveButton: {
     backgroundColor: Colors.light.button,

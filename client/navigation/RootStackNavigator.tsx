@@ -27,6 +27,8 @@ import AdminScreen from "@/screens/admin/AdminScreen";
 import PractitionerTabNavigator from "@/navigation/PractitionerTabNavigator";
 import PractitionerSessionDetailScreen from "@/screens/practitioner/PractitionerSessionDetailScreen";
 import PractitionerProfileScreen from "@/screens/practitioner/PractitionerProfileScreen";
+import SessionOfferingsScreen from "@/screens/practitioner/SessionOfferingsScreen";
+import AddEditOfferingScreen from "@/screens/practitioner/AddEditOfferingScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type RootStackParamList = {
@@ -55,6 +57,8 @@ export type RootStackParamList = {
   PractitionerMain: undefined;
   PractitionerSessionDetail: { sessionId: string };
   PractitionerProfile: undefined;
+  SessionOfferings: undefined;
+  AddEditOffering: { offering: any; onSave: (o: any) => void };
   Modal: undefined;
   Placeholder: { title: string };
 };
@@ -197,6 +201,16 @@ export default function RootStackNavigator() {
       <Stack.Screen
         name="PractitionerProfile"
         component={PractitionerProfileScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="SessionOfferings"
+        component={SessionOfferingsScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="AddEditOffering"
+        component={AddEditOfferingScreen}
         options={{ headerShown: false }}
       />
       <Stack.Screen
