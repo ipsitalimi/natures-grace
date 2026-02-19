@@ -12,9 +12,11 @@ import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import { StoreCategory, StoreProduct } from "@/data/storeProducts";
 import { useDataContext } from "@/context/DataContext";
+import { useCart } from "@/context/CartContext";
 
 type StoreStackParamList = {
   StoreProductDetail: { productId: string };
+  Cart: undefined;
 };
 
 type MainTabParamList = {
@@ -82,6 +84,8 @@ export default function NGStoreScreen() {
   const [menuVisible, setMenuVisible] = useState(false);
   const [sectionOffsets, setSectionOffsets] = useState<Record<string, number>>({});
   const { storeCategories } = useDataContext();
+  const { getItemCount } = useCart();
+  const cartCount = getItemCount();
 
   const handleSectionLayout = (categoryId: string) => (event: LayoutChangeEvent) => {
     const { y } = event.nativeEvent.layout;
@@ -107,8 +111,17 @@ export default function NGStoreScreen() {
           <Feather name="arrow-left" size={22} color={Colors.light.accent} />
         </Pressable>
         <View style={styles.headerCenter} />
-        <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
-          <Feather name="bell" size={22} color={Colors.light.accent} />
+        <Pressable
+          style={styles.headerIconButton}
+          onPress={() => navigation.navigate("Cart" as never)}
+          testID="button-go-to-cart"
+        >
+          <Feather name="shopping-cart" size={22} color={Colors.light.accent} />
+          {cartCount > 0 ? (
+            <View style={styles.cartBadge}>
+              <ThemedText style={styles.cartBadgeText}>{cartCount > 9 ? "9+" : cartCount}</ThemedText>
+            </View>
+          ) : null}
         </Pressable>
       </View>
 
@@ -229,6 +242,24 @@ const styles = StyleSheet.create({
   },
   headerIconButton: {
     padding: 8,
+    position: "relative",
+  },
+  cartBadge: {
+    position: "absolute",
+    top: 2,
+    right: 0,
+    backgroundColor: "#D94F4F",
+    borderRadius: 10,
+    minWidth: 18,
+    height: 18,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 4,
+  },
+  cartBadgeText: {
+    fontSize: 10,
+    fontWeight: "700",
+    color: "#FFFFFF",
   },
   headerCenter: {
     flex: 1,

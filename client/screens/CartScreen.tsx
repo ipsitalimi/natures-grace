@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { View, StyleSheet, ScrollView, Pressable, Image, TextInput } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Feather } from "@expo/vector-icons";
 
@@ -9,19 +9,17 @@ import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import { productImages } from "@/data/storeProducts";
 import { useDataContext } from "@/context/DataContext";
+import { useCart } from "@/context/CartContext";
 
-type CartStackParamList = {
-  Cart: { productId: string };
+type CartNavParamList = {
+  Cart: undefined;
   OrderConfirmation: {
-    productId: string;
-    quantity: number;
     deliveryOption: string;
     totalPrice: number;
   };
 };
 
-type CartRouteProp = RouteProp<CartStackParamList, "Cart">;
-type NavigationProp = NativeStackNavigationProp<CartStackParamList>;
+type NavigationProp = NativeStackNavigationProp<CartNavParamList>;
 
 const deliveryOptions = [
   { id: "standard", label: "Standard Delivery", duration: "5-7 business days", price: 0 },
@@ -32,20 +30,39 @@ const deliveryOptions = [
 export default function CartScreen() {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<NavigationProp>();
-  const route = useRoute<CartRouteProp>();
-  const { productId } = route.params;
   const { storeCategories } = useDataContext();
-  const product = storeCategories.flatMap((c) => c.products).find((p) => p.id === productId);
+  const { items, updateQuantity, removeItem } = useCart();
 
-  const [quantity, setQuantity] = useState(1);
   const [selectedDelivery, setSelectedDelivery] = useState("standard");
   const [note, setNote] = useState("");
 
-  if (!product) {
+  const allProducts = storeCategories.flatMap((c) => c.products);
+
+  const cartProducts = items.map((item) => {
+    const product = allProducts.find((p) => p.id === item.productId);
+    return { ...item, product };
+  }).filter((item) => item.product != null);
+
+  const deliveryOption = deliveryOptions.find((d) => d.id === selectedDelivery)!;
+  const subtotal = cartProducts.reduce(
+    (sum, item) => sum + (item.product!.price * item.quantity),
+    0
+  );
+  const deliveryFee = deliveryOption.price;
+  const total = subtotal + deliveryFee;
+
+  const handlePlaceOrder = () => {
+    navigation.navigate("OrderConfirmation", {
+      deliveryOption: selectedDelivery,
+      totalPrice: total,
+    });
+  };
+
+  if (cartProducts.length === 0) {
     return (
       <View style={styles.container}>
         <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
-          <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()}>
+          <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()} testID="button-back">
             <Feather name="arrow-left" size={22} color={Colors.light.accent} />
           </Pressable>
           <View style={styles.headerCenter}>
@@ -54,28 +71,22 @@ export default function CartScreen() {
           <View style={styles.headerIconButton} />
         </View>
         <View style={styles.emptyState}>
-          <ThemedText style={styles.emptyText}>Product not found</ThemedText>
+          <View style={styles.emptyIconCircle}>
+            <Feather name="shopping-cart" size={36} color={Colors.light.textMuted} />
+          </View>
+          <ThemedText style={styles.emptyTitle}>Your cart is empty</ThemedText>
+          <ThemedText style={styles.emptySubtitle}>Browse the store and add some wellness products</ThemedText>
+          <Pressable
+            style={styles.emptyButton}
+            onPress={() => navigation.goBack()}
+            testID="button-browse-store"
+          >
+            <ThemedText style={styles.emptyButtonText}>Browse Store</ThemedText>
+          </Pressable>
         </View>
       </View>
     );
   }
-
-  const deliveryOption = deliveryOptions.find((d) => d.id === selectedDelivery)!;
-  const subtotal = product.price * quantity;
-  const deliveryFee = deliveryOption.price;
-  const total = subtotal + deliveryFee;
-
-  const handlePlaceOrder = () => {
-    navigation.navigate("OrderConfirmation", {
-      productId,
-      quantity,
-      deliveryOption: selectedDelivery,
-      totalPrice: total,
-    });
-  };
-
-  const incrementQuantity = () => setQuantity((prev) => Math.min(prev + 1, 10));
-  const decrementQuantity = () => setQuantity((prev) => Math.max(prev - 1, 1));
 
   return (
     <View style={styles.container}>
@@ -84,7 +95,7 @@ export default function CartScreen() {
           <Feather name="arrow-left" size={22} color={Colors.light.accent} />
         </Pressable>
         <View style={styles.headerCenter}>
-          <ThemedText style={styles.headerTitle}>Cart</ThemedText>
+          <ThemedText style={styles.headerTitle}>Cart ({cartProducts.length})</ThemedText>
         </View>
         <View style={styles.headerIconButton} />
       </View>
@@ -94,50 +105,67 @@ export default function CartScreen() {
         contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + 120 }]}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.productCard}>
-          <View style={styles.productImageContainer}>
-            {productImages[product.id] ? (
-              <Image source={productImages[product.id]} style={styles.productImage} resizeMode="cover" />
-            ) : (
-              <View style={styles.imagePlaceholder}>
-                <View style={styles.placeholderCircle} />
-              </View>
-            )}
-          </View>
-          <View style={styles.productInfo}>
-            <ThemedText style={styles.productCategory}>{product.category}</ThemedText>
-            <ThemedText style={styles.productName} numberOfLines={2}>{product.name}</ThemedText>
-            <ThemedText style={styles.productPrice}>${product.price.toFixed(2)}</ThemedText>
-          </View>
-        </View>
-
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
-            <Feather name="hash" size={18} color={Colors.light.accent} />
-            <ThemedText style={styles.sectionTitle}>Quantity</ThemedText>
+            <Feather name="shopping-bag" size={18} color={Colors.light.accent} />
+            <ThemedText style={styles.sectionTitle}>Items</ThemedText>
           </View>
-          <ThemedText style={styles.sectionSubtitle}>How many would you like?</ThemedText>
-          <View style={styles.quantityRow}>
-            <Pressable
-              style={[styles.quantityButton, quantity <= 1 && styles.quantityButtonDisabled]}
-              onPress={decrementQuantity}
-              disabled={quantity <= 1}
-              testID="button-decrease-quantity"
-            >
-              <Feather name="minus" size={18} color={quantity <= 1 ? Colors.light.textMuted : Colors.light.accent} />
-            </Pressable>
-            <View style={styles.quantityDisplay}>
-              <ThemedText style={styles.quantityText}>{quantity}</ThemedText>
-            </View>
-            <Pressable
-              style={[styles.quantityButton, quantity >= 10 && styles.quantityButtonDisabled]}
-              onPress={incrementQuantity}
-              disabled={quantity >= 10}
-              testID="button-increase-quantity"
-            >
-              <Feather name="plus" size={18} color={quantity >= 10 ? Colors.light.textMuted : Colors.light.accent} />
-            </Pressable>
-          </View>
+          {cartProducts.map((item) => {
+            const product = item.product!;
+            return (
+              <View key={item.productId} style={styles.cartItemCard} testID={`cart-item-${item.productId}`}>
+                <View style={styles.cartItemTop}>
+                  <View style={styles.productImageContainer}>
+                    {productImages[product.id] ? (
+                      <Image source={productImages[product.id]} style={styles.productImage} resizeMode="cover" />
+                    ) : (
+                      <View style={styles.imagePlaceholder}>
+                        <View style={styles.placeholderCircle} />
+                      </View>
+                    )}
+                  </View>
+                  <View style={styles.productInfo}>
+                    <ThemedText style={styles.productCategory}>{product.category}</ThemedText>
+                    <ThemedText style={styles.productName} numberOfLines={2}>{product.name}</ThemedText>
+                    <ThemedText style={styles.productPrice}>${product.price.toFixed(2)}</ThemedText>
+                  </View>
+                  <Pressable
+                    style={styles.removeButton}
+                    onPress={() => removeItem(item.productId)}
+                    testID={`button-remove-${item.productId}`}
+                  >
+                    <Feather name="trash-2" size={16} color="#D94F4F" />
+                  </Pressable>
+                </View>
+                <View style={styles.cartItemBottom}>
+                  <View style={styles.quantityRow}>
+                    <Pressable
+                      style={[styles.quantityButton, item.quantity <= 1 && styles.quantityButtonDisabled]}
+                      onPress={() => updateQuantity(item.productId, item.quantity - 1)}
+                      disabled={item.quantity <= 1}
+                      testID={`button-decrease-${item.productId}`}
+                    >
+                      <Feather name="minus" size={16} color={item.quantity <= 1 ? Colors.light.textMuted : Colors.light.accent} />
+                    </Pressable>
+                    <View style={styles.quantityDisplay}>
+                      <ThemedText style={styles.quantityText}>{item.quantity}</ThemedText>
+                    </View>
+                    <Pressable
+                      style={[styles.quantityButton, item.quantity >= 10 && styles.quantityButtonDisabled]}
+                      onPress={() => updateQuantity(item.productId, item.quantity + 1)}
+                      disabled={item.quantity >= 10}
+                      testID={`button-increase-${item.productId}`}
+                    >
+                      <Feather name="plus" size={16} color={item.quantity >= 10 ? Colors.light.textMuted : Colors.light.accent} />
+                    </Pressable>
+                  </View>
+                  <ThemedText style={styles.itemSubtotal}>
+                    ${(product.price * item.quantity).toFixed(2)}
+                  </ThemedText>
+                </View>
+              </View>
+            );
+          })}
         </View>
 
         <View style={styles.section}>
@@ -207,23 +235,23 @@ export default function CartScreen() {
 
         <View style={styles.summaryCard}>
           <ThemedText style={styles.summaryTitle}>Order Summary</ThemedText>
-
-          <View style={styles.summaryRow}>
-            <ThemedText style={styles.summaryLabel}>
-              {product.name} x {quantity}
-            </ThemedText>
-            <ThemedText style={styles.summaryValue}>${subtotal.toFixed(2)}</ThemedText>
-          </View>
-
+          {cartProducts.map((item) => (
+            <View key={item.productId} style={styles.summaryRow}>
+              <ThemedText style={styles.summaryLabel} numberOfLines={1}>
+                {item.product!.name} x {item.quantity}
+              </ThemedText>
+              <ThemedText style={styles.summaryValue}>
+                ${(item.product!.price * item.quantity).toFixed(2)}
+              </ThemedText>
+            </View>
+          ))}
           <View style={styles.summaryRow}>
             <ThemedText style={styles.summaryLabel}>Delivery</ThemedText>
             <ThemedText style={styles.summaryValue}>
               {deliveryFee === 0 ? "Free" : `$${deliveryFee.toFixed(2)}`}
             </ThemedText>
           </View>
-
           <View style={styles.divider} />
-
           <View style={styles.summaryRow}>
             <ThemedText style={styles.totalLabel}>Total</ThemedText>
             <ThemedText style={styles.totalValue}>${total.toFixed(2)}</ThemedText>
@@ -289,63 +317,37 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: Spacing.xl,
   },
-  emptyText: {
-    fontSize: 16,
-    color: Colors.light.textSecondary,
-  },
-  productCard: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: Colors.light.cardBackground,
-    borderRadius: BorderRadius.lg,
-    padding: Spacing.md,
-    marginBottom: Spacing.xl,
-  },
-  productImageContainer: {
-    width: 72,
-    height: 72,
-    borderRadius: BorderRadius.md,
-    overflow: "hidden",
+  emptyIconCircle: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
     backgroundColor: Colors.light.backgroundSecondary,
-  },
-  productImage: {
-    width: "100%",
-    height: "100%",
-  },
-  imagePlaceholder: {
-    flex: 1,
     alignItems: "center",
     justifyContent: "center",
+    marginBottom: Spacing.xl,
   },
-  placeholderCircle: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: Colors.light.accent,
-    opacity: 0.08,
-  },
-  productInfo: {
-    marginLeft: Spacing.md,
-    flex: 1,
-  },
-  productCategory: {
-    fontSize: 11,
-    fontWeight: "500",
-    color: Colors.light.textSecondary,
-    textTransform: "uppercase",
-    letterSpacing: 0.8,
-    marginBottom: 2,
-  },
-  productName: {
-    fontSize: 16,
+  emptyTitle: {
+    fontSize: 20,
     fontWeight: "600",
     color: Colors.light.text,
-    marginBottom: 4,
+    marginBottom: 8,
   },
-  productPrice: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: Colors.light.accent,
+  emptySubtitle: {
+    fontSize: 14,
+    color: Colors.light.textSecondary,
+    textAlign: "center",
+    marginBottom: Spacing.xl,
+  },
+  emptyButton: {
+    backgroundColor: Colors.light.button,
+    borderRadius: BorderRadius.md,
+    paddingVertical: 14,
+    paddingHorizontal: 32,
+  },
+  emptyButtonText: {
+    fontSize: 15,
+    fontWeight: "600",
+    color: "#FFFFFF",
   },
   section: {
     marginBottom: Spacing.xl,
@@ -366,16 +368,85 @@ const styles = StyleSheet.create({
     color: Colors.light.textSecondary,
     marginBottom: Spacing.md,
   },
+  cartItemCard: {
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: BorderRadius.lg,
+    padding: Spacing.md,
+    marginTop: Spacing.md,
+  },
+  cartItemTop: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  productImageContainer: {
+    width: 64,
+    height: 64,
+    borderRadius: BorderRadius.md,
+    overflow: "hidden",
+    backgroundColor: Colors.light.backgroundSecondary,
+  },
+  productImage: {
+    width: "100%",
+    height: "100%",
+  },
+  imagePlaceholder: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  placeholderCircle: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: Colors.light.accent,
+    opacity: 0.08,
+  },
+  productInfo: {
+    marginLeft: Spacing.md,
+    flex: 1,
+  },
+  productCategory: {
+    fontSize: 10,
+    fontWeight: "500",
+    color: Colors.light.textSecondary,
+    textTransform: "uppercase",
+    letterSpacing: 0.8,
+    marginBottom: 2,
+  },
+  productName: {
+    fontSize: 15,
+    fontWeight: "600",
+    color: Colors.light.text,
+    marginBottom: 2,
+  },
+  productPrice: {
+    fontSize: 14,
+    fontWeight: "700",
+    color: Colors.light.accent,
+  },
+  removeButton: {
+    padding: 8,
+    marginLeft: 4,
+  },
+  cartItemBottom: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginTop: Spacing.md,
+    paddingTop: Spacing.md,
+    borderTopWidth: 1,
+    borderTopColor: Colors.light.divider,
+  },
   quantityRow: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 16,
+    gap: 12,
   },
   quantityButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: Colors.light.cardBackground,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: Colors.light.backgroundRoot,
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1.5,
@@ -386,13 +457,18 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.light.backgroundSecondary,
   },
   quantityDisplay: {
-    minWidth: 48,
+    minWidth: 28,
     alignItems: "center",
   },
   quantityText: {
-    fontSize: 22,
+    fontSize: 18,
     fontWeight: "700",
     color: Colors.light.text,
+  },
+  itemSubtotal: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: Colors.light.accent,
   },
   deliveryOptions: {
     gap: 10,

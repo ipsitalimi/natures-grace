@@ -13,12 +13,14 @@ import RootStackNavigator from "@/navigation/RootStackNavigator";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { BookingProvider } from "@/context/BookingContext";
 import { DataProvider } from "@/context/DataContext";
+import { CartProvider } from "@/context/CartContext";
 
 export default function App() {
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <DataProvider>
+        <CartProvider>
         <BookingProvider>
           <SafeAreaProvider>
             <GestureHandlerRootView style={styles.root}>
@@ -31,6 +33,7 @@ export default function App() {
             </GestureHandlerRootView>
           </SafeAreaProvider>
         </BookingProvider>
+        </CartProvider>
         </DataProvider>
       </QueryClientProvider>
     </ErrorBoundary>

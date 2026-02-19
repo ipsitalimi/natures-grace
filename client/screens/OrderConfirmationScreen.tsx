@@ -1,5 +1,5 @@
-import React from "react";
-import { View, StyleSheet, Pressable, Image } from "react-native";
+import React, { useEffect, useRef } from "react";
+import { View, StyleSheet, Pressable, Image, ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation, useRoute, RouteProp, CommonActions } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -9,11 +9,10 @@ import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import { productImages } from "@/data/storeProducts";
 import { useDataContext } from "@/context/DataContext";
+import { useCart } from "@/context/CartContext";
 
 type OrderConfirmationParamList = {
   OrderConfirmation: {
-    productId: string;
-    quantity: number;
     deliveryOption: string;
     totalPrice: number;
   };
@@ -31,9 +30,18 @@ export default function OrderConfirmationScreen() {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<NativeStackNavigationProp<any>>();
   const route = useRoute<OrderConfirmationRouteProp>();
-  const { productId, quantity, deliveryOption, totalPrice } = route.params;
+  const { deliveryOption, totalPrice } = route.params;
   const { storeCategories } = useDataContext();
-  const product = storeCategories.flatMap((c) => c.products).find((p) => p.id === productId);
+  const { items, clearCart } = useCart();
+
+  const orderedItemsRef = useRef(items.map((item) => ({ ...item })));
+  const orderedItems = orderedItemsRef.current;
+
+  const allProducts = storeCategories.flatMap((c) => c.products);
+
+  useEffect(() => {
+    clearCart();
+  }, []);
 
   const handleContinueShopping = () => {
     navigation.dispatch(
@@ -44,9 +52,14 @@ export default function OrderConfirmationScreen() {
     );
   };
 
+  const orderNumber = useRef(Math.floor(100000 + Math.random() * 900000)).current;
+
   return (
     <View style={styles.container}>
-      <View style={[styles.content, { paddingTop: insets.top + 40, paddingBottom: insets.bottom + 20 }]}>
+      <ScrollView
+        contentContainerStyle={[styles.content, { paddingTop: insets.top + 40, paddingBottom: insets.bottom + 20 }]}
+        showsVerticalScrollIndicator={false}
+      >
         <View style={styles.successIconContainer}>
           <View style={styles.successCircle}>
             <Feather name="check" size={40} color="#FFFFFF" />
@@ -58,46 +71,54 @@ export default function OrderConfirmationScreen() {
           Thank you for your order! Your wellness journey continues.
         </ThemedText>
 
-        {product ? (
-          <View style={styles.orderCard}>
-            <View style={styles.orderProductRow}>
-              <View style={styles.orderImageContainer}>
-                {productImages[product.id] ? (
-                  <Image source={productImages[product.id]} style={styles.orderImage} resizeMode="cover" />
-                ) : (
-                  <View style={styles.orderImagePlaceholder} />
-                )}
+        <View style={styles.orderCard}>
+          <ThemedText style={styles.orderCardTitle}>Order Items</ThemedText>
+          {orderedItems.map((item) => {
+            const product = allProducts.find((p) => p.id === item.productId);
+            if (!product) return null;
+            return (
+              <View key={item.productId} style={styles.orderProductRow}>
+                <View style={styles.orderImageContainer}>
+                  {productImages[product.id] ? (
+                    <Image source={productImages[product.id]} style={styles.orderImage} resizeMode="cover" />
+                  ) : (
+                    <View style={styles.orderImagePlaceholder} />
+                  )}
+                </View>
+                <View style={styles.orderProductInfo}>
+                  <ThemedText style={styles.orderProductName} numberOfLines={2}>{product.name}</ThemedText>
+                  <ThemedText style={styles.orderProductQty}>Qty: {item.quantity}</ThemedText>
+                </View>
+                <ThemedText style={styles.orderProductPrice}>
+                  ${(product.price * item.quantity).toFixed(2)}
+                </ThemedText>
               </View>
-              <View style={styles.orderProductInfo}>
-                <ThemedText style={styles.orderProductName} numberOfLines={2}>{product.name}</ThemedText>
-                <ThemedText style={styles.orderProductQty}>Qty: {quantity}</ThemedText>
-              </View>
-            </View>
+            );
+          })}
 
-            <View style={styles.orderDivider} />
+          <View style={styles.orderDivider} />
 
-            <View style={styles.orderDetailRow}>
-              <Feather name="truck" size={14} color={Colors.light.textSecondary} />
-              <ThemedText style={styles.orderDetailText}>
-                {deliveryLabels[deliveryOption] || "Standard Delivery"}
-              </ThemedText>
-            </View>
-
-            <View style={styles.orderDetailRow}>
-              <Feather name="credit-card" size={14} color={Colors.light.textSecondary} />
-              <ThemedText style={styles.orderDetailText}>
-                Total: ${totalPrice.toFixed(2)}
-              </ThemedText>
-            </View>
-
-            <View style={styles.orderDetailRow}>
-              <Feather name="hash" size={14} color={Colors.light.textSecondary} />
-              <ThemedText style={styles.orderDetailText}>
-                Order #{Math.floor(100000 + Math.random() * 900000)}
-              </ThemedText>
-            </View>
+          <View style={styles.orderDetailRow}>
+            <Feather name="truck" size={14} color={Colors.light.textSecondary} />
+            <ThemedText style={styles.orderDetailText}>
+              {deliveryLabels[deliveryOption] || "Standard Delivery"}
+            </ThemedText>
           </View>
-        ) : null}
+
+          <View style={styles.orderDetailRow}>
+            <Feather name="credit-card" size={14} color={Colors.light.textSecondary} />
+            <ThemedText style={styles.orderDetailText}>
+              Total: ${totalPrice.toFixed(2)}
+            </ThemedText>
+          </View>
+
+          <View style={styles.orderDetailRow}>
+            <Feather name="hash" size={14} color={Colors.light.textSecondary} />
+            <ThemedText style={styles.orderDetailText}>
+              Order #{orderNumber}
+            </ThemedText>
+          </View>
+        </View>
 
         <View style={styles.infoCard}>
           <Feather name="mail" size={16} color={Colors.light.accent} />
@@ -115,7 +136,7 @@ export default function OrderConfirmationScreen() {
             <ThemedText style={styles.primaryButtonText}>Continue Shopping</ThemedText>
           </Pressable>
         </View>
-      </View>
+      </ScrollView>
     </View>
   );
 }
@@ -126,7 +147,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.light.backgroundRoot,
   },
   content: {
-    flex: 1,
     paddingHorizontal: Spacing.xl,
     alignItems: "center",
   },
@@ -163,13 +183,20 @@ const styles = StyleSheet.create({
     padding: Spacing.lg,
     marginBottom: Spacing.xl,
   },
+  orderCardTitle: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: Colors.light.text,
+    marginBottom: Spacing.md,
+  },
   orderProductRow: {
     flexDirection: "row",
     alignItems: "center",
+    marginBottom: Spacing.md,
   },
   orderImageContainer: {
-    width: 56,
-    height: 56,
+    width: 48,
+    height: 48,
     borderRadius: BorderRadius.sm,
     overflow: "hidden",
     backgroundColor: Colors.light.backgroundSecondary,
@@ -187,14 +214,20 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   orderProductName: {
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: "600",
     color: Colors.light.text,
     marginBottom: 2,
   },
   orderProductQty: {
-    fontSize: 13,
+    fontSize: 12,
     color: Colors.light.textSecondary,
+  },
+  orderProductPrice: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: Colors.light.accent,
+    marginLeft: 8,
   },
   orderDivider: {
     height: 1,

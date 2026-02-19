@@ -9,10 +9,8 @@ import OrderConfirmationScreen from "@/screens/OrderConfirmationScreen";
 export type StoreStackParamList = {
   StoreMain: undefined;
   StoreProductDetail: { productId: string };
-  Cart: { productId: string };
+  Cart: undefined;
   OrderConfirmation: {
-    productId: string;
-    quantity: number;
     deliveryOption: string;
     totalPrice: number;
   };

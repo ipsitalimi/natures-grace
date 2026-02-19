@@ -51,10 +51,8 @@ export type RootStackParamList = {
   ResourceDetail: { resourceId: string };
   NGStore: undefined;
   StoreProductDetail: { productId: string };
-  Cart: { productId: string };
+  Cart: undefined;
   OrderConfirmation: {
-    productId: string;
-    quantity: number;
     deliveryOption: string;
     totalPrice: number;
   };

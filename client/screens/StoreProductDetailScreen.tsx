@@ -1,5 +1,5 @@
-import React from "react";
-import { View, StyleSheet, ScrollView, Pressable, Image } from "react-native";
+import React, { useState, useEffect } from "react";
+import { View, StyleSheet, ScrollView, Pressable, Image, Animated } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -9,10 +9,11 @@ import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import { productImages } from "@/data/storeProducts";
 import { useDataContext } from "@/context/DataContext";
+import { useCart } from "@/context/CartContext";
 
 type StoreParamList = {
   StoreProductDetail: { productId: string };
-  Cart: { productId: string };
+  Cart: undefined;
 };
 
 export default function StoreProductDetailScreen() {
@@ -21,9 +22,21 @@ export default function StoreProductDetailScreen() {
   const route = useRoute<RouteProp<StoreParamList, "StoreProductDetail">>();
   const { productId } = route.params;
   const { storeCategories } = useDataContext();
+  const { addItem, getItemCount } = useCart();
   const product = storeCategories.flatMap((c) => c.products).find((p) => p.id === productId);
+  const cartCount = getItemCount();
+
+  const [showToast, setShowToast] = useState(false);
+  const [toastOpacity] = useState(new Animated.Value(0));
+
   const handleAddToCart = () => {
-    navigation.navigate("Cart", { productId });
+    addItem(productId);
+    setShowToast(true);
+    Animated.sequence([
+      Animated.timing(toastOpacity, { toValue: 1, duration: 200, useNativeDriver: true }),
+      Animated.delay(1500),
+      Animated.timing(toastOpacity, { toValue: 0, duration: 300, useNativeDriver: true }),
+    ]).start(() => setShowToast(false));
   };
 
   if (!product) {
@@ -34,12 +47,7 @@ export default function StoreProductDetailScreen() {
             <Feather name="arrow-left" size={22} color={Colors.light.accent} />
           </Pressable>
           <View style={styles.headerCenter} />
-          <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
-            <Feather name="bell" size={22} color={Colors.light.accent} />
-          </Pressable>
-        </View>
-        <View style={styles.titleSection}>
-          <ThemedText style={styles.pageTitle}>Product</ThemedText>
+          <View style={styles.headerIconButton} />
         </View>
         <View style={styles.emptyState}>
           <ThemedText style={styles.emptyText}>Product not found</ThemedText>
@@ -55,8 +63,17 @@ export default function StoreProductDetailScreen() {
           <Feather name="arrow-left" size={22} color={Colors.light.accent} />
         </Pressable>
         <View style={styles.headerCenter} />
-        <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
-          <Feather name="bell" size={22} color={Colors.light.accent} />
+        <Pressable
+          style={styles.headerIconButton}
+          onPress={() => navigation.navigate("Cart")}
+          testID="button-go-to-cart"
+        >
+          <Feather name="shopping-cart" size={22} color={Colors.light.accent} />
+          {cartCount > 0 ? (
+            <View style={styles.cartBadge}>
+              <ThemedText style={styles.cartBadgeText}>{cartCount > 9 ? "9+" : cartCount}</ThemedText>
+            </View>
+          ) : null}
         </Pressable>
       </View>
 
@@ -101,9 +118,20 @@ export default function StoreProductDetailScreen() {
           onPress={handleAddToCart}
           testID="button-add-to-cart"
         >
+          <Feather name="shopping-cart" size={18} color="#FFFFFF" style={{ marginRight: 8 }} />
           <ThemedText style={styles.addToCartText}>Add to Cart</ThemedText>
         </Pressable>
       </View>
+
+      {showToast ? (
+        <Animated.View style={[styles.toast, { opacity: toastOpacity, bottom: insets.bottom + 90 }]}>
+          <Feather name="check-circle" size={18} color="#FFFFFF" />
+          <ThemedText style={styles.toastText}>Added to cart</ThemedText>
+          <Pressable onPress={() => navigation.navigate("Cart")} testID="button-toast-view-cart">
+            <ThemedText style={styles.toastLink}>View Cart</ThemedText>
+          </Pressable>
+        </Animated.View>
+      ) : null}
     </View>
   );
 }
@@ -123,21 +151,27 @@ const styles = StyleSheet.create({
   },
   headerIconButton: {
     padding: 8,
+    position: "relative",
   },
   headerCenter: {
     flex: 1,
   },
-  titleSection: {
+  cartBadge: {
+    position: "absolute",
+    top: 2,
+    right: 0,
+    backgroundColor: "#D94F4F",
+    borderRadius: 10,
+    minWidth: 18,
+    height: 18,
     alignItems: "center",
-    marginBottom: Spacing.lg,
-    paddingHorizontal: Spacing.lg,
+    justifyContent: "center",
+    paddingHorizontal: 4,
   },
-  pageTitle: {
-    fontSize: 34,
-    fontWeight: "600",
-    color: Colors.light.accent,
-    fontFamily: "ui-serif",
-    letterSpacing: 0.5,
+  cartBadgeText: {
+    fontSize: 10,
+    fontWeight: "700",
+    color: "#FFFFFF",
   },
   scrollView: {
     flex: 1,
@@ -218,6 +252,7 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     alignItems: "center",
     justifyContent: "center",
+    flexDirection: "row",
   },
   addToCartButtonPressed: {
     opacity: 0.85,
@@ -226,6 +261,30 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "600",
     color: "#FFFFFF",
+  },
+  toast: {
+    position: "absolute",
+    left: Spacing.lg,
+    right: Spacing.lg,
+    backgroundColor: Colors.light.accent,
+    borderRadius: BorderRadius.md,
+    paddingVertical: 14,
+    paddingHorizontal: Spacing.lg,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+  },
+  toastText: {
+    flex: 1,
+    fontSize: 14,
+    fontWeight: "600",
+    color: "#FFFFFF",
+  },
+  toastLink: {
+    fontSize: 14,
+    fontWeight: "700",
+    color: "#FFFFFF",
+    textDecorationLine: "underline",
   },
   emptyState: {
     flex: 1,
