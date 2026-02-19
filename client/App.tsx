@@ -14,6 +14,7 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { BookingProvider } from "@/context/BookingContext";
 import { DataProvider } from "@/context/DataContext";
 import { CartProvider } from "@/context/CartContext";
+import { JournalProvider } from "@/context/JournalContext";
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
       <QueryClientProvider client={queryClient}>
         <DataProvider>
         <CartProvider>
+        <JournalProvider>
         <BookingProvider>
           <SafeAreaProvider>
             <GestureHandlerRootView style={styles.root}>
@@ -33,6 +35,7 @@ export default function App() {
             </GestureHandlerRootView>
           </SafeAreaProvider>
         </BookingProvider>
+        </JournalProvider>
         </CartProvider>
         </DataProvider>
       </QueryClientProvider>

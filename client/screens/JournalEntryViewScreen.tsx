@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { View, StyleSheet, ScrollView, Pressable } from "react-native";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -7,12 +7,21 @@ import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-import ProfileDrawer from "@/components/ProfileDrawer";
-import { mockJournalEntriesContent } from "@/data/mockJournalEntries";
+import { useJournal } from "@/context/JournalContext";
 
 type RouteParams = {
   JournalEntryView: { entryId: string };
 };
+
+function getMoodColor(mood: string): string {
+  switch (mood) {
+    case "Peaceful": return "#7BA68A";
+    case "Grateful": return "#C4A97A";
+    case "Anxious": return "#C47A7A";
+    case "Hopeful": return "#7AAEC4";
+    default: return Colors.light.accent;
+  }
+}
 
 export default function JournalEntryViewScreen() {
   const insets = useSafeAreaInsets();
@@ -20,9 +29,9 @@ export default function JournalEntryViewScreen() {
   const navigation = useNavigation();
   const route = useRoute<RouteProp<RouteParams, "JournalEntryView">>();
   const { entryId } = route.params;
-  const [drawerVisible, setDrawerVisible] = useState(false);
+  const { entries } = useJournal();
 
-  const entry = mockJournalEntriesContent[entryId];
+  const entry = entries.find((e) => e.id === entryId);
 
   if (!entry) {
     return (
@@ -32,9 +41,7 @@ export default function JournalEntryViewScreen() {
             <Feather name="arrow-left" size={22} color={Colors.light.accent} />
           </Pressable>
           <View style={styles.headerCenter} />
-          <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
-            <Feather name="bell" size={22} color={Colors.light.accent} />
-          </Pressable>
+          <View style={styles.headerIconButton} />
         </View>
         <View style={styles.titleSection}>
           <ThemedText style={styles.pageTitle}>Entry</ThemedText>
@@ -48,15 +55,12 @@ export default function JournalEntryViewScreen() {
 
   return (
     <View style={styles.container}>
-      <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
       <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
-        <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()}>
+        <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()} testID="button-back">
           <Feather name="arrow-left" size={22} color={Colors.light.accent} />
         </Pressable>
         <View style={styles.headerCenter} />
-        <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
-          <Feather name="bell" size={22} color={Colors.light.accent} />
-        </Pressable>
+        <View style={styles.headerIconButton} />
       </View>
 
       <View style={styles.titleSection}>
@@ -68,13 +72,27 @@ export default function JournalEntryViewScreen() {
         contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarHeight + 20 }]}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.dateContainer}>
-          <Feather name="calendar" size={16} color={Colors.light.accent} />
-          <ThemedText style={styles.dateText}>{entry.date}</ThemedText>
+        <View style={styles.metaRow}>
+          <View style={styles.dateContainer}>
+            <Feather name="calendar" size={16} color={Colors.light.accent} />
+            <ThemedText style={styles.dateText}>{entry.date}</ThemedText>
+          </View>
+          {entry.mood ? (
+            <View style={styles.moodChip}>
+              <View style={[styles.moodDot, { backgroundColor: getMoodColor(entry.mood) }]} />
+              <ThemedText style={styles.moodText}>{entry.mood}</ThemedText>
+            </View>
+          ) : null}
         </View>
 
         <View style={styles.contentCard}>
           <ThemedText style={styles.entryText}>{entry.fullText}</ThemedText>
+        </View>
+
+        <View style={styles.wordCountRow}>
+          <ThemedText style={styles.wordCountText}>
+            {entry.fullText.trim().split(/\s+/).length} words
+          </ThemedText>
         </View>
       </ScrollView>
     </View>
@@ -96,6 +114,7 @@ const styles = StyleSheet.create({
   },
   headerIconButton: {
     padding: 8,
+    width: 40,
   },
   headerCenter: {
     flex: 1,
@@ -127,16 +146,40 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: Colors.light.textSecondary,
   },
+  metaRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: Spacing.lg,
+  },
   dateContainer: {
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
-    marginBottom: Spacing.lg,
   },
   dateText: {
     fontSize: 15,
     fontWeight: "500",
     color: Colors.light.accent,
+  },
+  moodChip: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: 16,
+    paddingVertical: 4,
+    paddingHorizontal: 12,
+    gap: 6,
+  },
+  moodDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+  },
+  moodText: {
+    fontSize: 13,
+    color: Colors.light.textSecondary,
+    fontWeight: "500",
   },
   contentCard: {
     backgroundColor: Colors.light.cardBackground,
@@ -147,5 +190,15 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 26,
     color: Colors.light.text,
+  },
+  wordCountRow: {
+    alignItems: "flex-end",
+    paddingTop: Spacing.sm,
+    paddingHorizontal: 4,
+  },
+  wordCountText: {
+    fontSize: 12,
+    color: Colors.light.textSecondary,
+    opacity: 0.5,
   },
 });

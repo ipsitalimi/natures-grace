@@ -12,12 +12,15 @@ import Svg, { Path, Circle, Rect } from "react-native-svg";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
+import { useJournal } from "@/context/JournalContext";
 
 type MoodStackParamList = {
-  JournalEditor: undefined;
+  JournalEditor: { prompt?: string } | undefined;
   JournalEntriesList: undefined;
+  JournalEntryView: { entryId: string };
   Gratitude: undefined;
   MonthlyOverview: undefined;
+  GuidedReflection: undefined;
 };
 
 type MainTabParamList = {
@@ -93,6 +96,16 @@ function CalendarIcon({ size, color }: { size: number; color: string }) {
   );
 }
 
+function getMoodColor(mood: string): string {
+  switch (mood) {
+    case "Peaceful": return "#7BA68A";
+    case "Grateful": return "#C4A97A";
+    case "Anxious": return "#C47A7A";
+    case "Hopeful": return "#7AAEC4";
+    default: return Colors.light.accent;
+  }
+}
+
 interface MenuItemProps {
   icon: React.ReactNode;
   title: string;
@@ -103,7 +116,10 @@ interface MenuItemProps {
 
 function MenuItem({ icon, title, subtitle, badge, onPress }: MenuItemProps) {
   return (
-    <Pressable style={styles.menuItem} onPress={onPress}>
+    <Pressable
+      style={({ pressed }) => [styles.menuItem, pressed && styles.menuItemPressed]}
+      onPress={onPress}
+    >
       <View style={styles.menuIconContainer}>
         {icon}
       </View>
@@ -128,8 +144,10 @@ export default function MoodScreen() {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<NavigationProp>();
   const [drawerVisible, setDrawerVisible] = useState(false);
-  const [selectedMood, setSelectedMood] = useState<string | null>(null);
-  const [moodConfirmed, setMoodConfirmed] = useState(false);
+  const { entries, selectedMood, setSelectedMood, getStreak } = useJournal();
+
+  const streak = getStreak();
+  const recentEntries = entries.slice(0, 3);
 
   const todayDate = new Date().toLocaleDateString("en-US", {
     weekday: "long",
@@ -138,13 +156,17 @@ export default function MoodScreen() {
   });
 
   const handleMoodSelect = (mood: string) => {
-    setSelectedMood(mood);
-    setMoodConfirmed(true);
-    setTimeout(() => setMoodConfirmed(false), 2000);
+    setSelectedMood(selectedMood === mood ? null : mood);
   };
 
   const goBackToHome = () => {
     navigation.navigate("HomeTab");
+  };
+
+  const getStreakIcon = () => {
+    if (streak >= 7) return "\u2728";
+    if (streak >= 3) return "\uD83D\uDD25";
+    return "\uD83C\uDF31";
   };
 
   return (
@@ -160,10 +182,18 @@ export default function MoodScreen() {
         </Pressable>
       </View>
       
-      <View style={styles.content}>
+      <View style={styles.topContent}>
         <View style={styles.titleSection}>
           <ThemedText style={styles.title}>Journal</ThemedText>
         </View>
+
+        {streak > 0 ? (
+          <View style={styles.streakContainer} testID="text-streak">
+            <ThemedText style={styles.streakText}>
+              {getStreakIcon()} {streak} day reflection streak
+            </ThemedText>
+          </View>
+        ) : null}
       </View>
 
       <ScrollView
@@ -176,9 +206,21 @@ export default function MoodScreen() {
           <ThemedText style={styles.promptText}>
             Take a moment to reflect on your day and capture your thoughts.
           </ThemedText>
-          <Pressable style={styles.writeButton} onPress={() => navigation.navigate("JournalEditor")}>
+          <Pressable
+            style={styles.writeButton}
+            onPress={() => navigation.navigate("JournalEditor")}
+            testID="button-write-entry"
+          >
             <PenIcon size={16} color="#FFFFFF" />
             <ThemedText style={styles.writeButtonText}>Write Today's Entry</ThemedText>
+          </Pressable>
+          <Pressable
+            style={styles.guidedButton}
+            onPress={() => navigation.navigate("GuidedReflection")}
+            testID="button-guided-reflection"
+          >
+            <Feather name="compass" size={16} color={Colors.light.accent} />
+            <ThemedText style={styles.guidedButtonText}>I don't know what to write</ThemedText>
           </Pressable>
         </View>
 
@@ -193,7 +235,9 @@ export default function MoodScreen() {
                   selectedMood === mood && styles.moodOptionSelected,
                 ]}
                 onPress={() => handleMoodSelect(mood)}
+                testID={`mood-chip-${mood.toLowerCase()}`}
               >
+                <View style={[styles.moodColorDot, { backgroundColor: getMoodColor(mood) }]} />
                 <ThemedText
                   style={[
                     styles.moodEmoji,
@@ -205,13 +249,44 @@ export default function MoodScreen() {
               </Pressable>
             ))}
           </View>
-          {moodConfirmed ? (
+          {selectedMood ? (
             <View style={styles.moodConfirmation}>
               <Feather name="check" size={14} color={Colors.light.accent} />
-              <ThemedText style={styles.moodConfirmationText}>Mood recorded</ThemedText>
+              <ThemedText style={styles.moodConfirmationText}>
+                Feeling {selectedMood.toLowerCase()} - will be attached to your next entry
+              </ThemedText>
             </View>
           ) : null}
         </View>
+
+        {recentEntries.length > 0 ? (
+          <View style={styles.recentSection}>
+            <View style={styles.recentHeader}>
+              <ThemedText style={styles.sectionTitle}>Recent Entries</ThemedText>
+              <Pressable onPress={() => navigation.navigate("JournalEntriesList")} testID="button-see-all">
+                <ThemedText style={styles.seeAllText}>See All</ThemedText>
+              </Pressable>
+            </View>
+            {recentEntries.map((entry) => (
+              <Pressable
+                key={entry.id}
+                style={({ pressed }) => [styles.recentEntryCard, pressed && styles.recentEntryCardPressed]}
+                onPress={() => navigation.navigate("JournalEntryView", { entryId: entry.id })}
+                testID={`entry-card-${entry.id}`}
+              >
+                <View style={styles.recentEntryTop}>
+                  {entry.mood ? (
+                    <View style={[styles.entryMoodDot, { backgroundColor: getMoodColor(entry.mood) }]} />
+                  ) : null}
+                  <ThemedText style={styles.recentEntryDate}>{entry.date}</ThemedText>
+                </View>
+                <ThemedText style={styles.recentEntryPreview} numberOfLines={2}>
+                  {entry.preview}
+                </ThemedText>
+              </Pressable>
+            ))}
+          </View>
+        ) : null}
 
         <View style={styles.sectionHeader}>
           <ThemedText style={styles.sectionTitle}>Your Journal</ThemedText>
@@ -219,8 +294,9 @@ export default function MoodScreen() {
 
         <MenuItem
           icon={<BookIcon size={22} color={Colors.light.accent} />}
-          title="Recent Entries"
+          title="All Entries"
           subtitle="View your past reflections"
+          badge={entries.length > 0 ? String(entries.length) : undefined}
           onPress={() => navigation.navigate("JournalEntriesList")}
         />
 
@@ -262,12 +338,12 @@ const styles = StyleSheet.create({
   headerCenter: {
     flex: 1,
   },
-  content: {
+  topContent: {
     paddingHorizontal: Spacing.lg,
   },
   titleSection: {
     alignItems: "center",
-    marginBottom: Spacing.lg + 8,
+    marginBottom: 4,
   },
   scrollView: {
     flex: 1,
@@ -281,6 +357,16 @@ const styles = StyleSheet.create({
     color: Colors.light.accent,
     fontFamily: "ui-serif",
     letterSpacing: 0.5,
+  },
+  streakContainer: {
+    alignItems: "center",
+    marginBottom: Spacing.lg,
+  },
+  streakText: {
+    fontSize: 13,
+    color: Colors.light.textSecondary,
+    fontWeight: "500",
+    opacity: 0.7,
   },
   promptCard: {
     backgroundColor: Colors.light.accent,
@@ -308,10 +394,25 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     paddingVertical: 10,
     gap: 8,
+    marginBottom: 10,
   },
   writeButtonText: {
     fontSize: 14,
     color: "#FFFFFF",
+    fontWeight: "500",
+  },
+  guidedButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "rgba(255, 255, 255, 0.9)",
+    borderRadius: 10,
+    paddingVertical: 10,
+    gap: 8,
+  },
+  guidedButtonText: {
+    fontSize: 13,
+    color: Colors.light.accent,
     fontWeight: "500",
   },
   moodSection: {
@@ -326,14 +427,17 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.light.cardBackground,
     borderRadius: 12,
-    paddingVertical: 12,
+    paddingVertical: 10,
     marginHorizontal: 3,
     alignItems: "center",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.03,
-    shadowRadius: 2,
-    elevation: 1,
+    gap: 4,
+    borderWidth: 1.5,
+    borderColor: "transparent",
+  },
+  moodColorDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
   },
   moodEmoji: {
     fontSize: 11,
@@ -341,10 +445,12 @@ const styles = StyleSheet.create({
     fontWeight: "500",
   },
   moodOptionSelected: {
-    backgroundColor: Colors.light.button,
+    borderColor: Colors.light.accent,
+    backgroundColor: `${Colors.light.accent}10`,
   },
   moodEmojiSelected: {
-    color: "#FFFFFF",
+    color: Colors.light.accent,
+    fontWeight: "700",
   },
   moodConfirmation: {
     flexDirection: "row",
@@ -354,9 +460,57 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   moodConfirmationText: {
-    fontSize: 13,
+    fontSize: 12,
     color: Colors.light.accent,
     fontWeight: "500",
+    opacity: 0.7,
+  },
+  recentSection: {
+    marginBottom: 20,
+  },
+  recentHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 12,
+  },
+  seeAllText: {
+    fontSize: 13,
+    color: Colors.light.accent,
+    fontWeight: "600",
+    opacity: 0.7,
+  },
+  recentEntryCard: {
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: 14,
+    padding: 14,
+    marginBottom: 10,
+  },
+  recentEntryCardPressed: {
+    opacity: 0.8,
+    transform: [{ scale: 0.98 }],
+  },
+  recentEntryTop: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    marginBottom: 6,
+  },
+  entryMoodDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+  },
+  recentEntryDate: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: Colors.light.accent,
+  },
+  recentEntryPreview: {
+    fontSize: 13,
+    lineHeight: 19,
+    color: Colors.light.text,
+    opacity: 0.8,
   },
   sectionHeader: {
     marginBottom: 12,
@@ -373,11 +527,10 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     padding: 14,
     marginBottom: 10,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.03,
-    shadowRadius: 2,
-    elevation: 1,
+  },
+  menuItemPressed: {
+    opacity: 0.85,
+    transform: [{ scale: 0.98 }],
   },
   menuIconContainer: {
     width: 40,

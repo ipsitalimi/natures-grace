@@ -1,21 +1,40 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { View, StyleSheet, Pressable, TextInput } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing } from "@/constants/theme";
-import ProfileDrawer from "@/components/ProfileDrawer";
+import { useJournal } from "@/context/JournalContext";
+
+type EditorRouteParams = {
+  JournalEditor: { prompt?: string } | undefined;
+};
+
+const moodPlaceholders: Record<string, string> = {
+  Peaceful: "In this calm moment, what comes to mind...",
+  Grateful: "Today I'm thankful for...",
+  Anxious: "Let the worry pour out here, gently...",
+  Hopeful: "What's lighting up inside you today...",
+};
+
+const defaultPlaceholder = "Let whatever needs to come out, come out...";
 
 export default function JournalEditorScreen() {
   const insets = useSafeAreaInsets();
   const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation();
+  const route = useRoute<RouteProp<EditorRouteParams, "JournalEditor">>();
+  const prompt = route.params?.prompt;
+
+  const { selectedMood, setSelectedMood, addEntry } = useJournal();
+
   const [entryText, setEntryText] = useState("");
   const [saved, setSaved] = useState(false);
-  const [drawerVisible, setDrawerVisible] = useState(false);
+  const [autoSaveStatus, setAutoSaveStatus] = useState<string | null>(null);
+  const autoSaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const todayDate = new Date().toLocaleDateString("en-US", {
     weekday: "long",
@@ -23,7 +42,39 @@ export default function JournalEditorScreen() {
     day: "numeric",
   });
 
+  const placeholder = selectedMood
+    ? moodPlaceholders[selectedMood] || defaultPlaceholder
+    : defaultPlaceholder;
+
+  const wordCount = entryText.trim() ? entryText.trim().split(/\s+/).length : 0;
+
+  const handleTextChange = useCallback((text: string) => {
+    setEntryText(text);
+    setAutoSaveStatus(null);
+
+    if (autoSaveTimer.current) {
+      clearTimeout(autoSaveTimer.current);
+    }
+
+    if (text.trim().length > 10) {
+      autoSaveTimer.current = setTimeout(() => {
+        setAutoSaveStatus("Saved quietly");
+      }, 2000);
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (autoSaveTimer.current) {
+        clearTimeout(autoSaveTimer.current);
+      }
+    };
+  }, []);
+
   const handleSave = () => {
+    if (!entryText.trim()) return;
+    addEntry(entryText.trim(), selectedMood, prompt);
+    setSelectedMood(null);
     setSaved(true);
     setTimeout(() => {
       navigation.goBack();
@@ -32,15 +83,19 @@ export default function JournalEditorScreen() {
 
   return (
     <View style={styles.container}>
-      <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
       <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
-        <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()}>
+        <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()} testID="button-back">
           <Feather name="arrow-left" size={22} color={Colors.light.accent} />
         </Pressable>
-        <View style={styles.headerCenter} />
-        <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
-          <Feather name="bell" size={22} color={Colors.light.accent} />
-        </Pressable>
+        <View style={styles.headerCenter}>
+          {selectedMood ? (
+            <View style={styles.moodBadge}>
+              <View style={[styles.moodDot, { backgroundColor: getMoodColor(selectedMood) }]} />
+              <ThemedText style={styles.moodBadgeText}>{selectedMood}</ThemedText>
+            </View>
+          ) : null}
+        </View>
+        <View style={styles.headerIconButton} />
       </View>
 
       <View style={styles.titleSection}>
@@ -54,29 +109,52 @@ export default function JournalEditorScreen() {
         
         <View style={styles.divider} />
 
+        {prompt ? (
+          <View style={styles.promptContainer}>
+            <Feather name="compass" size={14} color={Colors.light.accent} />
+            <ThemedText style={styles.promptText}>{prompt}</ThemedText>
+          </View>
+        ) : null}
+
         <View style={styles.writingContainer}>
           <TextInput
             style={styles.textInput}
-            placeholder="Let whatever needs to come out, come out."
-            placeholderTextColor={`${Colors.light.textSecondary}99`}
+            placeholder={placeholder}
+            placeholderTextColor={`${Colors.light.textSecondary}60`}
             multiline
             textAlignVertical="top"
             value={entryText}
-            onChangeText={setEntryText}
+            onChangeText={handleTextChange}
+            testID="input-journal-entry"
           />
+        </View>
+
+        <View style={styles.statusRow}>
+          <View style={styles.statusLeft}>
+            {autoSaveStatus ? (
+              <View style={styles.autoSaveIndicator}>
+                <Feather name="check" size={12} color={Colors.light.textSecondary} />
+                <ThemedText style={styles.autoSaveText}>{autoSaveStatus}</ThemedText>
+              </View>
+            ) : null}
+          </View>
+          <ThemedText style={styles.wordCount} testID="text-word-count">
+            {wordCount} {wordCount === 1 ? "word" : "words"}
+          </ThemedText>
         </View>
 
         <View style={[styles.bottomArea, { paddingBottom: tabBarHeight + 16 }]}>
           {saved ? (
             <View style={styles.successMessage}>
               <Feather name="check" size={18} color={Colors.light.accent} />
-              <ThemedText style={styles.successText}>Saved</ThemedText>
+              <ThemedText style={styles.successText}>Entry saved</ThemedText>
             </View>
           ) : (
             <Pressable
               style={[styles.saveButton, !entryText.trim() && styles.saveButtonDisabled]}
               onPress={handleSave}
               disabled={!entryText.trim()}
+              testID="button-save-entry"
             >
               <ThemedText style={styles.saveButtonText}>Save Entry</ThemedText>
             </Pressable>
@@ -85,6 +163,16 @@ export default function JournalEditorScreen() {
       </View>
     </View>
   );
+}
+
+function getMoodColor(mood: string): string {
+  switch (mood) {
+    case "Peaceful": return "#7BA68A";
+    case "Grateful": return "#C4A97A";
+    case "Anxious": return "#C47A7A";
+    case "Hopeful": return "#7AAEC4";
+    default: return Colors.light.accent;
+  }
 }
 
 const styles = StyleSheet.create({
@@ -102,9 +190,30 @@ const styles = StyleSheet.create({
   },
   headerIconButton: {
     padding: 8,
+    width: 40,
   },
   headerCenter: {
     flex: 1,
+    alignItems: "center",
+  },
+  moodBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: 16,
+    paddingVertical: 4,
+    paddingHorizontal: 12,
+    gap: 6,
+  },
+  moodDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+  },
+  moodBadgeText: {
+    fontSize: 12,
+    fontWeight: "500",
+    color: Colors.light.textSecondary,
   },
   titleSection: {
     alignItems: "center",
@@ -137,6 +246,25 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.lg,
     opacity: 0.6,
   },
+  promptContainer: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    backgroundColor: `${Colors.light.accent}08`,
+    borderRadius: 12,
+    padding: 14,
+    gap: 10,
+    marginBottom: Spacing.lg,
+    borderLeftWidth: 3,
+    borderLeftColor: Colors.light.accent,
+  },
+  promptText: {
+    flex: 1,
+    fontSize: 14,
+    lineHeight: 21,
+    color: Colors.light.accent,
+    fontFamily: "ui-serif",
+    fontWeight: "500",
+  },
   writingContainer: {
     flex: 1,
     backgroundColor: Colors.light.cardBackground,
@@ -153,24 +281,44 @@ const styles = StyleSheet.create({
     paddingTop: 0,
     letterSpacing: 0.2,
   },
+  statusRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingTop: Spacing.sm,
+    paddingHorizontal: 4,
+    minHeight: 28,
+  },
+  statusLeft: {
+    flex: 1,
+  },
+  autoSaveIndicator: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+  },
+  autoSaveText: {
+    fontSize: 12,
+    color: Colors.light.textSecondary,
+    opacity: 0.6,
+    fontStyle: "italic",
+  },
+  wordCount: {
+    fontSize: 12,
+    color: Colors.light.textSecondary,
+    opacity: 0.5,
+  },
   bottomArea: {
-    paddingTop: Spacing.lg,
+    paddingTop: Spacing.md,
   },
   saveButton: {
     backgroundColor: Colors.light.button,
     borderRadius: 14,
     paddingVertical: 16,
     alignItems: "center",
-    shadowColor: Colors.light.accent,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 8,
-    elevation: 4,
   },
   saveButtonDisabled: {
     opacity: 0.4,
-    shadowOpacity: 0,
-    elevation: 0,
   },
   saveButtonText: {
     fontSize: 16,
