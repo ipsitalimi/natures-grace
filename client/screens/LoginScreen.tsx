@@ -139,6 +139,7 @@ const styles = StyleSheet.create({
   },
   tagline: {
     fontSize: 15,
+    fontWeight: "700",
     color: Colors.light.textMuted,
     marginTop: 10,
   },
