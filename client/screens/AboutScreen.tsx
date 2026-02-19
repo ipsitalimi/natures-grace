@@ -1,11 +1,13 @@
 import React from "react";
-import { View, StyleSheet, ScrollView, Pressable } from "react-native";
+import { View, StyleSheet, ScrollView, Pressable, Image } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
+
+import appLogo from "../../assets/images/natures-grace-logo.jpg";
 
 export default function AboutScreen() {
   const insets = useSafeAreaInsets();
@@ -33,9 +35,7 @@ export default function AboutScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.logoContainer}>
-          <View style={styles.logoCircle}>
-            <Feather name="feather" size={40} color={Colors.light.accent} />
-          </View>
+          <Image source={appLogo} style={styles.logoImage} resizeMode="contain" />
           <ThemedText style={styles.appName}>Nature's Grace</ThemedText>
           <ThemedText style={styles.version}>Version 1.0.0</ThemedText>
         </View>
@@ -106,13 +106,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginVertical: Spacing.xl,
   },
-  logoCircle: {
-    width: 90,
-    height: 90,
-    borderRadius: 45,
-    backgroundColor: `${Colors.light.accent}15`,
-    justifyContent: "center",
-    alignItems: "center",
+  logoImage: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
     marginBottom: Spacing.md,
   },
   appName: {

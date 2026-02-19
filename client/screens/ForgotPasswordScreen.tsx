@@ -1,44 +1,13 @@
 import React, { useState } from "react";
-import { View, StyleSheet, TextInput, Pressable } from "react-native";
+import { View, StyleSheet, TextInput, Pressable, Image } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
-import Svg, { Path } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 
-function LeafIcon({ size = 40, color = Colors.light.accent }: { size?: number; color?: string }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 48 48" fill="none">
-      <Path
-        d="M24 6C24 6 10 14 10 28C10 35.732 16.268 42 24 42C31.732 42 38 35.732 38 28C38 14 24 6 24 6Z"
-        fill={color}
-        opacity={0.15}
-      />
-      <Path
-        d="M24 6C24 6 10 14 10 28C10 35.732 16.268 42 24 42C31.732 42 38 35.732 38 28C38 14 24 6 24 6Z"
-        stroke={color}
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <Path
-        d="M24 18V34"
-        stroke={color}
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-      <Path
-        d="M18 24C20 22 22 22 24 24C26 22 28 22 30 24"
-        stroke={color}
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </Svg>
-  );
-}
+import appLogo from "../../assets/images/natures-grace-logo.jpg";
 
 export default function ForgotPasswordScreen() {
   const insets = useSafeAreaInsets();
@@ -60,7 +29,7 @@ export default function ForgotPasswordScreen() {
 
       <View style={styles.content}>
         <View style={styles.logoArea}>
-          <LeafIcon size={40} />
+          <Image source={appLogo} style={styles.logoImage} resizeMode="contain" />
           <ThemedText style={styles.pageTitle}>Reset Password</ThemedText>
           <ThemedText style={styles.description}>
             Enter your email address and we'll send you a link to reset your password.
@@ -136,6 +105,11 @@ const styles = StyleSheet.create({
   logoArea: {
     alignItems: "center",
     marginBottom: 32,
+  },
+  logoImage: {
+    width: 90,
+    height: 90,
+    borderRadius: 45,
   },
   pageTitle: {
     fontSize: 26,

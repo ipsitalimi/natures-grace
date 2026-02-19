@@ -1,12 +1,13 @@
 import React, { useState } from "react";
-import { View, StyleSheet, TextInput, Pressable } from "react-native";
+import { View, StyleSheet, TextInput, Pressable, Image } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import Svg, { Path, Circle } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
+
+import appLogo from "../../assets/images/natures-grace-logo.jpg";
 
 type AuthStackParamList = {
   Login: undefined;
@@ -19,38 +20,6 @@ type AuthStackParamList = {
 };
 
 type NavigationProp = NativeStackNavigationProp<AuthStackParamList>;
-
-function LeafIcon({ size = 48, color = Colors.light.accent }: { size?: number; color?: string }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 48 48" fill="none">
-      <Path
-        d="M24 6C24 6 10 14 10 28C10 35.732 16.268 42 24 42C31.732 42 38 35.732 38 28C38 14 24 6 24 6Z"
-        fill={color}
-        opacity={0.15}
-      />
-      <Path
-        d="M24 6C24 6 10 14 10 28C10 35.732 16.268 42 24 42C31.732 42 38 35.732 38 28C38 14 24 6 24 6Z"
-        stroke={color}
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <Path
-        d="M24 18V34"
-        stroke={color}
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-      <Path
-        d="M18 24C20 22 22 22 24 24C26 22 28 22 30 24"
-        stroke={color}
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </Svg>
-  );
-}
 
 const ADMIN_EMAIL = "naturesgrace.reiki@gmail.com";
 const ADMIN_PASS = "admins@123";
@@ -70,8 +39,7 @@ export default function LoginScreen() {
     <View style={[styles.container, { paddingTop: insets.top + 40, paddingBottom: insets.bottom + 20 }]}>
       <View style={styles.topSection}>
         <View style={styles.logoArea}>
-          <LeafIcon size={48} />
-          <ThemedText style={styles.appTitle}>Nature's Grace</ThemedText>
+          <Image source={appLogo} style={styles.logoImage} resizeMode="contain" />
           <ThemedText style={styles.tagline}>Your calm wellness companion</ThemedText>
         </View>
 
@@ -164,17 +132,15 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 40,
   },
-  appTitle: {
-    fontSize: 28,
-    fontWeight: "700",
-    color: Colors.light.accent,
-    marginTop: Spacing.md,
-    letterSpacing: 0.3,
+  logoImage: {
+    width: 120,
+    height: 120,
+    borderRadius: 60,
   },
   tagline: {
     fontSize: 15,
     color: Colors.light.textMuted,
-    marginTop: 6,
+    marginTop: 10,
   },
   formArea: {
     gap: 16,
