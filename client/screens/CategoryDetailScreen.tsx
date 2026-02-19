@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, StyleSheet, ScrollView, Pressable } from "react-native";
+import { View, StyleSheet, ScrollView, Pressable, ActivityIndicator } from "react-native";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -26,7 +26,7 @@ export default function CategoryDetailScreen() {
   const { categoryId, subcategoryName } = route.params;
   const [drawerVisible, setDrawerVisible] = useState(false);
 
-  const { practitionerCategories } = useDataContext();
+  const { practitionerCategories, practitionersLoading } = useDataContext();
   const category = practitionerCategories.find((c) => c.id === categoryId);
 
   if (!category) {
@@ -71,18 +71,24 @@ export default function CategoryDetailScreen() {
 
         <ThemedText style={styles.sectionTitle}>Our Practitioners</ThemedText>
 
-        {(subcategoryName
-          ? category.practitioners.filter((p) => p.subcategory === subcategoryName)
-          : category.practitioners
-        ).map((practitioner) => (
-          <PractitionerCard
-            key={practitioner.id}
-            practitioner={practitioner}
-            onPress={() =>
-              navigation.navigate("PractitionerProfile", { practitionerId: practitioner.id })
-            }
-          />
-        ))}
+        {practitionersLoading ? (
+          <View style={styles.loadingContainer}>
+            <ActivityIndicator size="large" color={Colors.light.accent} />
+          </View>
+        ) : (
+          (subcategoryName
+            ? category.practitioners.filter((p) => p.subcategory === subcategoryName)
+            : category.practitioners
+          ).map((practitioner) => (
+            <PractitionerCard
+              key={practitioner.id}
+              practitioner={practitioner}
+              onPress={() =>
+                navigation.navigate("PractitionerProfile", { practitionerId: practitioner.id })
+              }
+            />
+          ))
+        )}
       </ScrollView>
     </View>
   );
@@ -145,6 +151,11 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     color: Colors.light.text,
     marginBottom: Spacing.md,
+  },
+  loadingContainer: {
+    paddingVertical: 40,
+    alignItems: "center",
+    justifyContent: "center",
   },
   errorText: {
     fontSize: 16,

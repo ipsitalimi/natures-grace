@@ -1,4 +1,6 @@
-import React, { createContext, useContext, useState, useCallback } from "react";
+import React, { createContext, useContext, useState, useCallback, useEffect } from "react";
+import { collection, getDocs } from "firebase/firestore";
+import { db } from "@/lib/firebase";
 import { mockEvents, mockDiscussions, EventData, Discussion } from "@/data/mockEvents";
 import { mockResources, ResourceItem } from "@/data/mockResources";
 import { storeCategories as initialStoreCategories, StoreCategory, StoreProduct } from "@/data/storeProducts";
@@ -36,9 +38,20 @@ interface DataContextType {
   deleteProduct: (id: string) => void;
 
   practitionerCategories: Category[];
+  practitionersLoading: boolean;
   addPractitioner: (practitioner: Omit<Practitioner, "id" | "photo" | "localPhoto" | "reviewCount" | "availability"> & { id?: string; subcategory?: string }) => void;
   togglePractitioner: (id: string, enabled: boolean) => void;
   deletePractitioner: (id: string) => void;
+}
+
+const CATEGORY_ID_MAP: Record<string, string> = {
+  "spiritual-guidance": "spiritual_guidance",
+  "financial-guidance": "financial_guidance",
+  "nutrition-diet": "diet_nutrition",
+};
+
+function normalizeCategoryId(id: string): string {
+  return CATEGORY_ID_MAP[id] || id;
 }
 
 const DataContext = createContext<DataContextType | null>(null);
@@ -93,8 +106,64 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     initialStoreCategories.map((c) => ({ ...c, products: [...c.products] }))
   );
   const [practitionerCats, setPractitionerCats] = useState<Category[]>(
-    initialCategories.map((c) => ({ ...c, practitioners: [...c.practitioners] }))
+    initialCategories.map((c) => ({
+      ...c,
+      id: normalizeCategoryId(c.id),
+      practitioners: [],
+    }))
   );
+  const [practitionersLoading, setPractitionersLoading] = useState(true);
+
+  useEffect(() => {
+    getDocs(collection(db, "practitioners"))
+      .then((snapshot) => {
+        const grouped: Record<string, Practitioner[]> = {};
+        snapshot.forEach((doc) => {
+          const data = doc.data();
+          if (data.isActive === false) return;
+          const catId = data.categoryId || "";
+          const prac: Practitioner = {
+            id: doc.id,
+            name: data.name || "",
+            category: data.category || "",
+            subcategory: data.subcategory || "",
+            photo: data.photo || "",
+            bio: data.bio || "",
+            experience: data.experience || "",
+            certifications: data.certifications || [],
+            rating: data.rating || 0,
+            reviewCount: data.reviewCount || 0,
+            pricePerSession: data.pricePerSession || 0,
+            availability: data.availability || "",
+          };
+          if (!grouped[catId]) grouped[catId] = [];
+          grouped[catId].push(prac);
+        });
+        setPractitionerCats((prev) => {
+          const updated = prev.map((cat) => {
+            const firestorePracs = grouped[cat.id] || [];
+            return { ...cat, practitioners: firestorePracs };
+          });
+          Object.keys(grouped).forEach((catId) => {
+            if (!updated.find((c) => c.id === catId)) {
+              updated.push({
+                id: catId,
+                name: catId.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase()),
+                subtitle: "",
+                description: "",
+                subcategories: [],
+                practitioners: grouped[catId],
+              });
+            }
+          });
+          return updated;
+        });
+      })
+      .catch((err) => {
+        console.error("[DataContext] Failed to fetch practitioners:", err?.message || err);
+      })
+      .finally(() => setPractitionersLoading(false));
+  }, []);
 
   const addEvent = useCallback((event: Omit<CommunityEvent, "id">) => {
     const newEvent: CommunityEvent = { ...event, id: generateId("evt") };
@@ -245,6 +314,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     updateProduct,
     deleteProduct,
     practitionerCategories: practitionerCats,
+    practitionersLoading,
     addPractitioner,
     togglePractitioner,
     deletePractitioner,
