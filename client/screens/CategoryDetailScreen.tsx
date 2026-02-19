@@ -76,18 +76,21 @@ export default function CategoryDetailScreen() {
             <ActivityIndicator size="large" color={Colors.light.accent} />
           </View>
         ) : (
-          (subcategoryName
-            ? category.practitioners.filter((p) => p.subcategory === subcategoryName)
-            : category.practitioners
-          ).map((practitioner) => (
-            <PractitionerCard
-              key={practitioner.id}
-              practitioner={practitioner}
-              onPress={() =>
-                navigation.navigate("PractitionerProfile", { practitionerId: practitioner.id })
-              }
-            />
-          ))
+          (() => {
+            const filtered = subcategoryName
+              ? category.practitioners.filter((p) => p.subcategory === subcategoryName)
+              : category.practitioners;
+            const displayList = filtered.length > 0 ? filtered : category.practitioners;
+            return displayList.map((practitioner) => (
+              <PractitionerCard
+                key={practitioner.id}
+                practitioner={practitioner}
+                onPress={() =>
+                  navigation.navigate("PractitionerProfile", { practitionerId: practitioner.id })
+                }
+              />
+            ));
+          })()
         )}
       </ScrollView>
     </View>

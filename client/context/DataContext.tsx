@@ -125,16 +125,16 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
           const prac: Practitioner = {
             id: doc.id,
             name: data.name || "",
-            category: data.category || "",
+            category: data.role || data.category || "",
             subcategory: data.subcategory || "",
-            photo: data.photo || "",
+            photo: data.photo || data.photoUrl || "",
             bio: data.bio || "",
-            experience: data.experience || "",
+            experience: data.experience || (data.experienceYears ? `${data.experienceYears} years` : ""),
             certifications: data.certifications || [],
             rating: data.rating || 0,
-            reviewCount: data.reviewCount || 0,
-            pricePerSession: data.pricePerSession || 0,
-            availability: data.availability || "",
+            reviewCount: data.reviews ?? data.reviewCount ?? 0,
+            pricePerSession: data.price ?? data.pricePerSession ?? 0,
+            availability: data.availability || "Available",
           };
           if (!grouped[catId]) grouped[catId] = [];
           grouped[catId].push(prac);
