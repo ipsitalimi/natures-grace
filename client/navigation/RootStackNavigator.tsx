@@ -34,6 +34,8 @@ import SellerProductDetailScreen from "@/screens/seller/SellerProductDetailScree
 import ProductListingsScreen from "@/screens/seller/ProductListingsScreen";
 import AddEditProductListingScreen from "@/screens/seller/AddEditProductListingScreen";
 import KnowYourAdminScreen from "@/screens/KnowYourAdminScreen";
+import CartScreen from "@/screens/CartScreen";
+import OrderConfirmationScreen from "@/screens/OrderConfirmationScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type RootStackParamList = {
@@ -49,6 +51,13 @@ export type RootStackParamList = {
   ResourceDetail: { resourceId: string };
   NGStore: undefined;
   StoreProductDetail: { productId: string };
+  Cart: { productId: string };
+  OrderConfirmation: {
+    productId: string;
+    quantity: number;
+    deliveryOption: string;
+    totalPrice: number;
+  };
   EditProfile: undefined;
   ChangePassword: undefined;
   MyReviews: undefined;
@@ -138,6 +147,16 @@ export default function RootStackNavigator() {
       <Stack.Screen
         name="StoreProductDetail"
         component={StoreProductDetailScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="Cart"
+        component={CartScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="OrderConfirmation"
+        component={OrderConfirmationScreen}
         options={{ headerShown: false }}
       />
       <Stack.Screen
