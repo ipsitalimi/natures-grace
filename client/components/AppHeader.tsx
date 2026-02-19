@@ -1,6 +1,5 @@
 import React from "react";
 import { View, StyleSheet, Pressable } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
 import Svg, { Path, Circle } from "react-native-svg";
@@ -15,11 +14,10 @@ interface AppHeaderProps {
 }
 
 export default function AppHeader({ title, showBack = false, onProfilePress }: AppHeaderProps) {
-  const insets = useSafeAreaInsets();
   const navigation = useNavigation();
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + 8 }]}>
+    <View style={[styles.container, { paddingTop: 8 }]}>
       <View style={styles.leftSection}>
         {showBack ? (
           <Pressable style={styles.iconButton} onPress={() => navigation.goBack()}>

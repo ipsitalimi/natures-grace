@@ -1,7 +1,6 @@
 import React from "react";
 import { View, ScrollView, StyleSheet, Pressable } from "react-native";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
 
@@ -25,12 +24,11 @@ function getStatusColor(status: PractitionerSession["status"]) {
 
 export default function PractitionerSessionsScreen() {
   const tabBarHeight = useBottomTabBarHeight();
-  const insets = useSafeAreaInsets();
   const navigation = useNavigation();
 
   return (
     <View style={styles.container}>
-      <View style={[styles.headerBar, { paddingTop: insets.top + 8 }]}>
+      <View style={[styles.headerBar, { paddingTop: 8 }]}>
         <View style={styles.headerRow}>
           <View style={styles.headerLeft} />
           <ThemedText style={styles.screenTitle}>Sessions</ThemedText>

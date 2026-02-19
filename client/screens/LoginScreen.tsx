@@ -36,7 +36,7 @@ export default function LoginScreen() {
   const [error, setError] = useState("");
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + 40, paddingBottom: insets.bottom + 20 }]}>
+    <View style={[styles.container, { paddingTop: 40, paddingBottom: insets.bottom + 20 }]}>
       <View style={styles.topSection}>
         <View style={styles.logoArea}>
           <Image source={appLogo} style={styles.logoImage} resizeMode="contain" />

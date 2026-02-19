@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { View, StyleSheet, ScrollView, Pressable } from "react-native";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { CompositeNavigationProp } from "@react-navigation/native";
@@ -141,7 +140,6 @@ const moodOptions = ["Peaceful", "Grateful", "Anxious", "Hopeful"];
 
 export default function MoodScreen() {
   const tabBarHeight = useBottomTabBarHeight();
-  const insets = useSafeAreaInsets();
   const navigation = useNavigation<NavigationProp>();
   const [drawerVisible, setDrawerVisible] = useState(false);
   const { entries, selectedMood, setSelectedMood, getStreak } = useJournal();
@@ -172,7 +170,7 @@ export default function MoodScreen() {
   return (
     <View style={styles.container}>
       <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
-      <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
+      <View style={[styles.headerRow, { paddingTop: 8 }]}>
         <Pressable style={styles.headerIconButton} onPress={goBackToHome} testID="button-back-home">
           <Feather name="arrow-left" size={22} color={Colors.light.accent} />
         </Pressable>

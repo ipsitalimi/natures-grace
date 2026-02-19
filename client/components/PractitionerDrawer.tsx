@@ -162,7 +162,7 @@ export default function PractitionerDrawer({ visible, onClose }: PractitionerDra
             styles.drawer,
             {
               transform: [{ translateX: slideAnim }],
-              paddingTop: insets.top + 20,
+              paddingTop: 20,
               paddingBottom: insets.bottom + 20,
             },
           ]}

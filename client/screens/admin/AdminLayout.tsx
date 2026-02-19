@@ -9,7 +9,6 @@ import {
   TouchableWithoutFeedback,
 } from "react-native";
 import { Feather } from "@expo/vector-icons";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 
@@ -65,7 +64,6 @@ export default function AdminLayout({
   onBack,
   children,
 }: AdminLayoutProps) {
-  const insets = useSafeAreaInsets();
   const [drawerOpen, setDrawerOpen] = React.useState(false);
   const slideAnim = useRef(new Animated.Value(-DRAWER_WIDTH)).current;
   const overlayAnim = useRef(new Animated.Value(0)).current;
@@ -106,7 +104,7 @@ export default function AdminLayout({
   };
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top }]}>
+    <View style={styles.container}>
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <Pressable
@@ -143,7 +141,7 @@ export default function AdminLayout({
                   inputRange: [0, 1],
                   outputRange: [0, 0.4],
                 }),
-                top: insets.top + 56,
+                top: 56,
               },
             ]}
           />
@@ -155,7 +153,7 @@ export default function AdminLayout({
           styles.drawer,
           {
             left: slideAnim,
-            top: insets.top + 56,
+            top: 56,
           },
         ]}
       >

@@ -27,7 +27,7 @@ export default function SignupScreen() {
   const [confirmPassword, setConfirmPassword] = useState("");
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + 20, paddingBottom: insets.bottom + 20 }]}>
+    <View style={[styles.container, { paddingTop: 20, paddingBottom: insets.bottom + 20 }]}>
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}

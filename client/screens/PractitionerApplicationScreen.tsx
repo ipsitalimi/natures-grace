@@ -55,7 +55,7 @@ export default function PractitionerApplicationScreen() {
 
   if (submitted) {
     return (
-      <View style={[styles.container, { paddingTop: insets.top }]}>
+      <View style={styles.container}>
         <View style={styles.confirmationContainer}>
           <View style={styles.confirmationIconCircle}>
             <Feather name="check" size={36} color={Colors.light.accent} />
@@ -80,7 +80,7 @@ export default function PractitionerApplicationScreen() {
   }
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top }]}>
+    <View style={styles.container}>
       <View style={styles.headerRow}>
         <Pressable style={styles.backButton} onPress={handleReturnToWellness} testID="button-back">
           <Feather name="arrow-left" size={20} color={Colors.light.accent} />

@@ -148,7 +148,7 @@ export default function SellerDrawer({ visible, onClose }: SellerDrawerProps) {
             styles.drawer,
             {
               transform: [{ translateX: slideAnim }],
-              paddingTop: insets.top + 20,
+              paddingTop: 20,
               paddingBottom: insets.bottom + 20,
             },
           ]}
