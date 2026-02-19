@@ -7,7 +7,7 @@ import { Feather } from "@expo/vector-icons";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 
-import appLogo from "../../assets/images/natures-grace-logo.jpg";
+import appLogo from "../../assets/images/natures-grace-logo.png";
 
 export default function AboutScreen() {
   const insets = useSafeAreaInsets();
