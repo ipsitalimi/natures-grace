@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { View, StyleSheet, ScrollView, Pressable, Image } from "react-native";
+import React, { useState, useEffect } from "react";
+import { View, StyleSheet, ScrollView, Pressable, Image, ActivityIndicator, ImageSourcePropType } from "react-native";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
@@ -7,6 +7,8 @@ import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { CompositeNavigationProp } from "@react-navigation/native";
 import { BottomTabNavigationProp } from "@react-navigation/bottom-tabs";
 import { Feather } from "@expo/vector-icons";
+import { collection, getDocs } from "firebase/firestore";
+import { db } from "@/lib/firebase";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
@@ -18,6 +20,34 @@ import spiritualIcon from "../../assets/images/icons/spiritual-icon.png";
 import counselingIcon from "../../assets/images/icons/counseling-icon.png";
 import financialIcon from "../../assets/images/icons/financial-icon.png";
 import nutritionIcon from "../../assets/images/icons/nutrition-icon.png";
+
+const ICON_MAP: Record<string, ImageSourcePropType> = {
+  healings: healingsIcon,
+  therapies: therapiesIcon,
+  spiritual_guidance: spiritualIcon,
+  counseling: counselingIcon,
+  financial_guidance: financialIcon,
+  "nutrition-diet": nutritionIcon,
+  diet_nutrition: nutritionIcon,
+};
+
+const BUTTON_TEXT_MAP: Record<string, string> = {
+  healings: "Explore",
+  spiritual_guidance: "Seek Now",
+  counseling: "Find Help",
+  therapies: "View All",
+  financial_guidance: "Get Advice",
+  "nutrition-diet": "Learn More",
+  diet_nutrition: "Learn More",
+};
+
+interface FirestoreCategory {
+  id: string;
+  name: string;
+  subtitle?: string;
+  description?: string;
+  order?: number;
+}
 
 type WellnessStackParamList = {
   Subcategory: { categoryId: string };
@@ -65,6 +95,24 @@ export default function WellnessScreen() {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<WellnessNavigationProp>();
   const [drawerVisible, setDrawerVisible] = useState(false);
+  const [categories, setCategories] = useState<FirestoreCategory[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    getDocs(collection(db, "categories"))
+      .then((snapshot) => {
+        const docs: FirestoreCategory[] = [];
+        snapshot.forEach((doc) => {
+          docs.push({ id: doc.id, ...doc.data() } as FirestoreCategory);
+        });
+        docs.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+        setCategories(docs);
+      })
+      .catch((err) => {
+        console.error("[Wellness] Failed to fetch categories:", err?.message || err);
+      })
+      .finally(() => setLoading(false));
+  }, []);
 
   const navigateToCategory = (categoryId: string) => {
     navigation.navigate("Subcategory", { categoryId });
@@ -74,10 +122,39 @@ export default function WellnessScreen() {
     navigation.navigate("HomeTab");
   };
 
+  const renderCategoryRows = () => {
+    const rows: FirestoreCategory[][] = [];
+    for (let i = 0; i < categories.length; i += 2) {
+      rows.push(categories.slice(i, i + 2));
+    }
+    return rows.map((row, rowIndex) => (
+      <View key={rowIndex} style={styles.categoriesRow}>
+        {row.map((cat) => (
+          <CategoryCard
+            key={cat.id}
+            icon={
+              <Image
+                source={ICON_MAP[cat.id] || healingsIcon}
+                style={styles.categoryIconImage}
+                resizeMode="contain"
+              />
+            }
+            title={cat.name}
+            subtitle={cat.subtitle || cat.description || ""}
+            description={cat.description || ""}
+            buttonText={BUTTON_TEXT_MAP[cat.id] || "Explore"}
+            onPress={() => navigateToCategory(cat.id)}
+          />
+        ))}
+        {row.length === 1 ? <View style={{ flex: 1 }} /> : null}
+      </View>
+    ));
+  };
+
   return (
     <View style={styles.container}>
       <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
-      <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
+      <View style={[styles.headerRow, { paddingTop: 8 }]}>
         <Pressable style={styles.headerIconButton} onPress={goBackToHome} testID="button-back-home">
           <Feather name="arrow-left" size={22} color={Colors.light.accent} />
         </Pressable>
@@ -104,62 +181,15 @@ export default function WellnessScreen() {
 
         <ThemedText style={styles.servicesSubtitle}>Explore Our Services</ThemedText>
 
-        <View style={styles.categoriesGrid}>
-          <View style={styles.categoriesRow}>
-            <CategoryCard
-              icon={<Image source={healingsIcon} style={styles.categoryIconImage} resizeMode="contain" />}
-              title="Healings"
-              subtitle="Healing & Energy Balancing"
-              description="Reiki, Chakra Healing, and energy balancing"
-              buttonText="Explore"
-              onPress={() => navigateToCategory("healings")}
-            />
-            <CategoryCard
-              icon={<Image source={spiritualIcon} style={styles.categoryIconImage} resizeMode="contain" />}
-              title="Spiritual Guidance"
-              subtitle="Intuitive Insights"
-              description="Tarot readings and intuitive insights"
-              buttonText="Seek Now"
-              onPress={() => navigateToCategory("spiritual-guidance")}
-            />
+        {loading ? (
+          <View style={styles.loadingContainer}>
+            <ActivityIndicator size="large" color={Colors.light.accent} />
           </View>
-          <View style={styles.categoriesRow}>
-            <CategoryCard
-              icon={<Image source={counselingIcon} style={styles.categoryIconImage} resizeMode="contain" />}
-              title="Counseling"
-              subtitle="Emotional & Mental Support"
-              description="Emotional and spiritual support"
-              buttonText="Find Help"
-              onPress={() => navigateToCategory("counseling")}
-            />
-            <CategoryCard
-              icon={<Image source={therapiesIcon} style={styles.categoryIconImage} resizeMode="contain" />}
-              title="Therapies"
-              subtitle="Holistic Treatments"
-              description="Naturopathy and holistic treatments"
-              buttonText="View All"
-              onPress={() => navigateToCategory("therapies")}
-            />
+        ) : (
+          <View style={styles.categoriesGrid}>
+            {renderCategoryRows()}
           </View>
-          <View style={styles.categoriesRow}>
-            <CategoryCard
-              icon={<Image source={financialIcon} style={styles.categoryIconImage} resizeMode="contain" />}
-              title="Financial Guidance"
-              subtitle="Mindful Money Management"
-              description="Mindful money management and planning"
-              buttonText="Get Advice"
-              onPress={() => navigateToCategory("financial-guidance")}
-            />
-            <CategoryCard
-              icon={<Image source={nutritionIcon} style={styles.categoryIconImage} resizeMode="contain" />}
-              title="Diet & Nutrition"
-              subtitle="Balanced Wholesome Meals"
-              description="Wholesome meal plans and dietary guidance"
-              buttonText="Learn More"
-              onPress={() => navigateToCategory("nutrition-diet")}
-            />
-          </View>
-        </View>
+        )}
 
         <Pressable
           style={styles.becomePractitionerButton}
@@ -225,6 +255,11 @@ const styles = StyleSheet.create({
     color: Colors.light.text,
     textAlign: "center",
     marginBottom: 14,
+  },
+  loadingContainer: {
+    paddingVertical: 40,
+    alignItems: "center",
+    justifyContent: "center",
   },
   categoriesGrid: {
     marginBottom: 14,
