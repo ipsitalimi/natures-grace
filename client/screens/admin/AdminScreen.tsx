@@ -13,6 +13,11 @@ import AdminCommunityScreen from "./AdminCommunityScreen";
 import AdminResourcesScreen from "./AdminResourcesScreen";
 import AdminSettingsScreen from "./AdminSettingsScreen";
 import AdminPromptsScreen from "./AdminPromptsScreen";
+import AdminAnalyticsScreen from "./AdminAnalyticsScreen";
+import AdminNotificationsScreen from "./AdminNotificationsScreen";
+import AdminPromoCodesScreen from "./AdminPromoCodesScreen";
+import AdminReviewsScreen from "./AdminReviewsScreen";
+import AdminSupportScreen from "./AdminSupportScreen";
 
 type SubScreen =
   | { type: "main" }
@@ -86,6 +91,16 @@ export default function AdminScreen() {
         return <AdminResourcesScreen onBackToDashboard={handleBackToDashboard} />;
       case "Prompts":
         return <AdminPromptsScreen onBackToDashboard={handleBackToDashboard} />;
+      case "Analytics":
+        return <AdminAnalyticsScreen onBackToDashboard={handleBackToDashboard} />;
+      case "Notifications":
+        return <AdminNotificationsScreen onBackToDashboard={handleBackToDashboard} />;
+      case "PromoCodes":
+        return <AdminPromoCodesScreen onBackToDashboard={handleBackToDashboard} />;
+      case "Reviews":
+        return <AdminReviewsScreen onBackToDashboard={handleBackToDashboard} />;
+      case "Support":
+        return <AdminSupportScreen onBackToDashboard={handleBackToDashboard} />;
       case "Settings":
         return <AdminSettingsScreen onBackToDashboard={handleBackToDashboard} />;
       default:

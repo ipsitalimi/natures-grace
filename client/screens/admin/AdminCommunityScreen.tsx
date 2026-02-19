@@ -5,6 +5,43 @@ import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import { useDataContext, CommunityEvent } from "@/context/DataContext";
 
+const FLAGGED_CONTENT = [
+  {
+    id: "flag-1",
+    reporter: "Ananya Sharma",
+    contentPreview: "Buy cheap supplements at discount prices! Visit our website for...",
+    reason: "Spam" as const,
+    date: "Feb 15, 2026",
+  },
+  {
+    id: "flag-2",
+    reporter: "Ravi Mehta",
+    contentPreview: "This practitioner is a fraud and should be reported to authorities...",
+    reason: "Inappropriate" as const,
+    date: "Feb 14, 2026",
+  },
+  {
+    id: "flag-3",
+    reporter: "Priya Desai",
+    contentPreview: "Guaranteed cure for all diseases with this one simple trick that doctors...",
+    reason: "Misleading" as const,
+    date: "Feb 13, 2026",
+  },
+];
+
+function getReasonBadgeColor(reason: string) {
+  switch (reason) {
+    case "Spam":
+      return "#8B3A3A";
+    case "Inappropriate":
+      return Colors.light.brownDark;
+    case "Misleading":
+      return "#B8860B";
+    default:
+      return Colors.light.accent;
+  }
+}
+
 function getModeBadgeStyle(mode: string) {
   if (mode === "Online") {
     return { backgroundColor: Colors.light.accent };
@@ -58,6 +95,7 @@ export default function AdminCommunityScreen({ onBackToDashboard }: { onBackToDa
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
   const [saved, setSaved] = useState(false);
+  const [flaggedItems, setFlaggedItems] = useState(FLAGGED_CONTENT);
 
   const resetForm = () => {
     setTitle("");
@@ -91,6 +129,18 @@ export default function AdminCommunityScreen({ onBackToDashboard }: { onBackToDa
     }, 1500);
   };
 
+  const handleDismissFlag = (id: string) => {
+    setFlaggedItems((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const handleRemoveFlag = (id: string) => {
+    setFlaggedItems((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const handleBanUser = (id: string) => {
+    setFlaggedItems((prev) => prev.filter((item) => item.id !== id));
+  };
+
   return (
     <ScrollView
       style={styles.container}
@@ -104,6 +154,29 @@ export default function AdminCommunityScreen({ onBackToDashboard }: { onBackToDa
         <ThemedText style={styles.sectionTitle}>Community Management</ThemedText>
       </View>
 
+      <View style={styles.statsRow}>
+        <View style={styles.statCard}>
+          <Feather name="calendar" size={16} color={Colors.light.accent} />
+          <ThemedText style={styles.statValue} testID="text-active-events">{events.length}</ThemedText>
+          <ThemedText style={styles.statLabel}>Active Events</ThemedText>
+        </View>
+        <View style={styles.statCard}>
+          <Feather name="message-circle" size={16} color={Colors.light.accent} />
+          <ThemedText style={styles.statValue} testID="text-total-discussions">{discussions.length}</ThemedText>
+          <ThemedText style={styles.statLabel}>Total Discussions</ThemedText>
+        </View>
+        <View style={styles.statCard}>
+          <Feather name="flag" size={16} color="#8B3A3A" />
+          <ThemedText style={styles.statValue} testID="text-flagged-content">{flaggedItems.length}</ThemedText>
+          <ThemedText style={styles.statLabel}>Flagged Content</ThemedText>
+        </View>
+        <View style={styles.statCard}>
+          <Feather name="users" size={16} color={Colors.light.accent} />
+          <ThemedText style={styles.statValue} testID="text-active-members">456</ThemedText>
+          <ThemedText style={styles.statLabel}>Active Members</ThemedText>
+        </View>
+      </View>
+
       <View style={styles.subHeaderRow}>
         <ThemedText style={styles.subSectionTitle}>Events ({events.length})</ThemedText>
         <Pressable style={styles.addButton} onPress={() => setShowForm(true)} testID="button-create-event">
@@ -114,6 +187,50 @@ export default function AdminCommunityScreen({ onBackToDashboard }: { onBackToDa
 
       {events.map((event) => (
         <EventCard key={event.id} event={event} onDelete={() => deleteEvent(event.id)} />
+      ))}
+
+      <ThemedText style={styles.subSectionTitle}>Flagged Content ({flaggedItems.length})</ThemedText>
+
+      {flaggedItems.map((item) => (
+        <View key={item.id} style={styles.card} testID={`card-flagged-${item.id}`}>
+          <View style={styles.cardHeader}>
+            <View style={styles.flaggedHeaderLeft}>
+              <Feather name="flag" size={14} color="#8B3A3A" />
+              <ThemedText style={styles.flaggedReporter}>Reported by {item.reporter}</ThemedText>
+            </View>
+            <View style={[styles.badge, { backgroundColor: getReasonBadgeColor(item.reason) }]}>
+              <ThemedText style={styles.badgeText}>{item.reason}</ThemedText>
+            </View>
+          </View>
+          <ThemedText style={styles.flaggedPreview} numberOfLines={2}>{item.contentPreview}</ThemedText>
+          <ThemedText style={styles.cardDate}>{item.date}</ThemedText>
+          <View style={styles.flaggedActions}>
+            <Pressable
+              style={styles.flagActionButton}
+              onPress={() => handleDismissFlag(item.id)}
+              testID={`button-dismiss-flag-${item.id}`}
+            >
+              <Feather name="x-circle" size={14} color={Colors.light.accent} />
+              <ThemedText style={styles.flagActionText}>Dismiss</ThemedText>
+            </Pressable>
+            <Pressable
+              style={[styles.flagActionButton, styles.flagActionRemove]}
+              onPress={() => handleRemoveFlag(item.id)}
+              testID={`button-remove-flag-${item.id}`}
+            >
+              <Feather name="trash-2" size={14} color="#8B3A3A" />
+              <ThemedText style={[styles.flagActionText, { color: "#8B3A3A" }]}>Remove</ThemedText>
+            </Pressable>
+            <Pressable
+              style={[styles.flagActionButton, styles.flagActionBan]}
+              onPress={() => handleBanUser(item.id)}
+              testID={`button-ban-user-${item.id}`}
+            >
+              <Feather name="slash" size={14} color="#FFFFFF" />
+              <ThemedText style={[styles.flagActionText, { color: "#FFFFFF" }]}>Ban User</ThemedText>
+            </Pressable>
+          </View>
+        </View>
       ))}
 
       <ThemedText style={styles.subSectionTitle}>Discussion Moderation</ThemedText>
@@ -261,6 +378,32 @@ const styles = StyleSheet.create({
     fontFamily: "Nunito_700Bold",
     color: Colors.light.accent,
   },
+  statsRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: Spacing.sm,
+    marginBottom: Spacing.lg,
+  },
+  statCard: {
+    flex: 1,
+    minWidth: 70,
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: BorderRadius.sm,
+    padding: Spacing.md,
+    alignItems: "center",
+    gap: Spacing.xs,
+  },
+  statValue: {
+    fontSize: 20,
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.text,
+  },
+  statLabel: {
+    fontSize: 10,
+    fontFamily: "Nunito_400Regular",
+    color: Colors.light.textSecondary,
+    textAlign: "center",
+  },
   subHeaderRow: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -344,6 +487,51 @@ const styles = StyleSheet.create({
   },
   deleteIconBtn: {
     padding: Spacing.xs,
+  },
+  flaggedHeaderLeft: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.xs,
+    flex: 1,
+  },
+  flaggedReporter: {
+    fontSize: 13,
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.text,
+  },
+  flaggedPreview: {
+    fontSize: 13,
+    fontFamily: "Nunito_400Regular",
+    color: Colors.light.textSecondary,
+    marginBottom: Spacing.xs,
+  },
+  flaggedActions: {
+    flexDirection: "row",
+    gap: Spacing.sm,
+    marginTop: Spacing.sm,
+    flexWrap: "wrap",
+  },
+  flagActionButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: Colors.light.accent,
+    borderRadius: BorderRadius.xs,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.xs,
+    gap: Spacing.xs,
+  },
+  flagActionRemove: {
+    borderColor: "#8B3A3A",
+  },
+  flagActionBan: {
+    borderColor: "#8B3A3A",
+    backgroundColor: "#8B3A3A",
+  },
+  flagActionText: {
+    fontSize: 12,
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.accent,
   },
   modalOverlay: {
     flex: 1,

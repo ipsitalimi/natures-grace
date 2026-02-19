@@ -3,6 +3,7 @@ export interface AdminUser {
   name: string;
   email: string;
   status: "Active" | "Inactive" | "Suspended";
+  role: "User" | "Practitioner" | "Seller" | "Admin";
   joinedDate: string;
   phone: string;
   sessionsCount: number;
@@ -81,14 +82,14 @@ export const adminStats = {
 };
 
 export const adminUsers: AdminUser[] = [
-  { id: "u1", name: "Priya Sharma", email: "priya.sharma@email.com", status: "Active", joinedDate: "Jan 12, 2025", phone: "+91 98765 43210", sessionsCount: 8 },
-  { id: "u2", name: "Arjun Mehta", email: "arjun.mehta@email.com", status: "Active", joinedDate: "Feb 3, 2025", phone: "+91 87654 32109", sessionsCount: 5 },
-  { id: "u3", name: "Meera Joshi", email: "meera.joshi@email.com", status: "Inactive", joinedDate: "Mar 18, 2025", phone: "+91 76543 21098", sessionsCount: 2 },
-  { id: "u4", name: "Vikram Singh", email: "vikram.singh@email.com", status: "Active", joinedDate: "Apr 7, 2025", phone: "+91 65432 10987", sessionsCount: 12 },
-  { id: "u5", name: "Ananya Desai", email: "ananya.desai@email.com", status: "Suspended", joinedDate: "May 22, 2025", phone: "+91 54321 09876", sessionsCount: 0 },
-  { id: "u6", name: "Rohit Kumar", email: "rohit.kumar@email.com", status: "Active", joinedDate: "Jun 14, 2025", phone: "+91 43210 98765", sessionsCount: 3 },
-  { id: "u7", name: "Kavita Nair", email: "kavita.nair@email.com", status: "Active", joinedDate: "Jul 9, 2025", phone: "+91 32109 87654", sessionsCount: 7 },
-  { id: "u8", name: "Deepak Gupta", email: "deepak.gupta@email.com", status: "Inactive", joinedDate: "Aug 1, 2025", phone: "+91 21098 76543", sessionsCount: 1 },
+  { id: "u1", name: "Priya Sharma", email: "priya.sharma@email.com", status: "Active", role: "User", joinedDate: "Jan 12, 2025", phone: "+91 98765 43210", sessionsCount: 8 },
+  { id: "u2", name: "Arjun Mehta", email: "arjun.mehta@email.com", status: "Active", role: "Practitioner", joinedDate: "Feb 3, 2025", phone: "+91 87654 32109", sessionsCount: 5 },
+  { id: "u3", name: "Meera Joshi", email: "meera.joshi@email.com", status: "Inactive", role: "User", joinedDate: "Mar 18, 2025", phone: "+91 76543 21098", sessionsCount: 2 },
+  { id: "u4", name: "Vikram Singh", email: "vikram.singh@email.com", status: "Active", role: "Seller", joinedDate: "Apr 7, 2025", phone: "+91 65432 10987", sessionsCount: 12 },
+  { id: "u5", name: "Ananya Desai", email: "ananya.desai@email.com", status: "Suspended", role: "User", joinedDate: "May 22, 2025", phone: "+91 54321 09876", sessionsCount: 0 },
+  { id: "u6", name: "Rohit Kumar", email: "rohit.kumar@email.com", status: "Active", role: "Admin", joinedDate: "Jun 14, 2025", phone: "+91 43210 98765", sessionsCount: 3 },
+  { id: "u7", name: "Kavita Nair", email: "kavita.nair@email.com", status: "Active", role: "Practitioner", joinedDate: "Jul 9, 2025", phone: "+91 32109 87654", sessionsCount: 7 },
+  { id: "u8", name: "Deepak Gupta", email: "deepak.gupta@email.com", status: "Inactive", role: "User", joinedDate: "Aug 1, 2025", phone: "+91 21098 76543", sessionsCount: 1 },
 ];
 
 export const adminSessions: AdminSession[] = [

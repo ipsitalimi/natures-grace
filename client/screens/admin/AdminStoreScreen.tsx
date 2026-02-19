@@ -1,20 +1,59 @@
 import React, { useState } from "react";
-import { View, ScrollView, StyleSheet, Pressable, TextInput, Modal } from "react-native";
+import { View, ScrollView, StyleSheet, Pressable, TextInput, Modal, Switch } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import { useDataContext } from "@/context/DataContext";
 import { StoreProduct } from "@/data/storeProducts";
 
-function ProductCard({ product, onEdit, onDelete }: { product: StoreProduct; onEdit: () => void; onDelete: () => void }) {
+type ApprovalStatus = "Approved" | "Pending" | "Rejected";
+
+interface ProductApprovalState {
+  productId: string;
+  status: ApprovalStatus;
+}
+
+function getStatusColor(status: ApprovalStatus): string {
+  switch (status) {
+    case "Approved":
+      return "#0D6D3D";
+    case "Pending":
+      return "#E8A60D";
+    case "Rejected":
+      return "#B83C3C";
+    default:
+      return "#013220";
+  }
+}
+
+function ProductCard({
+  product,
+  status,
+  onEdit,
+  onDelete,
+  onApprove,
+  onReject,
+}: {
+  product: StoreProduct;
+  status: ApprovalStatus;
+  onEdit: () => void;
+  onDelete: () => void;
+  onApprove: () => void;
+  onReject: () => void;
+}) {
   return (
     <View style={styles.productCard}>
+      <View style={styles.badgeContainer}>
+        <View style={[styles.approvalBadge, { backgroundColor: getStatusColor(status) }]}>
+          <ThemedText style={styles.badgeText}>{status}</ThemedText>
+        </View>
+      </View>
       <View style={styles.imagePlaceholder}>
         <Feather name="package" size={28} color={Colors.light.textSecondary} />
       </View>
       <ThemedText style={styles.productName} numberOfLines={1}>{product.name}</ThemedText>
       <ThemedText style={styles.productCategory}>{product.category}</ThemedText>
-      <ThemedText style={styles.productPrice}>${product.price.toFixed(2)}</ThemedText>
+      <ThemedText style={styles.productPrice}>Rs. {product.price.toFixed(2)}</ThemedText>
       <ThemedText style={styles.productDescription} numberOfLines={2}>{product.description}</ThemedText>
       <View style={styles.cardActions}>
         <Pressable
@@ -33,6 +72,18 @@ function ProductCard({ product, onEdit, onDelete }: { product: StoreProduct; onE
           <Feather name="trash-2" size={14} color="#8B3A3A" />
         </Pressable>
       </View>
+      {status === "Pending" ? (
+        <View style={styles.pendingActions}>
+          <Pressable style={styles.approveButton} onPress={onApprove} testID={`button-approve-product-${product.id}`}>
+            <Feather name="check" size={14} color="#FFFFFF" />
+            <ThemedText style={styles.approveButtonText}>Approve</ThemedText>
+          </Pressable>
+          <Pressable style={styles.rejectButton} onPress={onReject} testID={`button-reject-product-${product.id}`}>
+            <Feather name="x" size={14} color="#FFFFFF" />
+            <ThemedText style={styles.rejectButtonText}>Reject</ThemedText>
+          </Pressable>
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -41,6 +92,22 @@ export default function AdminStoreScreen({ onBackToDashboard }: { onBackToDashbo
   const { storeCategories, addProduct, updateProduct, deleteProduct } = useDataContext();
   const allProducts = storeCategories.flatMap((c) => c.products);
 
+  // Commission & Policies state
+  const [commissionRate, setCommissionRate] = useState("12");
+  const [minimumPrice, setMinimumPrice] = useState("99");
+  const [autoApprove, setAutoApprove] = useState(false);
+  const [commissionSaved, setCommissionSaved] = useState(false);
+
+  // Product approval state
+  const [approvalStatuses, setApprovalStatuses] = useState<Record<string, ApprovalStatus>>(() => {
+    const initialStatuses: Record<string, ApprovalStatus> = {};
+    allProducts.forEach((product) => {
+      initialStatuses[product.id] = "Approved";
+    });
+    return initialStatuses;
+  });
+
+  // Form state
   const [showAddForm, setShowAddForm] = useState(false);
   const [editingProduct, setEditingProduct] = useState<StoreProduct | null>(null);
 
@@ -99,6 +166,33 @@ export default function AdminStoreScreen({ onBackToDashboard }: { onBackToDashbo
     }, 1500);
   };
 
+  const handleSaveCommissionSettings = () => {
+    setCommissionSaved(true);
+    setTimeout(() => {
+      setCommissionSaved(false);
+    }, 2000);
+  };
+
+  const handleApproveProduct = (productId: string) => {
+    setApprovalStatuses((prev) => ({
+      ...prev,
+      [productId]: "Approved",
+    }));
+  };
+
+  const handleRejectProduct = (productId: string) => {
+    setApprovalStatuses((prev) => ({
+      ...prev,
+      [productId]: "Rejected",
+    }));
+  };
+
+  // Calculate stats
+  const totalProducts = allProducts.length;
+  const approvedCount = Object.values(approvalStatuses).filter((status) => status === "Approved").length;
+  const pendingCount = Object.values(approvalStatuses).filter((status) => status === "Pending").length;
+  const totalRevenue = allProducts.reduce((sum, p) => sum + p.price, 0) * 1000; // Mock multiplier for realistic revenue
+
   return (
     <ScrollView
       style={styles.container}
@@ -116,13 +210,96 @@ export default function AdminStoreScreen({ onBackToDashboard }: { onBackToDashbo
         </Pressable>
       </View>
 
+      {/* Commission & Policies Section */}
+      <View style={styles.commissionSection}>
+        <View style={styles.sectionHeader}>
+          <Feather name="settings" size={18} color={Colors.light.accent} />
+          <ThemedText style={styles.sectionSubtitle}>Commission & Policies</ThemedText>
+        </View>
+
+        <View style={styles.settingRow}>
+          <ThemedText style={styles.settingLabel}>Commission Rate</ThemedText>
+          <View style={styles.inputGroup}>
+            <TextInput
+              style={styles.settingInput}
+              value={commissionRate}
+              onChangeText={setCommissionRate}
+              placeholder="12"
+              placeholderTextColor={Colors.light.textSecondary}
+              keyboardType="numeric"
+              testID="input-commission-rate"
+            />
+            <ThemedText style={styles.inputSuffix}>%</ThemedText>
+          </View>
+        </View>
+
+        <View style={styles.settingRow}>
+          <ThemedText style={styles.settingLabel}>Minimum Price</ThemedText>
+          <View style={styles.inputGroup}>
+            <ThemedText style={styles.inputPrefix}>Rs.</ThemedText>
+            <TextInput
+              style={styles.settingInput}
+              value={minimumPrice}
+              onChangeText={setMinimumPrice}
+              placeholder="99"
+              placeholderTextColor={Colors.light.textSecondary}
+              keyboardType="numeric"
+              testID="input-minimum-price"
+            />
+          </View>
+        </View>
+
+        <View style={styles.settingRow}>
+          <ThemedText style={styles.settingLabel}>Auto-Approve Listings</ThemedText>
+          <Switch
+            value={autoApprove}
+            onValueChange={setAutoApprove}
+            testID="toggle-auto-approve"
+          />
+        </View>
+
+        <Pressable style={styles.saveCommissionButton} onPress={handleSaveCommissionSettings} testID="button-save-commission">
+          <ThemedText style={styles.saveCommissionButtonText}>Save Settings</ThemedText>
+        </Pressable>
+
+        {commissionSaved ? (
+          <View style={styles.confirmationBanner}>
+            <Feather name="check-circle" size={16} color="#013220" />
+            <ThemedText style={styles.confirmationText}>Settings saved successfully</ThemedText>
+          </View>
+        ) : null}
+      </View>
+
+      {/* Stats Row */}
+      <View style={styles.statsContainer}>
+        <View style={styles.statCard}>
+          <ThemedText style={styles.statLabel}>Total Products</ThemedText>
+          <ThemedText style={styles.statValue}>{totalProducts}</ThemedText>
+        </View>
+        <View style={styles.statCard}>
+          <ThemedText style={styles.statLabel}>Approved</ThemedText>
+          <ThemedText style={[styles.statValue, { color: "#0D6D3D" }]}>{approvedCount}</ThemedText>
+        </View>
+        <View style={styles.statCard}>
+          <ThemedText style={styles.statLabel}>Pending</ThemedText>
+          <ThemedText style={[styles.statValue, { color: "#E8A60D" }]}>{pendingCount}</ThemedText>
+        </View>
+        <View style={styles.statCard}>
+          <ThemedText style={styles.statLabel}>Total Revenue</ThemedText>
+          <ThemedText style={styles.statValue}>Rs. {totalRevenue.toLocaleString()}</ThemedText>
+        </View>
+      </View>
+
       <View style={styles.productGrid}>
         {allProducts.map((product) => (
           <ProductCard
             key={product.id}
             product={product}
+            status={approvalStatuses[product.id] || "Approved"}
             onEdit={() => handleEditProduct(product)}
             onDelete={() => deleteProduct(product.id)}
+            onApprove={() => handleApproveProduct(product.id)}
+            onReject={() => handleRejectProduct(product.id)}
           />
         ))}
       </View>
@@ -249,6 +426,101 @@ const styles = StyleSheet.create({
     fontFamily: "Nunito_700Bold",
     color: "#FFFFFF",
   },
+  commissionSection: {
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: BorderRadius.sm,
+    padding: Spacing.lg,
+    marginBottom: Spacing.lg,
+  },
+  sectionHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: Spacing.lg,
+    gap: Spacing.sm,
+  },
+  sectionSubtitle: {
+    fontSize: 16,
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.text,
+  },
+  settingRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: Spacing.lg,
+  },
+  settingLabel: {
+    fontSize: 13,
+    fontFamily: "Nunito_600SemiBold",
+    color: Colors.light.text,
+    flex: 1,
+  },
+  inputGroup: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: Colors.light.backgroundRoot,
+    borderRadius: BorderRadius.xs,
+    paddingHorizontal: Spacing.md,
+    borderWidth: 1,
+    borderColor: Colors.light.divider,
+    flex: 1,
+  },
+  settingInput: {
+    flex: 1,
+    paddingVertical: Spacing.sm,
+    paddingHorizontal: Spacing.sm,
+    fontSize: 14,
+    fontFamily: "Nunito_400Regular",
+    color: Colors.light.text,
+  },
+  inputSuffix: {
+    fontSize: 13,
+    fontFamily: "Nunito_400Regular",
+    color: Colors.light.textSecondary,
+    marginLeft: Spacing.xs,
+  },
+  inputPrefix: {
+    fontSize: 13,
+    fontFamily: "Nunito_400Regular",
+    color: Colors.light.textSecondary,
+    marginRight: Spacing.xs,
+  },
+  saveCommissionButton: {
+    backgroundColor: Colors.light.button,
+    borderRadius: BorderRadius.sm,
+    paddingVertical: Spacing.md,
+    alignItems: "center",
+    marginTop: Spacing.lg,
+  },
+  saveCommissionButtonText: {
+    fontSize: 14,
+    fontFamily: "Nunito_700Bold",
+    color: "#FFFFFF",
+  },
+  statsContainer: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: Spacing.md,
+    marginBottom: Spacing.lg,
+  },
+  statCard: {
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: BorderRadius.sm,
+    padding: Spacing.md,
+    width: "48%",
+    alignItems: "center",
+  },
+  statLabel: {
+    fontSize: 12,
+    fontFamily: "Nunito_400Regular",
+    color: Colors.light.textSecondary,
+    marginBottom: Spacing.xs,
+  },
+  statValue: {
+    fontSize: 18,
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.accent,
+  },
   productGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -260,6 +532,21 @@ const styles = StyleSheet.create({
     padding: Spacing.md,
     width: "47%",
     flexGrow: 1,
+    position: "relative",
+  },
+  badgeContainer: {
+    marginBottom: Spacing.sm,
+  },
+  approvalBadge: {
+    paddingHorizontal: Spacing.sm,
+    paddingVertical: 2,
+    borderRadius: BorderRadius.xs,
+    alignSelf: "flex-start",
+  },
+  badgeText: {
+    fontSize: 11,
+    fontFamily: "Nunito_700Bold",
+    color: "#FFFFFF",
   },
   imagePlaceholder: {
     height: 80,
@@ -300,6 +587,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    marginBottom: Spacing.sm,
   },
   editCardButton: {
     flexDirection: "row",
@@ -318,6 +606,41 @@ const styles = StyleSheet.create({
   },
   deleteCardButton: {
     padding: Spacing.xs,
+  },
+  pendingActions: {
+    flexDirection: "row",
+    gap: Spacing.sm,
+    marginTop: Spacing.sm,
+  },
+  approveButton: {
+    flexDirection: "row",
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#0D6D3D",
+    paddingVertical: Spacing.sm,
+    borderRadius: BorderRadius.xs,
+    gap: Spacing.xs,
+  },
+  approveButtonText: {
+    fontSize: 12,
+    fontFamily: "Nunito_700Bold",
+    color: "#FFFFFF",
+  },
+  rejectButton: {
+    flexDirection: "row",
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#B83C3C",
+    paddingVertical: Spacing.sm,
+    borderRadius: BorderRadius.xs,
+    gap: Spacing.xs,
+  },
+  rejectButtonText: {
+    fontSize: 12,
+    fontFamily: "Nunito_700Bold",
+    color: "#FFFFFF",
   },
   modalOverlay: {
     flex: 1,

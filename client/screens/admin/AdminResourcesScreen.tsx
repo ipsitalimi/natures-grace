@@ -46,12 +46,29 @@ function getTypeBadgeColor(type: string) {
   }
 }
 
-function ResourceRow({ resource, onDelete }: { resource: ResourceItem; onDelete: () => void }) {
+function ResourceRow({
+  resource,
+  onDelete,
+  isPublished,
+  onTogglePublish,
+}: {
+  resource: ResourceItem;
+  onDelete: () => void;
+  isPublished: boolean;
+  onTogglePublish: () => void;
+}) {
   const displayType = resource.section;
   return (
     <View style={styles.resourceCard}>
       <View style={styles.resourceInfo}>
-        <ThemedText style={styles.resourceTitle} numberOfLines={1}>{resource.title}</ThemedText>
+        <View style={styles.resourceTitleRow}>
+          <ThemedText style={styles.resourceTitle} numberOfLines={1}>{resource.title}</ThemedText>
+          <View style={[styles.statusBadge, isPublished ? styles.statusPublished : styles.statusUnpublished]}>
+            <ThemedText style={[styles.statusBadgeText, isPublished ? styles.statusPublishedText : styles.statusUnpublishedText]}>
+              {isPublished ? "Published" : "Unpublished"}
+            </ThemedText>
+          </View>
+        </View>
         <View style={styles.resourceMeta}>
           <View style={[styles.typeBadge, { backgroundColor: getTypeBadgeColor(displayType) }]}>
             <ThemedText style={styles.typeBadgeText}>{displayType}</ThemedText>
@@ -61,6 +78,9 @@ function ResourceRow({ resource, onDelete }: { resource: ResourceItem; onDelete:
           ) : null}
         </View>
       </View>
+      <Pressable style={styles.togglePublishButton} onPress={onTogglePublish} testID={`button-toggle-publish-${resource.id}`}>
+        <Feather name={isPublished ? "eye" : "eye-off"} size={16} color={isPublished ? Colors.light.accent : Colors.light.textSecondary} />
+      </Pressable>
       <Pressable style={styles.deleteIconButton} onPress={onDelete} testID={`button-delete-resource-${resource.id}`}>
         <Feather name="trash-2" size={16} color="#8B3A3A" />
       </Pressable>
@@ -75,10 +95,25 @@ export default function AdminResourcesScreen({ onBackToDashboard }: { onBackToDa
   const [formDuration, setFormDuration] = useState("");
   const [formContent, setFormContent] = useState("");
   const [saved, setSaved] = useState(false);
+  const [publishedState, setPublishedState] = useState<Record<string, boolean>>({});
+
+  const isPublished = (id: string) => {
+    return publishedState[id] !== undefined ? publishedState[id] : true;
+  };
+
+  const togglePublish = (id: string) => {
+    setPublishedState((prev) => ({
+      ...prev,
+      [id]: prev[id] !== undefined ? !prev[id] : false,
+    }));
+  };
 
   const articles = resources.filter((r) => r.section === "Articles");
   const audioSessions = resources.filter((r) => r.section === "Audio Sessions");
   const practices = resources.filter((r) => r.section === "Practices");
+
+  const publishedCount = resources.filter((r) => isPublished(r.id)).length;
+  const unpublishedCount = resources.length - publishedCount;
 
   const handleTypeSelect = (type: ResourceType) => {
     setSelectedType(type);
@@ -119,6 +154,25 @@ export default function AdminResourcesScreen({ onBackToDashboard }: { onBackToDa
           <Feather name="arrow-left" size={16} color={Colors.light.accent} />
         </Pressable>
         <ThemedText style={styles.sectionTitle}>Resources ({resources.length})</ThemedText>
+      </View>
+
+      <View style={styles.statsRow}>
+        <View style={styles.statCard}>
+          <ThemedText style={styles.statValue} testID="text-total-resources">{resources.length}</ThemedText>
+          <ThemedText style={styles.statLabel}>Total</ThemedText>
+        </View>
+        <View style={styles.statCard}>
+          <ThemedText style={styles.statValue} testID="text-published-resources">{publishedCount}</ThemedText>
+          <ThemedText style={styles.statLabel}>Published</ThemedText>
+        </View>
+        <View style={styles.statCard}>
+          <ThemedText style={styles.statValue} testID="text-unpublished-resources">{unpublishedCount}</ThemedText>
+          <ThemedText style={styles.statLabel}>Unpublished</ThemedText>
+        </View>
+        <View style={styles.statCard}>
+          <ThemedText style={styles.statValue} testID="text-draft-resources">0</ThemedText>
+          <ThemedText style={styles.statLabel}>Drafts</ThemedText>
+        </View>
       </View>
 
       <View style={styles.actionButtonsRow}>
@@ -216,17 +270,35 @@ export default function AdminResourcesScreen({ onBackToDashboard }: { onBackToDa
 
       <ThemedText style={styles.subSectionTitle}>Articles ({articles.length})</ThemedText>
       {articles.map((resource) => (
-        <ResourceRow key={resource.id} resource={resource} onDelete={() => deleteResource(resource.id)} />
+        <ResourceRow
+          key={resource.id}
+          resource={resource}
+          onDelete={() => deleteResource(resource.id)}
+          isPublished={isPublished(resource.id)}
+          onTogglePublish={() => togglePublish(resource.id)}
+        />
       ))}
 
       <ThemedText style={styles.subSectionTitle}>Audio Sessions ({audioSessions.length})</ThemedText>
       {audioSessions.map((resource) => (
-        <ResourceRow key={resource.id} resource={resource} onDelete={() => deleteResource(resource.id)} />
+        <ResourceRow
+          key={resource.id}
+          resource={resource}
+          onDelete={() => deleteResource(resource.id)}
+          isPublished={isPublished(resource.id)}
+          onTogglePublish={() => togglePublish(resource.id)}
+        />
       ))}
 
       <ThemedText style={styles.subSectionTitle}>Practices ({practices.length})</ThemedText>
       {practices.map((resource) => (
-        <ResourceRow key={resource.id} resource={resource} onDelete={() => deleteResource(resource.id)} />
+        <ResourceRow
+          key={resource.id}
+          resource={resource}
+          onDelete={() => deleteResource(resource.id)}
+          isPublished={isPublished(resource.id)}
+          onTogglePublish={() => togglePublish(resource.id)}
+        />
       ))}
     </ScrollView>
   );
@@ -260,6 +332,29 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     fontFamily: "Nunito_700Bold",
     color: Colors.light.accent,
+  },
+  statsRow: {
+    flexDirection: "row",
+    gap: Spacing.sm,
+    marginBottom: Spacing.lg,
+  },
+  statCard: {
+    flex: 1,
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: BorderRadius.sm,
+    padding: Spacing.md,
+    alignItems: "center",
+    gap: Spacing.xs,
+  },
+  statValue: {
+    fontSize: 20,
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.text,
+  },
+  statLabel: {
+    fontSize: 11,
+    fontFamily: "Nunito_400Regular",
+    color: Colors.light.textSecondary,
   },
   subSectionTitle: {
     fontSize: 18,
@@ -306,11 +401,38 @@ const styles = StyleSheet.create({
   resourceInfo: {
     flex: 1,
   },
+  resourceTitleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.sm,
+    marginBottom: Spacing.xs,
+  },
   resourceTitle: {
     fontSize: 15,
     fontFamily: "Nunito_700Bold",
     color: Colors.light.text,
-    marginBottom: Spacing.xs,
+    flex: 1,
+  },
+  statusBadge: {
+    paddingHorizontal: Spacing.sm,
+    paddingVertical: 2,
+    borderRadius: BorderRadius.xs,
+  },
+  statusPublished: {
+    backgroundColor: "rgba(1, 50, 32, 0.15)",
+  },
+  statusUnpublished: {
+    backgroundColor: "rgba(139, 58, 58, 0.15)",
+  },
+  statusBadgeText: {
+    fontSize: 10,
+    fontFamily: "Nunito_700Bold",
+  },
+  statusPublishedText: {
+    color: "#013220",
+  },
+  statusUnpublishedText: {
+    color: "#8B3A3A",
   },
   resourceMeta: {
     flexDirection: "row",
@@ -332,6 +454,9 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: "Nunito_400Regular",
     color: Colors.light.textSecondary,
+  },
+  togglePublishButton: {
+    padding: Spacing.sm,
   },
   deleteIconButton: {
     padding: Spacing.sm,

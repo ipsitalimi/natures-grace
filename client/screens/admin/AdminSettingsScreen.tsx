@@ -43,6 +43,20 @@ export default function AdminSettingsScreen({ onBackToDashboard }: { onBackToDas
   const [sessionTimeout, setSessionTimeout] = useState("30 minutes");
   const [saved, setSaved] = useState(false);
 
+  const [maxAdvanceBooking, setMaxAdvanceBooking] = useState("30");
+  const [minBookingNotice, setMinBookingNotice] = useState("2");
+  const [instantBooking, setInstantBooking] = useState(true);
+  const [allowRescheduling, setAllowRescheduling] = useState(true);
+
+  const [freeCancellationWindow, setFreeCancellationWindow] = useState("24");
+  const [cancellationFee, setCancellationFee] = useState("100");
+  const [allowPartialRefunds, setAllowPartialRefunds] = useState(true);
+
+  const [acceptUPI, setAcceptUPI] = useState(true);
+  const [acceptCards, setAcceptCards] = useState(true);
+  const [acceptWallet, setAcceptWallet] = useState(false);
+  const [payoutCycle, setPayoutCycle] = useState<"Weekly" | "Bi-Weekly" | "Monthly">("Weekly");
+
   const handleSave = () => {
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
@@ -138,6 +152,119 @@ export default function AdminSettingsScreen({ onBackToDashboard }: { onBackToDas
           <Pressable style={styles.outlinedButton} testID="button-clear-cache">
             <Feather name="trash-2" size={16} color={Colors.light.accent} />
             <ThemedText style={styles.outlinedButtonText}>Clear Cache</ThemedText>
+          </Pressable>
+        </View>
+      </View>
+
+      <ThemedText style={styles.subSectionTitle}>Booking Policies</ThemedText>
+      <View style={styles.settingsCard}>
+        <ThemedText style={styles.inputLabel}>Max Advance Booking (days)</ThemedText>
+        <TextInput
+          style={styles.input}
+          value={maxAdvanceBooking}
+          onChangeText={setMaxAdvanceBooking}
+          keyboardType="numeric"
+          placeholderTextColor={Colors.light.textSecondary}
+          testID="input-max-advance-booking"
+        />
+
+        <ThemedText style={styles.inputLabel}>Min Booking Notice (hours)</ThemedText>
+        <TextInput
+          style={styles.input}
+          value={minBookingNotice}
+          onChangeText={setMinBookingNotice}
+          keyboardType="numeric"
+          placeholderTextColor={Colors.light.textSecondary}
+          testID="input-min-booking-notice"
+        />
+
+        <ToggleRow
+          label="Allow Instant Booking"
+          value={instantBooking}
+          onToggle={() => setInstantBooking(!instantBooking)}
+          testID="toggle-instant-booking"
+        />
+        <ToggleRow
+          label="Allow Rescheduling"
+          value={allowRescheduling}
+          onToggle={() => setAllowRescheduling(!allowRescheduling)}
+          testID="toggle-allow-rescheduling"
+        />
+      </View>
+
+      <ThemedText style={styles.subSectionTitle}>Cancellation Policy</ThemedText>
+      <View style={styles.settingsCard}>
+        <ThemedText style={styles.inputLabel}>Free Cancellation Window (hours)</ThemedText>
+        <TextInput
+          style={styles.input}
+          value={freeCancellationWindow}
+          onChangeText={setFreeCancellationWindow}
+          keyboardType="numeric"
+          placeholderTextColor={Colors.light.textSecondary}
+          testID="input-free-cancellation-window"
+        />
+
+        <ThemedText style={styles.inputLabel}>Cancellation Fee (Rs.)</ThemedText>
+        <TextInput
+          style={styles.input}
+          value={cancellationFee}
+          onChangeText={setCancellationFee}
+          keyboardType="numeric"
+          placeholderTextColor={Colors.light.textSecondary}
+          testID="input-cancellation-fee"
+        />
+
+        <ToggleRow
+          label="Allow Partial Refunds"
+          value={allowPartialRefunds}
+          onToggle={() => setAllowPartialRefunds(!allowPartialRefunds)}
+          testID="toggle-partial-refunds"
+        />
+      </View>
+
+      <ThemedText style={styles.subSectionTitle}>Payment Settings</ThemedText>
+      <View style={styles.settingsCard}>
+        <ToggleRow
+          label="Accept UPI"
+          value={acceptUPI}
+          onToggle={() => setAcceptUPI(!acceptUPI)}
+          testID="toggle-accept-upi"
+        />
+        <ToggleRow
+          label="Accept Cards"
+          value={acceptCards}
+          onToggle={() => setAcceptCards(!acceptCards)}
+          testID="toggle-accept-cards"
+        />
+        <ToggleRow
+          label="Accept Wallet"
+          value={acceptWallet}
+          onToggle={() => setAcceptWallet(!acceptWallet)}
+          testID="toggle-accept-wallet"
+        />
+
+        <ThemedText style={styles.inputLabel}>Payout Cycle</ThemedText>
+        <View style={styles.payoutRow}>
+          <Pressable
+            style={[styles.payoutButton, payoutCycle === "Weekly" ? styles.payoutButtonActive : null]}
+            onPress={() => setPayoutCycle("Weekly")}
+            testID="button-payout-weekly"
+          >
+            <ThemedText style={[styles.payoutButtonText, payoutCycle === "Weekly" ? styles.payoutButtonTextActive : null]}>Weekly</ThemedText>
+          </Pressable>
+          <Pressable
+            style={[styles.payoutButton, payoutCycle === "Bi-Weekly" ? styles.payoutButtonActive : null]}
+            onPress={() => setPayoutCycle("Bi-Weekly")}
+            testID="button-payout-biweekly"
+          >
+            <ThemedText style={[styles.payoutButtonText, payoutCycle === "Bi-Weekly" ? styles.payoutButtonTextActive : null]}>Bi-Weekly</ThemedText>
+          </Pressable>
+          <Pressable
+            style={[styles.payoutButton, payoutCycle === "Monthly" ? styles.payoutButtonActive : null]}
+            onPress={() => setPayoutCycle("Monthly")}
+            testID="button-payout-monthly"
+          >
+            <ThemedText style={[styles.payoutButtonText, payoutCycle === "Monthly" ? styles.payoutButtonTextActive : null]}>Monthly</ThemedText>
           </Pressable>
         </View>
       </View>
@@ -274,6 +401,30 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontFamily: "Nunito_700Bold",
     color: Colors.light.accent,
+  },
+  payoutRow: {
+    flexDirection: "row",
+    gap: Spacing.sm,
+    marginTop: Spacing.xs,
+  },
+  payoutButton: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: Colors.light.accent,
+    borderRadius: BorderRadius.sm,
+    paddingVertical: Spacing.sm,
+    alignItems: "center",
+  },
+  payoutButtonActive: {
+    backgroundColor: Colors.light.accent,
+  },
+  payoutButtonText: {
+    fontSize: 13,
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.accent,
+  },
+  payoutButtonTextActive: {
+    color: "#FFFFFF",
   },
   saveButton: {
     backgroundColor: Colors.light.button,
