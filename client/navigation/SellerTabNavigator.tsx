@@ -1,5 +1,5 @@
 import React from "react";
-import { Platform, View, StyleSheet, Pressable } from "react-native";
+import { View, StyleSheet, Pressable } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { useNavigation } from "@react-navigation/native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -16,9 +16,8 @@ import ResourcesScreen from "@/screens/ResourcesScreen";
 
 function FloatingHomeButton() {
   const navigation = useNavigation();
-  const insets = useSafeAreaInsets();
   return (
-    <View style={[wrapperStyles.floatingWrap, { top: insets.top + 8 }]} pointerEvents="box-none">
+    <View style={[wrapperStyles.floatingWrap, { top: 8 }]} pointerEvents="box-none">
       <Pressable
         style={wrapperStyles.floatingBtn}
         onPress={() => (navigation as any).navigate("SellerHomeTab")}
@@ -181,6 +180,8 @@ function TabIcon({ children, focused }: { children: React.ReactNode; focused: bo
 }
 
 export default function SellerTabNavigator() {
+  const insets = useSafeAreaInsets();
+  const bottomPadding = insets.bottom > 0 ? insets.bottom : 8;
   return (
     <Tab.Navigator
       initialRouteName="SellerHomeTab"
@@ -193,9 +194,9 @@ export default function SellerTabNavigator() {
           borderTopWidth: 1,
           borderTopColor: Colors.light.brownLight,
           elevation: 0,
-          height: Platform.OS === "ios" ? 85 : 65,
+          height: 56 + bottomPadding,
           paddingTop: 6,
-          paddingBottom: Platform.OS === "ios" ? 24 : 8,
+          paddingBottom: bottomPadding,
         },
         tabBarItemStyle: {
           flex: 1,

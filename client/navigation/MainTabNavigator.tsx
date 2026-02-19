@@ -1,6 +1,7 @@
 import React from "react";
-import { StyleSheet, Platform, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path, Circle, Rect, Line } from "react-native-svg";
 
 import HomeScreen from "@/screens/HomeScreen";
@@ -127,6 +128,8 @@ function TabIcon({ children, focused }: { children: React.ReactNode; focused: bo
 }
 
 export default function MainTabNavigator() {
+  const insets = useSafeAreaInsets();
+  const bottomPadding = insets.bottom > 0 ? insets.bottom : 8;
   return (
     <Tab.Navigator
       initialRouteName="HomeTab"
@@ -139,9 +142,9 @@ export default function MainTabNavigator() {
           borderTopWidth: 1,
           borderTopColor: Colors.light.brownLight,
           elevation: 0,
-          height: Platform.OS === "ios" ? 85 : 65,
+          height: 56 + bottomPadding,
           paddingTop: 6,
-          paddingBottom: Platform.OS === "ios" ? 24 : 8,
+          paddingBottom: bottomPadding,
         },
         tabBarItemStyle: {
           flex: 1,

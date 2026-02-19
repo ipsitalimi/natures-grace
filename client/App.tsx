@@ -3,7 +3,7 @@ import { StyleSheet } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardProvider } from "react-native-keyboard-controller";
-import { SafeAreaProvider } from "react-native-safe-area-context";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -30,7 +30,9 @@ export default function App() {
             <GestureHandlerRootView style={styles.root}>
               <KeyboardProvider>
                 <NavigationContainer>
-                  <RootStackNavigator />
+                  <SafeAreaView style={styles.root} edges={['top', 'left', 'right']}>
+                    <RootStackNavigator />
+                  </SafeAreaView>
                 </NavigationContainer>
                 <StatusBar style="auto" />
               </KeyboardProvider>
