@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { View, ScrollView, StyleSheet, Pressable, TextInput } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
@@ -35,6 +36,7 @@ function ToggleRow({
 }
 
 export default function AdminSettingsScreen({ onBackToDashboard }: { onBackToDashboard: () => void }) {
+  const navigation = useNavigation();
   const [maintenanceMode, setMaintenanceMode] = useState(false);
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [pushNotifications, setPushNotifications] = useState(true);
@@ -279,6 +281,15 @@ export default function AdminSettingsScreen({ onBackToDashboard }: { onBackToDas
           <ThemedText style={styles.confirmationText}>Settings saved successfully</ThemedText>
         </View>
       ) : null}
+
+      <Pressable
+        style={styles.debugLink}
+        onPress={() => (navigation as any).navigate("FirebaseDebug")}
+        testID="button-firebase-debug"
+      >
+        <Feather name="terminal" size={14} color={Colors.light.textMuted} />
+        <ThemedText style={styles.debugLinkText}>Firebase Debug</ThemedText>
+      </Pressable>
     </ScrollView>
   );
 }
@@ -451,5 +462,18 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontFamily: "Nunito_400Regular",
     color: "#013220",
+  },
+  debugLink: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+    marginTop: Spacing.xl,
+    paddingVertical: Spacing.sm,
+  },
+  debugLinkText: {
+    fontSize: 12,
+    fontFamily: "Nunito_400Regular",
+    color: Colors.light.textMuted,
   },
 });
