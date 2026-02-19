@@ -114,7 +114,7 @@ export default function NGStoreScreen() {
         <Pressable
           style={styles.headerIconButton}
           onPress={() => navigation.navigate("Cart" as never)}
-          testID="button-go-to-cart"
+          testID="button-store-cart"
         >
           <Feather name="shopping-cart" size={22} color={Colors.light.accent} />
           {cartCount > 0 ? (

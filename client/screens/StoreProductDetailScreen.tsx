@@ -66,7 +66,7 @@ export default function StoreProductDetailScreen() {
         <Pressable
           style={styles.headerIconButton}
           onPress={() => navigation.navigate("Cart")}
-          testID="button-go-to-cart"
+          testID="button-detail-cart"
         >
           <Feather name="shopping-cart" size={22} color={Colors.light.accent} />
           {cartCount > 0 ? (
