@@ -21,24 +21,65 @@ export default function FirebaseDebugScreen() {
   const [status, setStatus] = useState<"loading" | "success" | "error">("loading");
   const [errorMsg, setErrorMsg] = useState("");
 
-  useEffect(() => {
-    async function fetchCategories() {
-      try {
-        console.log("[FirebaseDebug] Fetching 'categories' collection...");
-        const querySnapshot = await getDocs(collection(db, "categories"));
+  function fetchCategories() {
+    setStatus("loading");
+    setErrorMsg("");
+    setCategories([]);
+    console.log("[FirebaseDebug] Fetching 'categories' collection...");
+    console.log("[FirebaseDebug] Firestore db instance:", db ? "OK" : "MISSING");
+
+    const timeoutMs = 10000;
+    let didTimeout = false;
+    const timer = setTimeout(() => {
+      didTimeout = true;
+      console.error(`[FirebaseDebug] Fetch timed out after ${timeoutMs / 1000}s`);
+      console.error("[FirebaseDebug] Firestore may be unreachable or database not provisioned");
+      setErrorMsg(`[timeout] Fetch timed out after ${timeoutMs / 1000}s. Database may not be provisioned in Firebase console.`);
+      setStatus("error");
+    }, timeoutMs);
+
+    getDocs(collection(db, "categories"))
+      .then((querySnapshot) => {
+        if (didTimeout) return;
+        clearTimeout(timer);
         const docs: CategoryDoc[] = [];
         querySnapshot.forEach((doc) => {
           docs.push({ id: doc.id, ...doc.data() });
         });
-        console.log(`[FirebaseDebug] Fetched ${docs.length} categories`);
+        console.log(`[FirebaseDebug] Found ${docs.length} document(s) in 'categories'`);
+        if (docs.length === 0) {
+          console.warn("[FirebaseDebug] 0 documents returned. Possible causes:");
+          console.warn("  - The 'categories' collection does not exist in Firestore");
+          console.warn("  - The collection exists but has no documents");
+          console.warn("  - Firestore rules may be silently returning empty results");
+        } else {
+          docs.forEach((d) => {
+            console.log(`[FirebaseDebug]   -> ${d.id}: name="${d.name || "(no name field)"}"`);
+          });
+        }
         setCategories(docs);
         setStatus("success");
-      } catch (err: any) {
-        console.error("[FirebaseDebug] Error fetching categories:", err);
-        setErrorMsg(err.message || "Unknown error");
+      })
+      .catch((err: any) => {
+        if (didTimeout) return;
+        clearTimeout(timer);
+        const code = err?.code || "unknown";
+        const msg = err?.message || "Unknown error";
+        console.error(`[FirebaseDebug] Firestore error (code: ${code}):`, msg);
+        if (code === "permission-denied") {
+          console.error("[FirebaseDebug] PERMISSION DENIED - Check Firestore Security Rules");
+          console.error("[FirebaseDebug] Rules must allow read on /categories collection");
+        } else if (code === "unavailable") {
+          console.error("[FirebaseDebug] Firestore unavailable - Check network or project config");
+        } else if (code === "not-found") {
+          console.error("[FirebaseDebug] NOT FOUND - Database or collection path may be wrong");
+        }
+        setErrorMsg(`[${code}] ${msg}`);
         setStatus("error");
-      }
-    }
+      });
+  }
+
+  useEffect(() => {
     fetchCategories();
   }, []);
 
@@ -84,6 +125,12 @@ export default function FirebaseDebugScreen() {
           </View>
         ) : null}
 
+        {status !== "loading" ? (
+          <Pressable style={styles.statusCard} onPress={fetchCategories} testID="button-retry-fetch">
+            <ThemedText style={styles.label}>Tap to re-fetch categories</ThemedText>
+          </Pressable>
+        ) : null}
+
         {status === "success" ? (
           <View style={styles.resultCard}>
             <ThemedText style={styles.label}>
@@ -92,7 +139,7 @@ export default function FirebaseDebugScreen() {
             {categories.length > 0 ? (
               categories.map((cat) => (
                 <View key={cat.id} style={styles.docRow} testID={`category-doc-${cat.id}`}>
-                  <ThemedText style={styles.docId}>{cat.id}</ThemedText>
+                  <ThemedText style={styles.docId}>{cat.name || cat.id}</ThemedText>
                   <ThemedText style={styles.docData} numberOfLines={3}>
                     {JSON.stringify(cat, null, 2)}
                   </ThemedText>
@@ -100,7 +147,8 @@ export default function FirebaseDebugScreen() {
               ))
             ) : (
               <ThemedText style={styles.emptyText} testID="text-no-categories">
-                No documents found in "categories" collection
+                No documents found in "categories" collection.{"\n"}
+                Check console logs for permission or path details.
               </ThemedText>
             )}
           </View>
