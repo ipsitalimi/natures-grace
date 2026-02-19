@@ -12,6 +12,7 @@ import AdminStoreScreen from "./AdminStoreScreen";
 import AdminCommunityScreen from "./AdminCommunityScreen";
 import AdminResourcesScreen from "./AdminResourcesScreen";
 import AdminSettingsScreen from "./AdminSettingsScreen";
+import AdminPromptsScreen from "./AdminPromptsScreen";
 
 type SubScreen =
   | { type: "main" }
@@ -83,6 +84,8 @@ export default function AdminScreen() {
         return <AdminCommunityScreen onBackToDashboard={handleBackToDashboard} />;
       case "Resources":
         return <AdminResourcesScreen onBackToDashboard={handleBackToDashboard} />;
+      case "Prompts":
+        return <AdminPromptsScreen onBackToDashboard={handleBackToDashboard} />;
       case "Settings":
         return <AdminSettingsScreen onBackToDashboard={handleBackToDashboard} />;
       default:

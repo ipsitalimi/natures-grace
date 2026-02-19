@@ -9,28 +9,17 @@ import { Feather } from "@expo/vector-icons";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import { useJournal } from "@/context/JournalContext";
+import { useGratitude } from "@/context/GratitudeContext";
 
 type MoodStackParamList = {
   JournalEditor: { prompt?: string };
   GuidedReflection: undefined;
 };
 
-const reflectionSets = [
-  [
-    "What moment today made you pause and feel something?",
-    "If your body could speak right now, what would it say?",
-    "What's one thing you'd like to gently release today?",
-  ],
-  [
-    "What brought you a small sense of comfort today?",
-    "Is there something you've been avoiding thinking about?",
-    "What would you tell your younger self right now?",
-  ],
-  [
-    "What are you carrying that isn't yours to hold?",
-    "When did you last feel truly at ease?",
-    "What does your heart need most in this moment?",
-  ],
+const fallbackPrompts = [
+  "What moment today made you pause and feel something?",
+  "If your body could speak right now, what would it say?",
+  "What's one thing you'd like to gently release today?",
 ];
 
 export default function GuidedReflectionScreen() {
@@ -38,10 +27,15 @@ export default function GuidedReflectionScreen() {
   const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation<NativeStackNavigationProp<MoodStackParamList>>();
   const { selectedMood } = useJournal();
+  const { getActivePrompts } = useGratitude();
 
   const [selectedPrompt, setSelectedPrompt] = useState<string | null>(null);
 
-  const prompts = reflectionSets[Math.floor(Math.random() * reflectionSets.length)];
+  const activePrompts = getActivePrompts();
+  const promptTexts = activePrompts.length >= 3
+    ? activePrompts.slice(0, 3).map((p) => p.text)
+    : fallbackPrompts;
+  const prompts = promptTexts;
 
   const breatheAnim = useRef(new Animated.Value(0.85)).current;
 

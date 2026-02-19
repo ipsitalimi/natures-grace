@@ -8,7 +8,7 @@ import Svg, { Path } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing } from "@/constants/theme";
-import ProfileDrawer from "@/components/ProfileDrawer";
+import { useGratitude } from "@/context/GratitudeContext";
 
 function HeartIcon({ size, color }: { size: number; color: string }) {
   return (
@@ -33,11 +33,14 @@ export default function AddGratitudeScreen() {
   const insets = useSafeAreaInsets();
   const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation();
+  const { addGratitude } = useGratitude();
   const [gratitudeText, setGratitudeText] = useState("");
+  const [isPublic, setIsPublic] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [drawerVisible, setDrawerVisible] = useState(false);
 
   const handleSubmit = () => {
+    if (!gratitudeText.trim()) return;
+    addGratitude(gratitudeText.trim(), isPublic);
     setSaved(true);
     setTimeout(() => {
       navigation.goBack();
@@ -46,15 +49,12 @@ export default function AddGratitudeScreen() {
 
   return (
     <View style={styles.container}>
-      <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
       <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
-        <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()}>
+        <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()} testID="button-back">
           <Feather name="arrow-left" size={22} color={Colors.light.accent} />
         </Pressable>
         <View style={styles.headerCenter} />
-        <Pressable style={styles.headerIconButton} onPress={() => navigation.navigate("Notifications" as never)} testID="button-notifications">
-          <Feather name="bell" size={22} color={Colors.light.accent} />
-        </Pressable>
+        <View style={styles.headerIconButton} />
       </View>
 
       <View style={styles.titleSection}>
@@ -73,12 +73,44 @@ export default function AddGratitudeScreen() {
         <TextInput
           style={styles.textInput}
           placeholder="I'm thankful for..."
-          placeholderTextColor={Colors.light.textSecondary}
+          placeholderTextColor={`${Colors.light.textSecondary}80`}
           multiline
           textAlignVertical="top"
           value={gratitudeText}
           onChangeText={setGratitudeText}
+          testID="input-gratitude"
         />
+
+        <View style={styles.visibilitySection}>
+          <ThemedText style={styles.visibilityLabel}>Who can see this?</ThemedText>
+          <View style={styles.visibilityOptions}>
+            <Pressable
+              style={[styles.visibilityOption, !isPublic && styles.visibilityOptionActive]}
+              onPress={() => setIsPublic(false)}
+              testID="option-private"
+            >
+              <Feather name="eye-off" size={16} color={!isPublic ? "#FFFFFF" : Colors.light.accent} />
+              <ThemedText style={[styles.visibilityOptionText, !isPublic && styles.visibilityOptionTextActive]}>
+                Private
+              </ThemedText>
+            </Pressable>
+            <Pressable
+              style={[styles.visibilityOption, isPublic && styles.visibilityOptionActive]}
+              onPress={() => setIsPublic(true)}
+              testID="option-public"
+            >
+              <Feather name="eye" size={16} color={isPublic ? "#FFFFFF" : Colors.light.accent} />
+              <ThemedText style={[styles.visibilityOptionText, isPublic && styles.visibilityOptionTextActive]}>
+                Public
+              </ThemedText>
+            </Pressable>
+          </View>
+          <ThemedText style={styles.visibilityHint}>
+            {isPublic
+              ? "Others in the community will see this gratitude"
+              : "Only you can see this gratitude"}
+          </ThemedText>
+        </View>
 
         {saved ? (
           <View style={styles.successMessage}>
@@ -90,6 +122,7 @@ export default function AddGratitudeScreen() {
             style={[styles.submitButton, !gratitudeText.trim() && styles.submitButtonDisabled]}
             onPress={handleSubmit}
             disabled={!gratitudeText.trim()}
+            testID="button-save-gratitude"
           >
             <ThemedText style={styles.submitButtonText}>Save Gratitude</ThemedText>
           </Pressable>
@@ -114,6 +147,7 @@ const styles = StyleSheet.create({
   },
   headerIconButton: {
     padding: 8,
+    width: 40,
   },
   headerCenter: {
     flex: 1,
@@ -146,21 +180,63 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.lg,
   },
   textInput: {
-    flex: 1,
     backgroundColor: Colors.light.cardBackground,
     borderRadius: 14,
     padding: 16,
     fontSize: 16,
     lineHeight: 24,
     color: Colors.light.text,
+    minHeight: 120,
     maxHeight: 200,
+  },
+  visibilitySection: {
+    marginTop: Spacing.xl,
+  },
+  visibilityLabel: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: Colors.light.text,
+    marginBottom: 10,
+  },
+  visibilityOptions: {
+    flexDirection: "row",
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: 12,
+    padding: 3,
+  },
+  visibilityOption: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingVertical: 10,
+    borderRadius: 10,
+    gap: 6,
+  },
+  visibilityOptionActive: {
+    backgroundColor: Colors.light.accent,
+  },
+  visibilityOptionText: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: Colors.light.accent,
+  },
+  visibilityOptionTextActive: {
+    color: "#FFFFFF",
+  },
+  visibilityHint: {
+    fontSize: 12,
+    color: Colors.light.textSecondary,
+    textAlign: "center",
+    marginTop: 8,
+    opacity: 0.7,
   },
   submitButton: {
     backgroundColor: Colors.light.button,
     borderRadius: 12,
     paddingVertical: 14,
     alignItems: "center",
-    marginTop: Spacing.lg,
+    marginTop: Spacing.xl,
   },
   submitButtonDisabled: {
     opacity: 0.5,
@@ -176,7 +252,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 8,
     paddingVertical: 14,
-    marginTop: Spacing.lg,
+    marginTop: Spacing.xl,
   },
   successText: {
     fontSize: 16,

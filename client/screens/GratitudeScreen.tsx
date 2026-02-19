@@ -9,8 +9,7 @@ import Svg, { Path } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-import ProfileDrawer from "@/components/ProfileDrawer";
-import { mockGratitudes } from "@/data/mockJournalEntries";
+import { useGratitude, GratitudeEntry } from "@/context/GratitudeContext";
 
 type RootStackParamList = {
   AddGratitude: undefined;
@@ -37,21 +36,84 @@ function HeartIcon({ size, color }: { size: number; color: string }) {
   );
 }
 
-interface GratitudeItemProps {
-  text: string;
-  date: string;
+type TabType = "mine" | "community";
+
+interface MyGratitudeItemProps {
+  entry: GratitudeEntry;
+  onToggleVisibility: (id: string) => void;
 }
 
-function GratitudeItem({ text, date }: GratitudeItemProps) {
+function MyGratitudeItem({ entry, onToggleVisibility }: MyGratitudeItemProps) {
   return (
-    <View style={styles.gratitudeItem}>
+    <Pressable
+      style={({ pressed }) => [styles.gratitudeItem, pressed && styles.gratitudeItemPressed]}
+    >
       <View style={styles.heartContainer}>
         <HeartIcon size={18} color={Colors.light.accent} />
       </View>
       <View style={styles.gratitudeContent}>
-        <ThemedText style={styles.gratitudeText}>{text}</ThemedText>
-        <ThemedText style={styles.gratitudeDate}>{date}</ThemedText>
+        <ThemedText style={styles.gratitudeText}>{entry.text}</ThemedText>
+        <View style={styles.gratitudeMeta}>
+          <ThemedText style={styles.gratitudeDate}>{entry.date}</ThemedText>
+          <Pressable
+            style={styles.visibilityToggle}
+            onPress={() => onToggleVisibility(entry.id)}
+            testID={`toggle-visibility-${entry.id}`}
+          >
+            <Feather
+              name={entry.isPublic ? "eye" : "eye-off"}
+              size={14}
+              color={entry.isPublic ? Colors.light.accent : Colors.light.textSecondary}
+            />
+            <ThemedText style={[styles.visibilityText, entry.isPublic && styles.visibilityTextPublic]}>
+              {entry.isPublic ? "Public" : "Private"}
+            </ThemedText>
+          </Pressable>
+        </View>
       </View>
+    </Pressable>
+  );
+}
+
+interface CommunityGratitudeItemProps {
+  entry: GratitudeEntry;
+  onAddToMine: (entry: GratitudeEntry) => void;
+  isOwn: boolean;
+}
+
+function CommunityGratitudeItem({ entry, onAddToMine, isOwn }: CommunityGratitudeItemProps) {
+  const [added, setAdded] = useState(false);
+
+  const handleAdd = () => {
+    onAddToMine(entry);
+    setAdded(true);
+  };
+
+  return (
+    <View style={styles.communityItem}>
+      <View style={styles.communityTop}>
+        <View style={styles.authorAvatar}>
+          <ThemedText style={styles.authorInitial}>{entry.authorInitial}</ThemedText>
+        </View>
+        <View style={styles.communityContent}>
+          <ThemedText style={styles.authorName}>{entry.author}</ThemedText>
+          <ThemedText style={styles.communityText}>{entry.text}</ThemedText>
+          <ThemedText style={styles.communityDate}>{entry.date}</ThemedText>
+        </View>
+      </View>
+      {!isOwn ? (
+        <Pressable
+          style={[styles.addToMineBtn, added && styles.addToMineBtnDone]}
+          onPress={handleAdd}
+          disabled={added}
+          testID={`add-to-mine-${entry.id}`}
+        >
+          <Feather name={added ? "check" : "plus"} size={14} color={added ? Colors.light.accent : Colors.light.textSecondary} />
+          <ThemedText style={[styles.addToMineText, added && styles.addToMineTextDone]}>
+            {added ? "Added" : "Add to mine"}
+          </ThemedText>
+        </Pressable>
+      ) : null}
     </View>
   );
 }
@@ -60,14 +122,13 @@ export default function GratitudeScreen() {
   const insets = useSafeAreaInsets();
   const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation<NavigationProp>();
-  const [gratitudes] = useState(mockGratitudes);
-  const [drawerVisible, setDrawerVisible] = useState(false);
+  const { myGratitudes, communityGratitudes, toggleVisibility, addCommunityToMine } = useGratitude();
+  const [activeTab, setActiveTab] = useState<TabType>("mine");
 
   return (
     <View style={styles.container}>
-      <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
       <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
-        <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()}>
+        <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()} testID="button-back">
           <Feather name="arrow-left" size={22} color={Colors.light.accent} />
         </Pressable>
         <View style={styles.headerCenter} />
@@ -80,7 +141,30 @@ export default function GratitudeScreen() {
         <ThemedText style={styles.pageTitle}>Gratitude Log</ThemedText>
       </View>
 
-      {gratitudes.length > 0 ? (
+      <View style={styles.tabRow}>
+        <Pressable
+          style={[styles.tab, activeTab === "mine" && styles.tabActive]}
+          onPress={() => setActiveTab("mine")}
+          testID="tab-mine"
+        >
+          <Feather name="heart" size={14} color={activeTab === "mine" ? "#FFFFFF" : Colors.light.accent} />
+          <ThemedText style={[styles.tabText, activeTab === "mine" && styles.tabTextActive]}>
+            My Gratitudes
+          </ThemedText>
+        </Pressable>
+        <Pressable
+          style={[styles.tab, activeTab === "community" && styles.tabActive]}
+          onPress={() => setActiveTab("community")}
+          testID="tab-community"
+        >
+          <Feather name="users" size={14} color={activeTab === "community" ? "#FFFFFF" : Colors.light.accent} />
+          <ThemedText style={[styles.tabText, activeTab === "community" && styles.tabTextActive]}>
+            Community
+          </ThemedText>
+        </Pressable>
+      </View>
+
+      {activeTab === "mine" ? (
         <ScrollView
           style={styles.scrollView}
           contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarHeight + 20 }]}
@@ -95,26 +179,56 @@ export default function GratitudeScreen() {
 
           <View style={styles.sectionHeader}>
             <ThemedText style={styles.sectionTitle}>Things you're thankful for</ThemedText>
-            <ThemedText style={styles.countBadge}>{gratitudes.length}</ThemedText>
+            <ThemedText style={styles.countBadge}>{myGratitudes.length}</ThemedText>
           </View>
 
-          {gratitudes.map((item) => (
-            <GratitudeItem key={item.id} text={item.text} date={item.date} />
-          ))}
+          {myGratitudes.length > 0 ? (
+            myGratitudes.map((item) => (
+              <MyGratitudeItem key={item.id} entry={item} onToggleVisibility={toggleVisibility} />
+            ))
+          ) : (
+            <View style={styles.emptyInline}>
+              <ThemedText style={styles.emptyInlineText}>No gratitudes yet. Add your first one!</ThemedText>
+            </View>
+          )}
 
           <Pressable
             style={styles.addButton}
             onPress={() => navigation.navigate("AddGratitude")}
+            testID="button-add-gratitude"
           >
             <Feather name="plus" size={20} color="#FFFFFF" />
             <ThemedText style={styles.addButtonText}>Add Gratitude</ThemedText>
           </Pressable>
         </ScrollView>
       ) : (
-        <View style={styles.emptyState}>
-          <HeartIcon size={36} color={Colors.light.textSecondary} />
-          <ThemedText style={styles.emptyText}>Nothing here yet.</ThemedText>
-        </View>
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarHeight + 20 }]}
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={styles.communityIntro}>
+            <Feather name="globe" size={16} color={Colors.light.accent} />
+            <ThemedText style={styles.communityIntroText}>
+              See what others are grateful for. Add any that resonate with you.
+            </ThemedText>
+          </View>
+
+          {communityGratitudes.length > 0 ? (
+            communityGratitudes.map((item) => (
+              <CommunityGratitudeItem
+                key={item.id}
+                entry={item}
+                onAddToMine={addCommunityToMine}
+                isOwn={item.author === "You"}
+              />
+            ))
+          ) : (
+            <View style={styles.emptyInline}>
+              <ThemedText style={styles.emptyInlineText}>No community gratitudes yet.</ThemedText>
+            </View>
+          )}
+        </ScrollView>
       )}
     </View>
   );
@@ -141,7 +255,7 @@ const styles = StyleSheet.create({
   },
   titleSection: {
     alignItems: "center",
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.md,
     paddingHorizontal: Spacing.lg,
   },
   pageTitle: {
@@ -150,6 +264,34 @@ const styles = StyleSheet.create({
     color: Colors.light.accent,
     fontFamily: "ui-serif",
     letterSpacing: 0.5,
+  },
+  tabRow: {
+    flexDirection: "row",
+    marginHorizontal: Spacing.lg,
+    marginBottom: Spacing.lg,
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: 12,
+    padding: 3,
+  },
+  tab: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingVertical: 10,
+    borderRadius: 10,
+    gap: 6,
+  },
+  tabActive: {
+    backgroundColor: Colors.light.accent,
+  },
+  tabText: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: Colors.light.accent,
+  },
+  tabTextActive: {
+    color: "#FFFFFF",
   },
   scrollView: {
     flex: 1,
@@ -196,6 +338,10 @@ const styles = StyleSheet.create({
     padding: Spacing.lg,
     marginBottom: 10,
   },
+  gratitudeItemPressed: {
+    opacity: 0.85,
+    transform: [{ scale: 0.98 }],
+  },
   heartContainer: {
     marginRight: 12,
     marginTop: 2,
@@ -207,11 +353,34 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     color: Colors.light.text,
-    marginBottom: 4,
+    marginBottom: 8,
+  },
+  gratitudeMeta: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
   },
   gratitudeDate: {
     fontSize: 12,
     color: Colors.light.textSecondary,
+    opacity: 0.7,
+  },
+  visibilityToggle: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    backgroundColor: `${Colors.light.accent}08`,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 12,
+  },
+  visibilityText: {
+    fontSize: 11,
+    fontWeight: "500",
+    color: Colors.light.textSecondary,
+  },
+  visibilityTextPublic: {
+    color: Colors.light.accent,
   },
   addButton: {
     flexDirection: "row",
@@ -228,14 +397,96 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     color: "#FFFFFF",
   },
-  emptyState: {
-    flex: 1,
-    justifyContent: "center",
+  communityIntro: {
+    flexDirection: "row",
     alignItems: "center",
+    gap: 10,
+    backgroundColor: `${Colors.light.accent}08`,
+    borderRadius: 12,
+    padding: 14,
+    marginBottom: Spacing.lg,
+  },
+  communityIntroText: {
+    flex: 1,
+    fontSize: 13,
+    lineHeight: 19,
+    color: Colors.light.textSecondary,
+  },
+  communityItem: {
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: BorderRadius.sm,
+    padding: Spacing.lg,
+    marginBottom: 10,
+  },
+  communityTop: {
+    flexDirection: "row",
     gap: 12,
   },
-  emptyText: {
-    fontSize: 16,
+  authorAvatar: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: `${Colors.light.accent}15`,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  authorInitial: {
+    fontSize: 14,
+    fontWeight: "700",
+    color: Colors.light.accent,
+  },
+  communityContent: {
+    flex: 1,
+  },
+  authorName: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: Colors.light.accent,
+    marginBottom: 4,
+  },
+  communityText: {
+    fontSize: 14,
+    lineHeight: 20,
+    color: Colors.light.text,
+    marginBottom: 4,
+  },
+  communityDate: {
+    fontSize: 11,
     color: Colors.light.textSecondary,
+    opacity: 0.6,
+  },
+  addToMineBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+    marginTop: 10,
+    paddingVertical: 8,
+    borderRadius: 10,
+    backgroundColor: `${Colors.light.accent}08`,
+    borderWidth: 1,
+    borderColor: `${Colors.light.accent}20`,
+  },
+  addToMineBtnDone: {
+    backgroundColor: `${Colors.light.accent}12`,
+    borderColor: Colors.light.accent,
+  },
+  addToMineText: {
+    fontSize: 12,
+    fontWeight: "500",
+    color: Colors.light.textSecondary,
+  },
+  addToMineTextDone: {
+    color: Colors.light.accent,
+    fontWeight: "600",
+  },
+  emptyInline: {
+    alignItems: "center",
+    paddingVertical: Spacing.xl,
+  },
+  emptyInlineText: {
+    fontSize: 14,
+    color: Colors.light.textSecondary,
+    opacity: 0.7,
   },
 });

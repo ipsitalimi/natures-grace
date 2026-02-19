@@ -22,6 +22,7 @@ export type AdminScreenName =
   | "Store"
   | "Community"
   | "Resources"
+  | "Prompts"
   | "Settings";
 
 interface DrawerItem {
@@ -37,6 +38,7 @@ const drawerItems: DrawerItem[] = [
   { name: "Store", icon: "shopping-bag", label: "Store Management" },
   { name: "Community", icon: "message-circle", label: "Community" },
   { name: "Resources", icon: "book-open", label: "Resources" },
+  { name: "Prompts", icon: "edit-3", label: "Daily Prompts" },
   { name: "Settings", icon: "settings", label: "Settings" },
 ];
 
