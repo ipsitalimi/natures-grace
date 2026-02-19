@@ -223,10 +223,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.lg,
   },
   pageTitle: {
-    fontSize: 24,
-    fontFamily: "Nunito_700Bold",
+    fontSize: 28,
+    fontWeight: "600",
     color: Colors.light.accent,
-    letterSpacing: 0.3,
+    fontFamily: "ui-serif",
   },
   scrollView: {
     flex: 1,

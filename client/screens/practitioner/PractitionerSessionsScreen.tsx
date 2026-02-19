@@ -31,7 +31,26 @@ export default function PractitionerSessionsScreen() {
   return (
     <View style={styles.container}>
       <View style={[styles.headerBar, { paddingTop: insets.top + 8 }]}>
-        <ThemedText style={styles.screenTitle}>Sessions</ThemedText>
+        <View style={styles.headerRow}>
+          <View style={styles.headerLeft} />
+          <ThemedText style={styles.screenTitle}>Sessions</ThemedText>
+          <View style={styles.headerRight}>
+            <Pressable
+              style={styles.headerIconButton}
+              onPress={() => {}}
+              testID="button-sessions-callback"
+            >
+              <Feather name="phone-call" size={20} color={Colors.light.accent} />
+            </Pressable>
+            <Pressable
+              style={styles.headerIconButton}
+              onPress={() => {}}
+              testID="button-sessions-notifications"
+            >
+              <Feather name="bell" size={20} color={Colors.light.accent} />
+            </Pressable>
+          </View>
+        </View>
       </View>
       <ScrollView
         style={styles.scrollView}
@@ -98,6 +117,22 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.lg,
     paddingBottom: Spacing.md,
     backgroundColor: Colors.light.backgroundRoot,
+  },
+  headerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  headerLeft: {
+    width: 72,
+  },
+  headerRight: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+  },
+  headerIconButton: {
+    padding: 8,
   },
   screenTitle: {
     fontSize: 28,
