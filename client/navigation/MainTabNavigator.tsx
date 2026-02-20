@@ -129,7 +129,7 @@ function TabIcon({ children, focused }: { children: React.ReactNode; focused: bo
 
 export default function MainTabNavigator() {
   const insets = useSafeAreaInsets();
-  const bottomPadding = insets.bottom > 0 ? insets.bottom : 8;
+  const bottomPadding = insets.bottom > 0 ? insets.bottom + 4 : 12;
   return (
     <Tab.Navigator
       initialRouteName="HomeTab"
@@ -142,8 +142,8 @@ export default function MainTabNavigator() {
           borderTopWidth: 1,
           borderTopColor: Colors.light.brownLight,
           elevation: 0,
-          height: 56 + bottomPadding,
-          paddingTop: 6,
+          height: 62 + bottomPadding,
+          paddingTop: 8,
           paddingBottom: bottomPadding,
         },
         tabBarItemStyle: {
@@ -154,7 +154,8 @@ export default function MainTabNavigator() {
         tabBarLabelStyle: {
           fontSize: 10,
           fontWeight: "500",
-          marginTop: 2,
+          marginTop: 4,
+          paddingBottom: 2,
         },
         tabBarIconStyle: {
           marginBottom: 0,
