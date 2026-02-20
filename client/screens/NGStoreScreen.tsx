@@ -1,5 +1,5 @@
 import React, { useState, useRef } from "react";
-import { View, StyleSheet, ScrollView, Pressable, Modal, LayoutChangeEvent } from "react-native";
+import { View, StyleSheet, ScrollView, Pressable, Modal, LayoutChangeEvent, Image } from "react-native";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
@@ -10,7 +10,7 @@ import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
-import { StoreCategory, StoreProduct } from "@/data/storeProducts";
+import { StoreCategory, StoreProduct, productImages } from "@/data/storeProducts";
 import { useDataContext } from "@/context/DataContext";
 import { useCart } from "@/context/CartContext";
 
@@ -64,7 +64,11 @@ function ProductCard({ product, onPress }: ProductCardProps) {
       testID={`card-product-${product.id}`}
     >
       <View style={styles.productImagePlaceholder}>
-        <View style={styles.placeholderCircle} />
+        {productImages[product.id] ? (
+          <Image source={productImages[product.id]} style={styles.productImage} resizeMode="cover" />
+        ) : (
+          <View style={styles.placeholderCircle} />
+        )}
       </View>
       <View style={styles.productInfo}>
         <ThemedText style={styles.productName} numberOfLines={2}>{product.name}</ThemedText>
@@ -417,6 +421,11 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.light.backgroundSecondary,
     alignItems: "center",
     justifyContent: "center",
+    overflow: "hidden",
+  },
+  productImage: {
+    width: "100%",
+    height: "100%",
   },
   placeholderCircle: {
     width: 32,
