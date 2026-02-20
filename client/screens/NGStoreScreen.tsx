@@ -222,6 +222,15 @@ export default function NGStoreScreen() {
             </View>
           </View>
         ))}
+
+        <Pressable
+          style={styles.becomeSellerButton}
+          onPress={() => navigation.navigate("SellerApplication" as never)}
+          testID="button-become-seller"
+        >
+          <Feather name="shopping-bag" size={16} color={Colors.light.accent} />
+          <ThemedText style={styles.becomeSellerText}>Become a Seller</ThemedText>
+        </Pressable>
       </ScrollView>
     </View>
   );
@@ -429,6 +438,24 @@ const styles = StyleSheet.create({
   productPrice: {
     fontSize: 15,
     fontWeight: "700",
+    color: Colors.light.accent,
+  },
+  becomeSellerButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    alignSelf: "center",
+    borderWidth: 1,
+    borderColor: Colors.light.accent,
+    borderRadius: BorderRadius.sm,
+    paddingVertical: Spacing.md,
+    paddingHorizontal: Spacing.xl,
+    gap: Spacing.sm,
+    marginTop: Spacing.md,
+  },
+  becomeSellerText: {
+    fontSize: 14,
+    fontFamily: "Nunito_700Bold",
     color: Colors.light.accent,
   },
 });
