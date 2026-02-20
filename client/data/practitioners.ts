@@ -1,7 +1,9 @@
 import { ImageSourcePropType } from "react-native";
 import { Colors } from "@/constants/theme";
 
-import drNeelamPhoto from "../../assets/images/dr-neelam-parwani.png";
+import drNeelamPhoto from "../../assets/images/neelam.jpg";
+
+export { drNeelamPhoto as drNeelamLocalPhoto };
 
 export interface Practitioner {
   id: string;

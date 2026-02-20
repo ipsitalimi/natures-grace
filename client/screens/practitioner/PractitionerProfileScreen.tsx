@@ -1,11 +1,12 @@
 import React, { useState } from "react";
-import { View, ScrollView, StyleSheet, TextInput, Pressable } from "react-native";
+import { View, ScrollView, StyleSheet, TextInput, Pressable, Image } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
+import neelamPhoto from "../../../assets/images/neelam.jpg";
 
 export default function PractitionerProfileScreen() {
   const insets = useSafeAreaInsets();
@@ -42,15 +43,13 @@ export default function PractitionerProfileScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.photoSection}>
-          <View style={styles.photoCircle}>
-            <Feather name="camera" size={28} color={Colors.light.accent} />
-          </View>
+          <Image source={neelamPhoto} style={styles.profilePhoto} resizeMode="cover" />
           <ThemedText style={styles.photoLabel}>Tap to change photo</ThemedText>
         </View>
 
         <View style={styles.nameCard}>
-          <ThemedText style={styles.practitionerName}>Dr. Ananya Verma</ThemedText>
-          <ThemedText style={styles.practitionerSpecialty}>Reiki Master & Energy Healer</ThemedText>
+          <ThemedText style={styles.practitionerName}>Dr. Neelam Parwani</ThemedText>
+          <ThemedText style={styles.practitionerSpecialty}>Reiki Grand Master & Energy Healer</ThemedText>
         </View>
 
         <ThemedText style={styles.fieldLabel}>Bio</ThemedText>
@@ -181,6 +180,12 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(1, 50, 32, 0.08)",
     alignItems: "center",
     justifyContent: "center",
+    marginBottom: Spacing.sm,
+  },
+  profilePhoto: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
     marginBottom: Spacing.sm,
   },
   photoLabel: {

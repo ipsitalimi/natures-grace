@@ -4,7 +4,7 @@ import { db } from "@/lib/firebase";
 import { mockEvents, mockDiscussions, EventData, Discussion } from "@/data/mockEvents";
 import { mockResources, ResourceItem } from "@/data/mockResources";
 import { storeCategories as initialStoreCategories, StoreCategory, StoreProduct } from "@/data/storeProducts";
-import { categories as initialCategories, Practitioner, Category } from "@/data/practitioners";
+import { categories as initialCategories, Practitioner, Category, drNeelamLocalPhoto } from "@/data/practitioners";
 
 export interface CommunityEvent {
   id: string;
@@ -122,12 +122,15 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
           const data = doc.data();
           if (data.isActive === false) return;
           const catId = data.categoryId || "";
+          const pracName = data.name || "";
+          const isNeelam = pracName.toLowerCase().includes("neelam");
           const prac: Practitioner = {
             id: doc.id,
-            name: data.name || "",
+            name: pracName,
             category: data.role || data.category || "",
             subcategory: data.subcategory || "",
             photo: data.photo || data.photoUrl || "",
+            localPhoto: isNeelam ? drNeelamLocalPhoto : undefined,
             bio: data.bio || "",
             experience: data.experience || (data.experienceYears ? `${data.experienceYears} years` : ""),
             certifications: data.certifications || [],

@@ -24,7 +24,7 @@ export default function PractitionerCard({ practitioner, onPress }: Practitioner
   return (
     <Pressable style={styles.card} onPress={onPress}>
       <Image
-        source={{ uri: practitioner.photo }}
+        source={practitioner.localPhoto || { uri: practitioner.photo }}
         style={styles.photo}
         resizeMode="cover"
       />
