@@ -81,7 +81,7 @@ export default function PractitionerApplicationScreen() {
 
   return (
     <View style={styles.container}>
-      <View style={styles.headerRow}>
+      <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
         <Pressable style={styles.backButton} onPress={handleReturnToWellness} testID="button-back">
           <Feather name="arrow-left" size={20} color={Colors.light.accent} />
         </Pressable>
