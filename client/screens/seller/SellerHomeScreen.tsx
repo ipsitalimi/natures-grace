@@ -1,60 +1,21 @@
 import React, { useState } from "react";
-import { View, StyleSheet, ScrollView, Pressable } from "react-native";
+import { View, StyleSheet, ScrollView, Pressable, Image } from "react-native";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useNavigation } from "@react-navigation/native";
-import Svg, { Path, Circle, Rect, Line } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import AppHeader from "@/components/AppHeader";
 import SellerDrawer from "@/components/SellerDrawer";
 import { sellerStats } from "@/data/sellerMockData";
+import productsIcon from "../../../assets/images/icons/seller-products-icon.png";
+import inventoryIcon from "../../../assets/images/icons/seller-inventory-icon.png";
+import storeIcon from "../../../assets/images/icons/seller-store-icon.png";
+import analyticsIcon from "../../../assets/images/icons/seller-analytics-icon.png";
 
-function ProductsIcon({ size = 36 }: { size?: number }) {
+function ActionIcon({ source, size = 52 }: { source: any; size?: number }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 36 36" fill="none">
-      <Rect x="5" y="8" width="26" height="20" rx="4" fill="#C3E6CB" />
-      <Rect x="8" y="12" width="10" height="6" rx="2" fill="#7BC47F" opacity={0.7} />
-      <Rect x="20" y="12" width="8" height="6" rx="2" fill="#7BC47F" opacity={0.5} />
-      <Rect x="8" y="20" width="8" height="5" rx="2" fill="#7BC47F" opacity={0.5} />
-      <Rect x="18" y="20" width="10" height="5" rx="2" fill="#7BC47F" opacity={0.7} />
-    </Svg>
-  );
-}
-
-function InventoryIcon({ size = 36 }: { size?: number }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 36 36" fill="none">
-      <Rect x="6" y="10" width="24" height="18" rx="3" fill="#A8D8EA" />
-      <Rect x="6" y="10" width="24" height="7" rx="3" fill="#6CB4D9" />
-      <Rect x="14" y="6" width="8" height="8" rx="2" fill="#4A90A4" opacity={0.4} />
-      <Line x1="12" y1="22" x2="24" y2="22" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
-      <Line x1="12" y1="25" x2="20" y2="25" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" opacity={0.7} />
-    </Svg>
-  );
-}
-
-function StorePreviewIcon({ size = 36 }: { size?: number }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 36 36" fill="none">
-      <Circle cx="18" cy="18" r="14" fill="#FDEBD0" />
-      <Rect x="10" y="12" width="16" height="12" rx="2" fill="#F5C77E" opacity={0.6} />
-      <Path d="M10 15H26" stroke="#D4943A" strokeWidth="1.5" />
-      <Circle cx="14" cy="21" r="1.5" fill="#D4943A" opacity={0.7} />
-      <Circle cx="22" cy="21" r="1.5" fill="#D4943A" opacity={0.7} />
-      <Path d="M12 12L14 8H22L24 12" stroke="#D4943A" strokeWidth="1.5" strokeLinecap="round" fill="none" />
-    </Svg>
-  );
-}
-
-function AnalyticsIcon({ size = 36 }: { size?: number }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 36 36" fill="none">
-      <Circle cx="18" cy="18" r="14" fill="#F3D1DC" />
-      <Rect x="10" y="18" width="4" height="8" rx="1" fill="#E8A0B5" />
-      <Rect x="16" y="14" width="4" height="12" rx="1" fill="#D4728B" opacity={0.7} />
-      <Rect x="22" y="10" width="4" height="16" rx="1" fill="#E8A0B5" />
-    </Svg>
+    <Image source={source} style={{ width: size, height: size }} resizeMode="contain" />
   );
 }
 
@@ -136,24 +97,24 @@ export default function SellerHomeScreen() {
         <View style={styles.actionsGrid}>
           <View style={styles.actionsRow}>
             <ActionCard
-              icon={<ProductsIcon />}
+              icon={<ActionIcon source={productsIcon} />}
               label="Manage Products"
               onPress={() => (navigation as any).navigate("SellerProductsTab")}
             />
             <ActionCard
-              icon={<InventoryIcon />}
+              icon={<ActionIcon source={inventoryIcon} />}
               label="Inventory"
               onPress={() => (navigation as any).navigate("SellerProductsTab")}
             />
           </View>
           <View style={styles.actionsRow}>
             <ActionCard
-              icon={<StorePreviewIcon />}
+              icon={<ActionIcon source={storeIcon} />}
               label="Store Preview"
               onPress={() => (navigation as any).navigate("SellerProductsTab")}
             />
             <ActionCard
-              icon={<AnalyticsIcon />}
+              icon={<ActionIcon source={analyticsIcon} />}
               label="Analytics"
               value="Coming soon"
             />

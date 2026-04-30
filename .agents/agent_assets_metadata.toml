@@ -1,0 +1,50 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "082tfKr-R2qp19hXqNgJd"
+uri = "file://assets/images/icons/pract-schedule-icon.png"
+type = "image"
+title = "practitioner schedule calendar icon"
+
+[[generated]]
+id = "EKTHiAtp-PKnX5M9EEBkB"
+uri = "file://assets/images/icons/pract-profile-icon.png"
+type = "image"
+title = "practitioner profile person icon"
+
+[[generated]]
+id = "0bJbgzNDW2H4oiwHvxxFz"
+uri = "file://assets/images/icons/pract-earnings-icon.png"
+type = "image"
+title = "practitioner earnings abundance icon"
+
+[[generated]]
+id = "F0qsjZE5feuXRrj1R19JJ"
+uri = "file://assets/images/icons/pract-reviews-icon.png"
+type = "image"
+title = "practitioner reviews stars icon"
+
+[[generated]]
+id = "m5_zM782axmD9KGPCoiuA"
+uri = "file://assets/images/icons/seller-products-icon.png"
+type = "image"
+title = "seller wellness products jars icon"
+
+[[generated]]
+id = "48cqc3yGJ32s6weoEA0rl"
+uri = "file://assets/images/icons/seller-inventory-icon.png"
+type = "image"
+title = "seller inventory stacked boxes icon"
+
+[[generated]]
+id = "-p9nY0JO5Ldk8L5qSzpra"
+uri = "file://assets/images/icons/seller-store-icon.png"
+type = "image"
+title = "seller store shopfront icon"
+
+[[generated]]
+id = "X56a1zPgJgmP18WcQUdxS"
+uri = "file://assets/images/icons/seller-analytics-icon.png"
+type = "image"
+title = "seller analytics growth vines icon"
