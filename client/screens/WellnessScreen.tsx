@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { View, StyleSheet, ScrollView, Pressable, Image, ActivityIndicator, ImageSourcePropType } from "react-native";
+import { View, StyleSheet, Pressable, Image, ActivityIndicator, ImageSourcePropType } from "react-native";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { CompositeNavigationProp } from "@react-navigation/native";
@@ -71,23 +70,20 @@ type WellnessNavigationProp = CompositeNavigationProp<
 interface CategoryCardProps {
   icon: React.ReactNode;
   title: string;
-  subtitle: string;
-  description: string;
   buttonText: string;
   onPress: () => void;
 }
 
-function CategoryCard({ icon, title, subtitle, description, buttonText, onPress }: CategoryCardProps) {
+function CategoryCard({ icon, title, buttonText, onPress }: CategoryCardProps) {
   return (
     <View style={styles.categoryCard}>
       <View style={styles.categoryIconContainer}>
         {icon}
       </View>
-      <ThemedText style={styles.categoryTitle}>{title}</ThemedText>
-      <ThemedText style={styles.categorySubtitleText}>{subtitle}</ThemedText>
+      <ThemedText style={styles.categoryTitle} numberOfLines={2}>{title}</ThemedText>
       <Pressable style={styles.categoryButton} onPress={onPress}>
         <ThemedText style={styles.categoryButtonText}>{buttonText}</ThemedText>
-        <Feather name="chevron-right" size={12} color="#FFFFFF" />
+        <Feather name="chevron-right" size={10} color="#FFFFFF" />
       </Pressable>
     </View>
   );
@@ -95,7 +91,6 @@ function CategoryCard({ icon, title, subtitle, description, buttonText, onPress 
 
 export default function WellnessScreen() {
   const tabBarHeight = useBottomTabBarHeight();
-  const insets = useSafeAreaInsets();
   const navigation = useNavigation<WellnessNavigationProp>();
   const [drawerVisible, setDrawerVisible] = useState(false);
   const [firestoreCategories, setFirestoreCategories] = useState<FirestoreCategory[]>([]);
@@ -158,8 +153,6 @@ export default function WellnessScreen() {
               />
             }
             title={cat.name}
-            subtitle={cat.subtitle || cat.description || ""}
-            description={cat.description || ""}
             buttonText={BUTTON_TEXT_MAP[cat.id] || "Explore"}
             onPress={() => navigateToCategory(cat.id)}
           />
@@ -181,23 +174,12 @@ export default function WellnessScreen() {
           <Feather name="bell" size={22} color={Colors.light.accent} />
         </Pressable>
       </View>
-      
-      <View style={styles.content}>
+
+      <View style={[styles.mainContent, { paddingBottom: tabBarHeight + 8 }]}>
         <View style={styles.titleSection}>
           <ThemedText style={styles.title}>Wellness</ThemedText>
+          <ThemedText style={styles.subtitle}>What kind of support feels right for you today?</ThemedText>
         </View>
-      </View>
-
-      <ScrollView 
-        style={styles.scrollView}
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarHeight + 20 }]}
-        showsVerticalScrollIndicator={false}
-      >
-        <ThemedText style={styles.subtitle}>
-          What kind of support feels right for you today?
-        </ThemedText>
-
-        <ThemedText style={styles.servicesSubtitle}>Explore Our Services</ThemedText>
 
         {loading ? (
           <View style={styles.loadingContainer}>
@@ -214,10 +196,10 @@ export default function WellnessScreen() {
           onPress={() => navigation.navigate("PractitionerApplication" as never)}
           testID="button-become-practitioner"
         >
-          <Feather name="briefcase" size={16} color={Colors.light.accent} />
+          <Feather name="briefcase" size={15} color={Colors.light.accent} />
           <ThemedText style={styles.becomePractitionerText}>Become a Practitioner</ThemedText>
         </Pressable>
-      </ScrollView>
+      </View>
     </View>
   );
 }
@@ -232,7 +214,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     paddingHorizontal: Spacing.lg,
-    paddingBottom: 8,
+    paddingBottom: 4,
     backgroundColor: Colors.light.backgroundRoot,
   },
   headerIconButton: {
@@ -241,57 +223,48 @@ const styles = StyleSheet.create({
   headerCenter: {
     flex: 1,
   },
-  content: {
+  mainContent: {
+    flex: 1,
     paddingHorizontal: Spacing.lg,
   },
   titleSection: {
     alignItems: "center",
-    marginBottom: Spacing.lg,
+    marginBottom: 10,
   },
-  scrollView: {
+  loadingContainer: {
     flex: 1,
-  },
-  scrollContent: {
-    paddingHorizontal: Spacing.lg,
+    alignItems: "center",
+    justifyContent: "center",
   },
   title: {
-    fontSize: 34,
+    fontSize: 28,
     fontWeight: "600",
     color: Colors.light.accent,
     fontFamily: "ui-serif",
     letterSpacing: 0.5,
+    marginBottom: 2,
   },
   subtitle: {
-    fontSize: 15,
+    fontSize: 13,
     color: Colors.light.textMuted,
     textAlign: "center",
-    marginBottom: 20,
-  },
-  servicesSubtitle: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: Colors.light.text,
-    textAlign: "center",
-    marginBottom: 14,
-  },
-  loadingContainer: {
-    paddingVertical: 40,
-    alignItems: "center",
-    justifyContent: "center",
   },
   categoriesGrid: {
-    marginBottom: 14,
+    flex: 1,
+    marginBottom: 8,
   },
   categoriesRow: {
+    flex: 1,
     flexDirection: "row",
-    gap: 10,
-    marginBottom: 10,
+    gap: 8,
+    marginBottom: 8,
   },
   categoryCard: {
     flex: 1,
     backgroundColor: Colors.light.cardBackground,
-    borderRadius: 16,
-    padding: 12,
+    borderRadius: 14,
+    paddingVertical: 10,
+    paddingHorizontal: 8,
     alignItems: "center",
     justifyContent: "space-between",
     shadowColor: "#000",
@@ -301,38 +274,24 @@ const styles = StyleSheet.create({
     elevation: 1,
   },
   categoryIconContainer: {
-    width: 64,
-    height: 64,
-    borderRadius: 16,
+    width: 44,
+    height: 44,
+    borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 8,
+    marginBottom: 6,
     overflow: "hidden",
   },
   categoryIconImage: {
-    width: 58,
-    height: 58,
+    width: 40,
+    height: 40,
   },
   categoryTitle: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: "700",
     color: Colors.light.text,
-    marginBottom: 2,
-    textAlign: "center",
-  },
-  categorySubtitleText: {
-    fontSize: 10,
-    color: Colors.light.textMuted,
-    textAlign: "center",
     marginBottom: 6,
-    fontFamily: "Nunito_400Regular",
-    lineHeight: 13,
-  },
-  categoryDescription: {
-    fontSize: 11,
-    color: Colors.light.textMuted,
     textAlign: "center",
-    marginBottom: 8,
     lineHeight: 15,
   },
   categoryButton: {
@@ -340,13 +299,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: Colors.light.button,
-    borderRadius: 10,
-    paddingVertical: 7,
+    borderRadius: 8,
+    paddingVertical: 5,
     width: "100%",
-    gap: 4,
+    gap: 3,
   },
   categoryButtonText: {
-    fontSize: 12,
+    fontSize: 11,
     color: "#FFFFFF",
     fontWeight: "500",
   },
@@ -358,13 +317,13 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.light.accent,
     borderRadius: BorderRadius.sm,
-    paddingVertical: Spacing.md,
+    paddingVertical: 9,
     paddingHorizontal: Spacing.xl,
     gap: Spacing.sm,
-    marginTop: Spacing.md,
+    marginTop: 4,
   },
   becomePractitionerText: {
-    fontSize: 14,
+    fontSize: 13,
     fontFamily: "Nunito_700Bold",
     color: Colors.light.accent,
   },
