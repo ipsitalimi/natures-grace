@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, ScrollView, StyleSheet, TextInput, Pressable } from "react-native";
+import { View, ScrollView, StyleSheet, TextInput, Pressable, Switch } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation, useRoute } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
@@ -61,6 +61,291 @@ function PriceIcon({ size = 18 }: { size?: number }) {
   );
 }
 
+const DAYS_SHORT = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+function toDateKey(year: number, month: number, day: number): string {
+  return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+interface CalendarPickerProps {
+  selectedDates: string[];
+  onToggleDate: (key: string) => void;
+  alwaysAvailable: boolean;
+  onToggleAlways: (val: boolean) => void;
+}
+
+function CalendarPicker({ selectedDates, onToggleDate, alwaysAvailable, onToggleAlways }: CalendarPickerProps) {
+  const today = new Date();
+  const [viewYear, setViewYear] = useState(today.getFullYear());
+  const [viewMonth, setViewMonth] = useState(today.getMonth());
+
+  const goToPrevMonth = () => {
+    if (viewMonth === 0) {
+      setViewMonth(11);
+      setViewYear((y) => y - 1);
+    } else {
+      setViewMonth((m) => m - 1);
+    }
+  };
+
+  const goToNextMonth = () => {
+    if (viewMonth === 11) {
+      setViewMonth(0);
+      setViewYear((y) => y + 1);
+    } else {
+      setViewMonth((m) => m + 1);
+    }
+  };
+
+  const firstDayOfWeek = new Date(viewYear, viewMonth, 1).getDay();
+  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+  const todayKey = toDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+
+  const cells: (number | null)[] = [];
+  for (let i = 0; i < firstDayOfWeek; i++) cells.push(null);
+  for (let d = 1; d <= daysInMonth; d++) cells.push(d);
+  while (cells.length % 7 !== 0) cells.push(null);
+
+  const rows: (number | null)[][] = [];
+  for (let i = 0; i < cells.length; i += 7) rows.push(cells.slice(i, i + 7));
+
+  return (
+    <View style={calStyles.wrapper}>
+      <View style={calStyles.alwaysRow}>
+        <View style={calStyles.alwaysLeft}>
+          <Feather name="check-circle" size={16} color={Colors.light.accent} />
+          <ThemedText style={calStyles.alwaysLabel}>Always available</ThemedText>
+        </View>
+        <Switch
+          value={alwaysAvailable}
+          onValueChange={onToggleAlways}
+          trackColor={{ false: Colors.light.divider, true: Colors.light.accent }}
+          thumbColor="#FFFFFF"
+        />
+      </View>
+
+      {!alwaysAvailable ? (
+        <View style={calStyles.calendarBox}>
+          <View style={calStyles.monthRow}>
+            <Pressable style={calStyles.navBtn} onPress={goToPrevMonth} testID="calendar-prev">
+              <Feather name="chevron-left" size={18} color={Colors.light.accent} />
+            </Pressable>
+            <ThemedText style={calStyles.monthLabel}>
+              {MONTHS[viewMonth]} {viewYear}
+            </ThemedText>
+            <Pressable style={calStyles.navBtn} onPress={goToNextMonth} testID="calendar-next">
+              <Feather name="chevron-right" size={18} color={Colors.light.accent} />
+            </Pressable>
+          </View>
+
+          <View style={calStyles.dayHeaders}>
+            {DAYS_SHORT.map((d) => (
+              <ThemedText key={d} style={calStyles.dayHeader}>{d}</ThemedText>
+            ))}
+          </View>
+
+          {rows.map((row, ri) => (
+            <View key={ri} style={calStyles.weekRow}>
+              {row.map((day, di) => {
+                if (day === null) {
+                  return <View key={di} style={calStyles.dayCell} />;
+                }
+                const key = toDateKey(viewYear, viewMonth, day);
+                const isSelected = selectedDates.includes(key);
+                const isToday = key === todayKey;
+                const isPast = new Date(viewYear, viewMonth, day) < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+                return (
+                  <Pressable
+                    key={di}
+                    style={[
+                      calStyles.dayCell,
+                      isSelected && calStyles.dayCellSelected,
+                      isToday && !isSelected && calStyles.dayCellToday,
+                      isPast && calStyles.dayCellPast,
+                    ]}
+                    onPress={() => { if (!isPast) onToggleDate(key); }}
+                    disabled={isPast}
+                    testID={`calendar-day-${key}`}
+                  >
+                    <ThemedText
+                      style={[
+                        calStyles.dayText,
+                        isSelected && calStyles.dayTextSelected,
+                        isToday && !isSelected && calStyles.dayTextToday,
+                        isPast && calStyles.dayTextPast,
+                      ]}
+                    >
+                      {day}
+                    </ThemedText>
+                  </Pressable>
+                );
+              })}
+            </View>
+          ))}
+
+          {selectedDates.length > 0 ? (
+            <View style={calStyles.selectedSummary}>
+              <ThemedText style={calStyles.selectedCount}>
+                {selectedDates.length} date{selectedDates.length > 1 ? "s" : ""} selected
+              </ThemedText>
+              <Pressable onPress={() => selectedDates.forEach((d) => onToggleDate(d))} testID="calendar-clear">
+                <ThemedText style={calStyles.clearText}>Clear all</ThemedText>
+              </Pressable>
+            </View>
+          ) : null}
+        </View>
+      ) : (
+        <View style={calStyles.alwaysNote}>
+          <Feather name="info" size={13} color={Colors.light.textMuted} />
+          <ThemedText style={calStyles.alwaysNoteText}>
+            You will appear available every day for this offering.
+          </ThemedText>
+        </View>
+      )}
+    </View>
+  );
+}
+
+const calStyles = StyleSheet.create({
+  wrapper: {
+    gap: Spacing.md,
+  },
+  alwaysRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: BorderRadius.md,
+    paddingVertical: 12,
+    paddingHorizontal: Spacing.md,
+  },
+  alwaysLeft: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  alwaysLabel: {
+    fontSize: 14,
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.text,
+  },
+  calendarBox: {
+    backgroundColor: Colors.light.cardBackground,
+    borderRadius: BorderRadius.lg,
+    padding: Spacing.md,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 6,
+    elevation: 2,
+  },
+  monthRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 12,
+  },
+  navBtn: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: "rgba(1,50,32,0.07)",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  monthLabel: {
+    fontSize: 15,
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.accent,
+  },
+  dayHeaders: {
+    flexDirection: "row",
+    marginBottom: 6,
+  },
+  dayHeader: {
+    flex: 1,
+    textAlign: "center",
+    fontSize: 11,
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.textMuted,
+  },
+  weekRow: {
+    flexDirection: "row",
+    marginBottom: 4,
+  },
+  dayCell: {
+    flex: 1,
+    height: 34,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 17,
+  },
+  dayCellSelected: {
+    backgroundColor: Colors.light.accent,
+  },
+  dayCellToday: {
+    borderWidth: 1.5,
+    borderColor: Colors.light.accent,
+  },
+  dayCellPast: {
+    opacity: 0.3,
+  },
+  dayText: {
+    fontSize: 13,
+    fontFamily: "Nunito_400Regular",
+    color: Colors.light.text,
+  },
+  dayTextSelected: {
+    color: "#FFFFFF",
+    fontFamily: "Nunito_700Bold",
+  },
+  dayTextToday: {
+    color: Colors.light.accent,
+    fontFamily: "Nunito_700Bold",
+  },
+  dayTextPast: {
+    color: Colors.light.textMuted,
+  },
+  selectedSummary: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginTop: 10,
+    paddingTop: 10,
+    borderTopWidth: 1,
+    borderTopColor: Colors.light.divider,
+  },
+  selectedCount: {
+    fontSize: 13,
+    fontFamily: "Nunito_700Bold",
+    color: Colors.light.accent,
+  },
+  clearText: {
+    fontSize: 12,
+    fontFamily: "Nunito_400Regular",
+    color: Colors.light.textMuted,
+    textDecorationLine: "underline",
+  },
+  alwaysNote: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    backgroundColor: "rgba(1,50,32,0.05)",
+    borderRadius: BorderRadius.sm,
+    padding: Spacing.md,
+  },
+  alwaysNoteText: {
+    fontSize: 12,
+    fontFamily: "Nunito_400Regular",
+    color: Colors.light.textMuted,
+    flex: 1,
+  },
+});
+
 export default function AddEditOfferingScreen() {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
@@ -77,6 +362,14 @@ export default function AddEditOfferingScreen() {
   const [price, setPrice] = useState<number>(existingOffering?.price ?? 1000);
   const [notes, setNotes] = useState<string>(existingOffering?.notes ?? "");
   const [saved, setSaved] = useState(false);
+  const [selectedDates, setSelectedDates] = useState<string[]>([]);
+  const [alwaysAvailable, setAlwaysAvailable] = useState(true);
+
+  const toggleDate = (key: string) => {
+    setSelectedDates((prev) =>
+      prev.includes(key) ? prev.filter((d) => d !== key) : [...prev, key]
+    );
+  };
 
   const canSave = selectedType !== "" && selectedDuration !== null;
 
@@ -186,6 +479,25 @@ export default function AddEditOfferingScreen() {
               </Pressable>
             ))}
           </View>
+        </View>
+
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Feather name="calendar" size={18} color={Colors.light.accent} />
+            <ThemedText style={styles.sectionTitle}>Availability</ThemedText>
+          </View>
+          <ThemedText style={styles.sectionSubtitle}>
+            Select the dates you are available for this offering
+          </ThemedText>
+          <CalendarPicker
+            selectedDates={selectedDates}
+            onToggleDate={toggleDate}
+            alwaysAvailable={alwaysAvailable}
+            onToggleAlways={(val) => {
+              setAlwaysAvailable(val);
+              if (val) setSelectedDates([]);
+            }}
+          />
         </View>
 
         <View style={styles.section}>

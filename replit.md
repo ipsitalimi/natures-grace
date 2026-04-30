@@ -21,7 +21,8 @@ Preferred communication style: Simple, everyday language.
     - **Settings & Session History**: UI-only screens for account settings, session history, reviews, favorites, payment methods, and support information. No data persistence.
     - **Resources**: UI-only sections for articles, audio sessions, and practices. No media playback or data persistence.
     - **NG Store**: UI-only product catalog with categories and product details. No checkout or payment functionality.
-    - **Practitioner Interface**: Dedicated login and tab navigation for practitioners, including session management, profile editing, and configurable session offerings. Uses mock data.
+    - **Practitioner Interface**: Dedicated login and tab navigation for practitioners, including session management, profile editing, and configurable session offerings. Uses mock data. AddEditOfferingScreen includes a custom calendar picker for selecting available dates per offering (with "Always Available" toggle).
+    - **App Logo**: Real Nature's Grace logo displayed in `AppHeader` center area (when no title); logo file at `assets/images/natures-grace-logo.png`.
     - **Seller Interface**: Dedicated login and tab navigation for sellers, including product management, listings configuration, and store overview. Uses mock data.
 
 ### Backend

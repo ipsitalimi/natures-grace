@@ -1,5 +1,5 @@
 import React from "react";
-import { View, StyleSheet, Pressable } from "react-native";
+import { View, StyleSheet, Pressable, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Feather } from "@expo/vector-icons";
@@ -7,6 +7,7 @@ import Svg, { Path, Circle } from "react-native-svg";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing } from "@/constants/theme";
+import logoImage from "../../assets/images/natures-grace-logo.png";
 
 interface AppHeaderProps {
   title?: string;
@@ -44,7 +45,11 @@ export default function AppHeader({ title, showBack = false, onProfilePress }: A
       {title ? (
         <ThemedText style={styles.title}>{title}</ThemedText>
       ) : (
-        <View style={styles.centerSection} />
+        <Image
+          source={logoImage}
+          style={styles.centerLogo}
+          resizeMode="contain"
+        />
       )}
 
       <View style={styles.rightSection}>
@@ -70,8 +75,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "flex-start",
   },
-  centerSection: {
-    flex: 1,
+  centerLogo: {
+    width: 52,
+    height: 52,
   },
   rightSection: {
     width: 80,
@@ -80,9 +86,6 @@ const styles = StyleSheet.create({
   },
   iconButton: {
     padding: 8,
-  },
-  iconPlaceholder: {
-    width: 38,
   },
   title: {
     fontSize: 17,
