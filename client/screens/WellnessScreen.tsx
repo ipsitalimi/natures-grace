@@ -13,6 +13,7 @@ import { db } from "@/lib/firebase";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
 import ProfileDrawer from "@/components/ProfileDrawer";
+import { useDataContext } from "@/context/DataContext";
 
 import healingsIcon from "../../assets/images/icons/healings-icon.png";
 import therapiesIcon from "../../assets/images/icons/therapies-icon.png";
@@ -29,6 +30,7 @@ const ICON_MAP: Record<string, ImageSourcePropType> = {
   financial_guidance: financialIcon,
   "nutrition-diet": nutritionIcon,
   diet_nutrition: nutritionIcon,
+  "animal-healing": healingsIcon,
 };
 
 const BUTTON_TEXT_MAP: Record<string, string> = {
@@ -39,6 +41,7 @@ const BUTTON_TEXT_MAP: Record<string, string> = {
   financial_guidance: "Get Advice",
   "nutrition-diet": "Learn More",
   diet_nutrition: "Learn More",
+  "animal-healing": "Explore",
 };
 
 interface FirestoreCategory {
@@ -95,8 +98,9 @@ export default function WellnessScreen() {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<WellnessNavigationProp>();
   const [drawerVisible, setDrawerVisible] = useState(false);
-  const [categories, setCategories] = useState<FirestoreCategory[]>([]);
+  const [firestoreCategories, setFirestoreCategories] = useState<FirestoreCategory[]>([]);
   const [loading, setLoading] = useState(true);
+  const { practitionerCategories } = useDataContext();
 
   useEffect(() => {
     getDocs(collection(db, "categories"))
@@ -106,13 +110,27 @@ export default function WellnessScreen() {
           docs.push({ id: doc.id, ...doc.data() } as FirestoreCategory);
         });
         docs.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
-        setCategories(docs);
+        setFirestoreCategories(docs);
       })
       .catch((err) => {
         console.error("[Wellness] Failed to fetch categories:", err?.message || err);
       })
       .finally(() => setLoading(false));
   }, []);
+
+  const categories: FirestoreCategory[] = React.useMemo(() => {
+    const firestoreIds = new Set(firestoreCategories.map((c) => c.id));
+    const localOnly = practitionerCategories
+      .filter((c) => !firestoreIds.has(c.id))
+      .map((c) => ({
+        id: c.id,
+        name: c.name,
+        subtitle: c.subtitle,
+        description: c.description,
+        order: 99,
+      }));
+    return [...firestoreCategories, ...localOnly];
+  }, [firestoreCategories, practitionerCategories]);
 
   const navigateToCategory = (categoryId: string) => {
     navigation.navigate("Subcategory", { categoryId });

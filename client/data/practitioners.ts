@@ -540,7 +540,6 @@ export const categories: Category[] = [
     subcategories: [
       { id: "reiki-healing", name: "Reiki Healing", icon: "sun" },
       { id: "chakra-healing", name: "Chakra Healing", icon: "target" },
-      { id: "animals-birds-healing", name: "Animals & Birds Healing", icon: "heart" },
       { id: "mindful-meditation", name: "Mindful Meditation", icon: "eye" },
       { id: "energy-chakra-balancing", name: "Energy and Chakra Balancing", icon: "zap" },
     ],
@@ -573,6 +572,7 @@ export const categories: Category[] = [
       { id: "trauma-counseling", name: "Trauma Counseling", icon: "shield" },
       { id: "fertility-pregnancy-counseling", name: "Fertility and Pregnancy Counseling", icon: "feather" },
       { id: "personal-counseling", name: "Personal Counseling", icon: "user" },
+      { id: "garbsankar-counseling", name: "Garbsankar", icon: "sunrise" },
     ],
     practitioners: counselingPractitioners,
   },
@@ -591,6 +591,7 @@ export const categories: Category[] = [
       { id: "past-life-regression", name: "Past Life Regression Therapy", icon: "clock" },
       { id: "yoga-pranayam", name: "Yoga and Pranayam", icon: "activity" },
       { id: "neo-natal-pregnancy-yoga", name: "Neo Natal & Pregnancy Yoga", icon: "heart" },
+      { id: "garbsankar-therapy", name: "Garbsankar", icon: "sunrise" },
     ],
     practitioners: therapiesPractitioners,
   },
@@ -618,6 +619,18 @@ export const categories: Category[] = [
       { id: "obesity-lethargy", name: "Obesity & Lethargy Counseling", icon: "zap" },
     ],
     practitioners: nutritionPractitioners,
+  },
+  {
+    id: "animal-healing",
+    name: "Animal Healing",
+    subtitle: "Healing for Our Animal Companions",
+    description: "Extend the gift of healing to the animals in your life. Our specialists offer energy healing, Reiki, and holistic therapies for pets and animals.",
+    subcategories: [
+      { id: "animal-reiki", name: "Animal Reiki", icon: "sun" },
+      { id: "animal-energy-healing", name: "Animal Energy Healing", icon: "zap" },
+      { id: "pet-wellness", name: "Pet Wellness Therapy", icon: "heart" },
+    ],
+    practitioners: [],
   },
 ];
 
