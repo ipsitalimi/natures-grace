@@ -246,7 +246,6 @@ export default function HomeScreen() {
   const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation<HomeScreenNavigationProp>();
   const [drawerVisible, setDrawerVisible] = useState(false);
-  const [activeAffirmation, setActiveAffirmation] = useState(0);
   const [activeSpecialist, setActiveSpecialist] = useState(0);
   const { upcomingBooking } = useBooking();
   const { practitionerCategories } = useDataContext();
@@ -277,7 +276,18 @@ export default function HomeScreen() {
     "I am worthy of love and happiness.",
     "I trust the journey of my life.",
     "I am at peace with who I am.",
+    "I choose peace over perfection today.",
+    "I am growing and healing every day.",
+    "My feelings are valid and I honour them.",
+    "I release what no longer serves me.",
   ];
+
+  const getDailyAffirmation = () => {
+    const today = new Date();
+    const dayIndex = today.getFullYear() * 1000 + today.getMonth() * 31 + today.getDate();
+    return affirmations[dayIndex % affirmations.length];
+  };
+
   const userName = "Limi";
 
   const navigateToPlaceholder = (title: string) => {
@@ -328,7 +338,7 @@ export default function HomeScreen() {
             <ActionCard
               icon={<Image source={buddyIcon} style={styles.actionIconImage} resizeMode="contain" />}
               label="NG Buddy"
-              onPress={() => navigateToPlaceholder("NG Buddy")}
+              onPress={() => navigation.navigate("NGBuddy" as never)}
             />
             <ActionCard
               icon={<Image source={knowAdminIcon} style={styles.actionIconImage} resizeMode="contain" />}
@@ -406,36 +416,14 @@ export default function HomeScreen() {
           </View>
 
           <View style={styles.rightCardsColumn}>
-            <ScrollView
-              horizontal
-              pagingEnabled
-              showsHorizontalScrollIndicator={false}
-              style={styles.carouselWrapper}
-              contentContainerStyle={styles.carouselWrapperContent}
-              onScroll={(e) => {
-                const index = Math.round(e.nativeEvent.contentOffset.x / 160);
-                setActiveAffirmation(index);
-              }}
-              scrollEventThrottle={16}
-            >
-              {affirmations.map((affirmation, index) => (
-                <View key={index} style={styles.fullCarouselCard}>
-                  <ThemedText style={styles.carouselTitle}>Daily Affirmations</ThemedText>
-                  <ThemedText style={styles.quoteText}>"{affirmation}"</ThemedText>
-                  <View style={styles.carouselDots}>
-                    {affirmations.map((_, dotIndex) => (
-                      <View
-                        key={dotIndex}
-                        style={[
-                          styles.carouselDot,
-                          activeAffirmation === dotIndex && styles.carouselDotActive,
-                        ]}
-                      />
-                    ))}
-                  </View>
-                </View>
-              ))}
-            </ScrollView>
+            <View style={styles.affirmationCard}>
+              <ThemedText style={styles.carouselTitle}>Daily Affirmation</ThemedText>
+              <View style={styles.quoteBar} />
+              <ThemedText style={styles.quoteText}>"{getDailyAffirmation()}"</ThemedText>
+              <ThemedText style={styles.affirmationDate}>
+                {new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "short" })}
+              </ThemedText>
+            </View>
 
             <View style={styles.harGharDhyanCard}>
               <ThemedText style={styles.harGharTitle}>Har Ghar Dhyan</ThemedText>
@@ -597,28 +585,33 @@ const styles = StyleSheet.create({
     flex: 1,
     gap: 10,
   },
-  carouselWrapper: {
+  affirmationCard: {
     flex: 1,
-    borderRadius: 16,
-    overflow: "hidden",
-  },
-  carouselWrapperContent: {
-    alignItems: "stretch",
-  },
-  fullCarouselCard: {
-    width: 160,
-    height: "100%",
     backgroundColor: Colors.light.cardBackground,
     borderRadius: 16,
     padding: 12,
-    marginRight: 8,
-    justifyContent: "space-between",
+    justifyContent: "center",
     alignItems: "center",
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.03,
     shadowRadius: 2,
     elevation: 1,
+    gap: 8,
+  },
+  quoteBar: {
+    width: 28,
+    height: 2,
+    backgroundColor: Colors.light.accent,
+    borderRadius: 1,
+    opacity: 0.35,
+  },
+  affirmationDate: {
+    fontSize: 10,
+    color: Colors.light.textMuted,
+    textAlign: "center",
+    fontStyle: "italic",
+    opacity: 0.75,
   },
   carouselTitle: {
     fontSize: 14,

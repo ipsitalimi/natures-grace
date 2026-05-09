@@ -531,6 +531,19 @@ const nutritionPractitioners: Practitioner[] = [
   },
 ];
 
+const CATEGORY_DISPLAY_ORDER = [
+  "healings",
+  "spiritual_guidance",
+  "spiritual-guidance",
+  "counseling",
+  "therapies",
+  "animal-healing",
+  "diet_nutrition",
+  "nutrition-diet",
+  "financial_guidance",
+  "financial-guidance",
+];
+
 export const categories: Category[] = [
   {
     id: "healings",

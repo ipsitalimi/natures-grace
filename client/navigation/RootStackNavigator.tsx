@@ -35,6 +35,7 @@ import ProductListingsScreen from "@/screens/seller/ProductListingsScreen";
 import AddEditProductListingScreen from "@/screens/seller/AddEditProductListingScreen";
 import KnowYourAdminScreen from "@/screens/KnowYourAdminScreen";
 import FirebaseDebugScreen from "@/screens/FirebaseDebugScreen";
+import NGBuddyScreen from "@/screens/NGBuddyScreen";
 import CartScreen from "@/screens/CartScreen";
 import OrderConfirmationScreen from "@/screens/OrderConfirmationScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
@@ -78,6 +79,7 @@ export type RootStackParamList = {
   AddEditProductListing: { listingId?: string | null; prefill?: any };
   KnowYourAdmin: undefined;
   FirebaseDebug: undefined;
+  NGBuddy: undefined;
   Modal: undefined;
   Placeholder: { title: string };
 };
@@ -270,6 +272,11 @@ export default function RootStackNavigator() {
       <Stack.Screen
         name="FirebaseDebug"
         component={FirebaseDebugScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="NGBuddy"
+        component={NGBuddyScreen}
         options={{ headerShown: false }}
       />
       <Stack.Screen

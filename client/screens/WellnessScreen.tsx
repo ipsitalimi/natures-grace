@@ -20,6 +20,7 @@ import spiritualIcon from "../../assets/images/icons/spiritual-icon.png";
 import counselingIcon from "../../assets/images/icons/counseling-icon.png";
 import financialIcon from "../../assets/images/icons/financial-icon.png";
 import nutritionIcon from "../../assets/images/icons/nutrition-icon.png";
+import animalHealingIcon from "../../assets/images/icons/animal-healing-icon.png";
 
 const ICON_MAP: Record<string, ImageSourcePropType> = {
   healings: healingsIcon,
@@ -29,8 +30,26 @@ const ICON_MAP: Record<string, ImageSourcePropType> = {
   financial_guidance: financialIcon,
   "nutrition-diet": nutritionIcon,
   diet_nutrition: nutritionIcon,
-  "animal-healing": healingsIcon,
+  "animal-healing": animalHealingIcon,
 };
+
+const CATEGORY_ORDER: string[] = [
+  "healings",
+  "spiritual_guidance",
+  "spiritual-guidance",
+  "counseling",
+  "therapies",
+  "animal-healing",
+  "diet_nutrition",
+  "nutrition-diet",
+  "financial_guidance",
+  "financial-guidance",
+];
+
+function getCategoryOrder(id: string): number {
+  const idx = CATEGORY_ORDER.indexOf(id);
+  return idx === -1 ? 99 : idx;
+}
 
 const BUTTON_TEXT_MAP: Record<string, string> = {
   healings: "Explore",
@@ -124,7 +143,8 @@ export default function WellnessScreen() {
         description: c.description,
         order: 99,
       }));
-    return [...firestoreCategories, ...localOnly];
+    const merged = [...firestoreCategories, ...localOnly];
+    return merged.sort((a, b) => getCategoryOrder(a.id) - getCategoryOrder(b.id));
   }, [firestoreCategories, practitionerCategories]);
 
   const navigateToCategory = (categoryId: string) => {
@@ -274,25 +294,25 @@ const styles = StyleSheet.create({
     elevation: 1,
   },
   categoryIconContainer: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
+    width: 56,
+    height: 56,
+    borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 6,
+    marginBottom: 5,
     overflow: "hidden",
   },
   categoryIconImage: {
-    width: 40,
-    height: 40,
+    width: 54,
+    height: 54,
   },
   categoryTitle: {
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: "700",
     color: Colors.light.text,
-    marginBottom: 6,
+    marginBottom: 5,
     textAlign: "center",
-    lineHeight: 15,
+    lineHeight: 17,
   },
   categoryButton: {
     flexDirection: "row",
