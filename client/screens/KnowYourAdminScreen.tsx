@@ -43,7 +43,7 @@ export default function KnowYourAdminScreen() {
 
   return (
     <View style={styles.container}>
-      <View style={[styles.headerRow, { paddingTop: 8 }]}>
+      <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
         <Pressable style={styles.headerIconButton} onPress={() => navigation.goBack()} testID="button-back">
           <Feather name="arrow-left" size={22} color={Colors.light.accent} />
         </Pressable>

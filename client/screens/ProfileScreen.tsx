@@ -1,19 +1,21 @@
 import React from "react";
 import { View, StyleSheet } from "react-native";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing } from "@/constants/theme";
 
 export default function ProfileScreen() {
   const tabBarHeight = useBottomTabBarHeight();
+  const insets = useSafeAreaInsets();
 
   return (
     <View
       style={[
         styles.container,
         {
-          paddingTop: Spacing.xl,
+          paddingTop: insets.top + Spacing.xl,
           paddingBottom: tabBarHeight + Spacing.xl,
         },
       ]}

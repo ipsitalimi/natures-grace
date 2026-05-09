@@ -8,6 +8,7 @@ import {
   Dimensions,
   TouchableWithoutFeedback,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Feather } from "@expo/vector-icons";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors, Spacing, BorderRadius } from "@/constants/theme";
@@ -64,6 +65,8 @@ export default function AdminLayout({
   onBack,
   children,
 }: AdminLayoutProps) {
+  const insets = useSafeAreaInsets();
+  const headerHeight = 56 + insets.top;
   const [drawerOpen, setDrawerOpen] = React.useState(false);
   const slideAnim = useRef(new Animated.Value(-DRAWER_WIDTH)).current;
   const overlayAnim = useRef(new Animated.Value(0)).current;
@@ -105,7 +108,7 @@ export default function AdminLayout({
 
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
+      <View style={[styles.header, { height: headerHeight, paddingTop: insets.top }]}>
         <View style={styles.headerLeft}>
           <Pressable
             style={styles.hamburgerBtn}
@@ -141,7 +144,7 @@ export default function AdminLayout({
                   inputRange: [0, 1],
                   outputRange: [0, 0.4],
                 }),
-                top: 56,
+                top: headerHeight,
               },
             ]}
           />
@@ -153,7 +156,7 @@ export default function AdminLayout({
           styles.drawer,
           {
             left: slideAnim,
-            top: 56,
+            top: headerHeight,
           },
         ]}
       >

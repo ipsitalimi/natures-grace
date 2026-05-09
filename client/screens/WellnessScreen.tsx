@@ -6,6 +6,7 @@ import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { CompositeNavigationProp } from "@react-navigation/native";
 import { BottomTabNavigationProp } from "@react-navigation/bottom-tabs";
 import { Feather } from "@expo/vector-icons";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 
@@ -110,6 +111,7 @@ function CategoryCard({ icon, title, buttonText, onPress }: CategoryCardProps) {
 
 export default function WellnessScreen() {
   const tabBarHeight = useBottomTabBarHeight();
+  const insets = useSafeAreaInsets();
   const navigation = useNavigation<WellnessNavigationProp>();
   const [drawerVisible, setDrawerVisible] = useState(false);
   const [firestoreCategories, setFirestoreCategories] = useState<FirestoreCategory[]>([]);
@@ -185,7 +187,7 @@ export default function WellnessScreen() {
   return (
     <View style={styles.container}>
       <ProfileDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
-      <View style={[styles.headerRow, { paddingTop: 8 }]}>
+      <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
         <Pressable style={styles.headerIconButton} onPress={goBackToHome} testID="button-back-home">
           <Feather name="arrow-left" size={22} color={Colors.light.accent} />
         </Pressable>
